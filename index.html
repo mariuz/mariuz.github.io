@@ -82,6 +82,8 @@ permalink: /
     <h2>Latest announcements</h2>
     <p class="sub">New projects and posts from the <a href="https://mapopa.blogspot.com">mapopa blog</a>.</p>
     <ul class="news">
+      <li><time datetime="2026-12-09">2026-12-09</time><span><strong>New:</strong> <a href="https://github.com/mariuz/drizzle-firebird">drizzle-firebird</a>, a Drizzle ORM driver for Firebird 3, 4 and 5, built on node-firebird.</span></li>
+      <li><time datetime="2026-12-09">2026-12-09</time><span>Castle Game Engine contributions: <a href="https://github.com/castle-engine/castle-engine/pulls?q=is%3Apr+author%3Amariuz+is%3Amerged">merged pull requests</a> that make the CI faster (Raspberry Pi packing outside QEMU, the right FPC version in Docker jobs) and fix rendering bugs.</span></li>
       <li><time datetime="2026-12-06">2026-12-06</time><a href="https://mapopa.blogspot.com/2026/12/flamerobin-2611-and-2612-background.html">FlameRobin 26.11 and 26.12: background queries, readable statistics and a faster data grid</a></li>
       <li><time datetime="2026-11-28">2026-11-28</time><span><strong>New:</strong> <a href="https://github.com/mariuz/unreal-doom-98">DoomUE '98</a>, the Unreal Engine 5.9 Doom port taken towards an imagined 1998 id Tech 2 / GoldSrc look: baked coloured light, low-poly weapons, remodelled sci-fi maps.</span></li>
       <li><time datetime="2026-11-26">2026-11-26</time><span><strong>New:</strong> <a href="https://github.com/mariuz/minibird">minibird</a>, Firebird SQL as a single executable: one static binary, no install, a <code>.fbdb</code> directory is the database. Inspired by minipg.</span></li>
@@ -104,7 +106,7 @@ permalink: /
       <li><time datetime="2026-04-24">2026-04-24</time><a href="https://mapopa.blogspot.com/2026/04/help-us-test-new-firebird-docker-images.html">Help us test the new Firebird Docker images</a></li>
       <li><time datetime="2026-04-23">2026-04-23</time><a href="https://mapopa.blogspot.com/2026/04/flamerobin-0916-released.html">FlameRobin 0.9.16 released</a></li>
     </ul>
-    <p class="sub" style="margin-top:12px"><strong>Latest releases:</strong> <a href="https://github.com/mariuz/flamerobin/releases">FlameRobin v26.12.2</a> · <a href="https://github.com/mariuz/fbadmin/releases">fbadmin v2.4.1</a> · <a href="https://github.com/mariuz/cloudnative-firebird/releases">cloudnative-firebird v0.198.0</a> · <a href="https://github.com/mariuz/minibird/releases">minibird v0.4.6</a> · <a href="https://github.com/mariuz/firebirdrest/releases">FirebirdREST v0.12.0</a> · <a href="https://github.com/mariuz/castle-quake2/releases">castle-quake2 v0.34.0</a> · <a href="https://github.com/mariuz/castle-quake1/releases">castle-quake1 v0.3.100</a> · <a href="https://github.com/mariuz/castle-doom3/releases">castle-doom3 v0.17.0</a> · <a href="https://github.com/mariuz/HypeCubeJam/releases">HypeCubeJam v0.23.0</a> · <a href="https://github.com/mariuz/electric-firebird/releases">electric-firebird v0.30.0</a></p>
+    <p class="sub" style="margin-top:12px"><strong>Latest releases:</strong> <a href="https://github.com/mariuz/flamerobin/releases">FlameRobin v26.12.6</a> · <a href="https://github.com/mariuz/fbadmin/releases">fbadmin v2.4.1</a> · <a href="https://github.com/mariuz/cloudnative-firebird/releases">cloudnative-firebird v0.199.0</a> · <a href="https://github.com/mariuz/minibird/releases">minibird v0.4.9</a> · <a href="https://github.com/mariuz/firebirdrest/releases">FirebirdREST v0.12.0</a> · <a href="https://github.com/mariuz/castle-quake2/releases">castle-quake2 v0.39.0</a> · <a href="https://github.com/mariuz/castle-quake1/releases">castle-quake1 v0.3.102</a> · <a href="https://github.com/mariuz/castle-doom3/releases">castle-doom3 v0.20.0</a> · <a href="https://github.com/mariuz/HypeCubeJam/releases">HypeCubeJam v0.23.0</a> · <a href="https://github.com/mariuz/electric-firebird/releases">electric-firebird v0.30.0</a> · <a href="https://github.com/mariuz/drizzle-firebird/releases">drizzle-firebird v0.12.0</a> · <a href="https://github.com/mariuz/perl-dbd-firebird/releases">DBD::Firebird 1.55</a></p>
     <p class="sub"><a href="https://mapopa.blogspot.com">All posts →</a></p>
   </section>
 
@@ -150,7 +152,7 @@ permalink: /
     <div class="grid">
       <div class="card"><h4><a href="https://github.com/mariuz/minibird">minibird</a></h4>
         <p>Firebird SQL as a single executable: SQL shell, <code>run</code> a server around your app, or <code>serve</code>. No install, no system service.</p>
-        <div class="meta"><a href="https://github.com/mariuz/minibird/releases/latest">v0.4.6</a><span class="tag">Go</span></div></div>
+        <div class="meta"><a href="https://github.com/mariuz/minibird/releases/latest">v0.4.9</a><span class="tag">Go</span></div></div>
       <div class="card"><h4><a href="https://github.com/mariuz/electric-firebird">electric-firebird</a></h4>
         <p>The real Firebird engine compiled to WASM, running in the browser with no server. PGlite-style async API.</p>
         <div class="meta"><a href="https://mariuz.github.io/electric-firebird/">Live demo</a><span class="tag">TypeScript / WASM</span></div></div>
@@ -169,6 +171,9 @@ permalink: /
       <div class="card"><h4><a href="https://github.com/mariuz/firebirdrest-js">firebirdrest-js</a></h4>
         <p>The supabase-js query API (from, select, filters, rpc, upserts) for FirebirdREST.</p>
         <div class="meta"><span class="tag">JavaScript</span></div></div>
+      <div class="card"><h4><a href="https://github.com/mariuz/drizzle-firebird">drizzle-firebird</a> <span class="tag">New</span></h4>
+        <p>Drizzle ORM driver for Firebird 3, 4 and 5, built on node-firebird.</p>
+        <div class="meta"><a href="https://github.com/mariuz/drizzle-firebird/releases">v0.12.0</a><span class="tag">TypeScript</span></div></div>
     </div>
 
     <h3>Tools</h3>
@@ -228,7 +233,7 @@ permalink: /
   </section>
 
   <footer>
-    Updated 8 December 2026 · <a href="https://github.com/mariuz/mariuz.github.io">Source</a> · <a href="https://mapopa.blogspot.com/feeds/posts/default">Blog feed</a>
+    Updated 11 December 2026 · <a href="https://github.com/mariuz/mariuz.github.io">Source</a> · <a href="https://mapopa.blogspot.com/feeds/posts/default">Blog feed</a>
   </footer>
 </div>
 </body>
