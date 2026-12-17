@@ -1,0 +1,125 @@
+const fs = require('fs'), path = require('path');
+const { pages, warnings } = require('./pages.js');
+const { esc } = require('./kit.js');
+// Output folder: the published book, one level up, unless another is given.
+const out = process.argv[2] || path.join(__dirname, '..'), URL_ = 'https://mariuz.github.io/42-years-of-firebird/';
+const spreads = []; for (let i = 0; i < pages.length; i += 2) spreads.push([i, i + 1]);
+const label = i => i === 0 ? 'Cover' : i === spreads.length - 1 ? 'Page 15 and one more thing' : `Pages ${i * 2 - 1}–${i * 2}`;
+const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="wash" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".015" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70"/><feGaussianBlur stdDeviation="7"/></filter>
+</defs></svg>`;
+const desc = 'An illustrated history of the Firebird relational database: from a spare bedroom in Groton in 1984, through InterBase and Borland, to the open-source phoenix of 2026.';
+const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>42 Years of Firebird: An Illustrated History, 1984–2026</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${URL_}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="42 Years of Firebird">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${URL_}">
+<meta property="og:image" content="${URL_}social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Cpath d='M50 108C8 100 2 60 24 32c2 14 8 20 16 20C34 22 52 10 70 0c-4 24 20 34 24 64 2 26-18 42-44 44z' fill='%23e8452c'/%3E%3Cpath d='M52 104c-22-4-24-28-8-42 4 10 12 10 16 2 4-8 6-12 8-18 14 24 12 54-16 58z' fill='%23ffd84d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/PatrickHand.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Patrick Hand";src:url(fonts/PatrickHand.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Caveat Brush";src:url(fonts/CaveatBrush.woff2) format("woff2");font-display:block}
+:root{--bg:#f6f1e8;--text:#2a1a22;--muted:#6d5a60;--line:#ddd2c2;--card:#fffdf7;--accent:#b5400f}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1519;--text:#f1e8e2;--muted:#b5a5a5;--line:#3d3136;--card:#271e23;--accent:#ff9a5c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1120px;margin:0 auto;padding:16px 16px 48px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+nav button,nav select{font:inherit;height:44px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:6px}
+nav button{width:44px;font-size:20px;line-height:1;cursor:pointer}nav button:disabled{opacity:.35;cursor:default}
+nav select{padding:0 12px;min-width:0;max-width:270px}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0 auto;max-width:max(640px,calc((100vh - 110px)*1.46))}
+.js .spread:not(.on){display:none}
+.spread+.spread{margin-top:48px}.js .spread+.spread{margin-top:0}
+article{min-width:0;scroll-margin-top:90px}
+.sheet{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fffdf7;font-family:"Patrick Hand","Comic Sans MS",cursive}
+.sheet .brush{font-family:"Caveat Brush","Patrick Hand",cursive}
+h2{font-size:21px;line-height:1.3;margin:22px 0 8px;font-weight:600}
+p{margin:0 0 16px}
+.src{font-size:14px;color:var(--muted)}.src b{font-weight:600}
+.src ul{margin:4px 0 0;padding:0;list-style:none}.src li{margin:4px 0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer div{max-width:1120px;margin:0 auto;padding:20px 16px 32px}
+@media (max-width:720px){.spread{grid-template-columns:minmax(0,1fr);gap:32px;max-width:640px}main{padding:8px 10px 40px}nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin-bottom:8px}}
+@media print{nav,footer{display:none}.js .spread:not(.on){display:grid}.spread{break-after:page}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+${defs}
+<main>
+<h1>42 Years of Firebird: an illustrated history, 1984–2026</h1>
+<nav aria-label="Pages">
+<button id="prev" aria-label="Previous pages">‹</button>
+<select id="pick" aria-label="Go to pages">${spreads.map((_, i) => `<option value="${i}">${label(i)}</option>`).join('')}</select>
+<button id="next" aria-label="Next pages">›</button>
+</nav>
+${spreads.map((s, i) => `<section class="spread${i ? '' : ' on'}" aria-label="${label(i)}">${s.map(n => pages[n]).map(g => `
+<article id="${g.slug}">
+<svg class="sheet" viewBox="0 0 700 980" role="img" aria-label="${esc(g.alt).replace(/"/g, '&quot;')}">${g.art}</svg>
+<h2>${esc(g.title)}</h2>
+<p>${esc(g.text)}</p>${g.src.length ? `
+<div class="src"><b>${g.slug === 'about' ? 'Links' : 'Sources'}</b><ul>${g.src.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>` : ''}
+</article>`).join('')}
+</section>`).join('\n')}
+</main>
+<footer><div>Published by <a href="https://mariuz.github.io/">Mariuz</a>. Get Firebird at <a href="https://firebirdsql.org/">firebirdsql.org</a>. An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Patrick Hand and Caveat Brush, under the SIL Open Font License.</div></footer>
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('.spread')),pick=document.getElementById('pick'),prev=document.getElementById('prev'),next=document.getElementById('next'),cur=0;
+  function show(i,push){
+    i=Math.max(0,Math.min(S.length-1,i));
+    S.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    if(i!==cur)window.scrollTo(0,0);
+    cur=i;pick.value=i;prev.disabled=i===0;next.disabled=i===S.length-1;
+    if(push)history.pushState(null,'',i?'#'+S[i].querySelector('article').id:location.pathname+location.search);
+  }
+  function fromHash(){
+    var el=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1))),s=el&&el.closest('.spread');
+    show(s?S.indexOf(s):0);
+    if(s&&el!==s.querySelector('article')&&innerWidth<=720)el.scrollIntoView();
+  }
+  prev.onclick=function(){show(cur-1,1)};next.onclick=function(){show(cur+1,1)};
+  pick.onchange=function(){show(+pick.value,1)};
+  addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target===pick)return;
+    if(e.key==='ArrowRight'&&cur<S.length-1)show(cur+1,1);else if(e.key==='ArrowLeft'&&cur>0)show(cur-1,1);
+  });
+  addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);
+  var x0,y0;addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>70&&Math.abs(dy)<40&&!(window.visualViewport&&visualViewport.scale>1.05)){var n=cur+(dx<0?1:-1);if(n>=0&&n<S.length)show(n,1)}},{passive:true});
+  fromHash();
+})();
+</script>
+</body>
+</html>
+`;
+(async () => {
+  fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
+  const w = require('wawoff2');
+  for (const f of ['PatrickHand', 'CaveatBrush']) {
+    fs.writeFileSync(path.join(out, 'fonts', f + '.woff2'), await w.compress(fs.readFileSync(`${__dirname}/fonts/${f}.ttf`)));
+  }
+  fs.writeFileSync(path.join(out, 'index.html'), html);
+  const tmp = path.join(__dirname, 'preview'); fs.mkdirSync(tmp, { recursive: true });
+  // contact sheets for checking the art by eye, and the social card
+  const head = html.match(/<style>[\s\S]*?<\/style>/)[0].replace(/url\(fonts/g, `url(file:///${path.resolve(out).replace(/\\/g, '/')}/fonts`);
+  const svg = (g, w) => `<svg class="sheet" style="width:${w}px;flex:none" viewBox="0 0 700 980">${g.art}</svg>`;
+  for (let i = 0; i < pages.length; i += 2) fs.writeFileSync(`${tmp}/sheet${i / 2}.html`, `<meta charset=utf-8>${head}${defs}<div style="display:flex">${svg(pages[i], 700)}${svg(pages[i + 1], 700)}</div>`);
+  fs.writeFileSync(`${tmp}/social.html`, `<meta charset=utf-8>${head}<style>body{background:#fff6e2;overflow:hidden}</style>${defs}<div style="display:flex;gap:18px;padding:0 40px;height:630px;align-items:center;justify-content:center">${svg(pages[0], 432)}${svg(pages[9], 330)}${svg(pages[17], 330)}</div>`);
+  console.log(pages.length, 'pages', (html.length / 1024 | 0) + 'KB', warnings.length ? '\n' + warnings.join('\n') : 'no text warnings');
+})();

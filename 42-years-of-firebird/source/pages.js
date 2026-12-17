@@ -1,0 +1,355 @@
+const K = require('./kit.js');
+const { INK, S, T, cap, say, at, p, line, el, R, wash, bird, chick, egg, nest, person, jim, ann, don, cat, crt, kbd, db, doc, table, tower, desk, sign, tree, cloud, gear, flame, arrow, burst, mail, lock, check, P } = K;
+const X = 35, W = 630, H2 = 309, X2 = 356;
+const A = { a: 'middle' };
+
+const SRC = {
+  ann: ["Ann Harrison's reminiscences on InterBase's beginnings (firebirdsql.org)", 'https://www.firebirdsql.org/en/ann-harrison-s-reminiscences-on-interbase-s-beginnings/'],
+  jim: ['How Jim Starkey remembers it (firebirdsql.org)', 'https://www.firebirdsql.org/en/how-jim-starkey-remembers-it/'],
+  faq: ['History of Firebird, a timeline (Firebird FAQ)', 'https://firebirdfaq.org/faq238'],
+  hist: ['Historical reference (firebirdsql.org)', 'https://www.firebirdsql.org/en/historical-reference/'],
+  paper: ['Software release history (Firebird Enterprise Whitepaper)', 'https://firebirdsql.org/file/documentation/papers_presentations/html/paper-fbent-history.html'],
+  retro: ['Firebird Foundation retrospective (firebirdsql.org)', 'https://firebirdsql.org/en/firebird-foundation-retrospective/'],
+  wiki: ['Firebird (database server) (Wikipedia)', 'https://en.wikipedia.org/wiki/Firebird_(database_server)'],
+  wikiIB: ['InterBase (Wikipedia)', 'https://en.wikipedia.org/wiki/InterBase'],
+  cert: ['Vulnerability note VU#247371 (CERT/CC)', 'https://www.kb.cert.org/vuls/id/247371'],
+  fb25: ['Firebird 2.5 is released (firebirdsql.org, 2010)', 'https://firebirdsql.org/en/news/firebird-2-5-released-10044'],
+  rn25: ['Firebird 2.5 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/2_5/rlsnotes25.html'],
+  fb3: ['Firebird 3.0 is released (firebirdsql.org)', 'https://firebirdsql.org/en/news/firebird-3-0-is-released/'],
+  rn3: ['Firebird 3.0 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/3_0/rlsnotes30.html'],
+  fb4: ['Firebird 4.0 is released (firebirdsql.org)', 'https://firebirdsql.org/en/news/firebird-4-0-is-released/'],
+  rn5: ['Firebird 5.0 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/5_0/rlsnotes50.html'],
+  gh: ['Firebird releases (GitHub)', 'https://github.com/FirebirdSQL/firebird/releases'],
+  road: ['Firebird 6 roadmap (firebirdsql.org, October 2026)', 'https://firebirdsql.org/en/roadmap-v6/'],
+  doom: ['Firebird DOOM, source and how it works (GitHub)', 'https://github.com/mariuz/firebird-doom'],
+  play: ['Play Firebird DOOM in the browser', 'https://mariuz.github.io/firebird-doom/'],
+};
+
+const pages = [];
+const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt, text, src: src.map(k => SRC[k]), art: art() });
+
+/* ---------- cover ---------- */
+page('cover', '42 Years of Firebird',
+  'Cover: an orange phoenix in a teal scarf stands on a hill at sunrise, wings raised, beside a cracked eggshell; a winding path leads back to a small house in the woods.',
+  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About ten minutes to read.', [],
+  () => {
+    const rays = Array.from({ length: 13 }, (_, i) => { const a = Math.PI + i * Math.PI / 12; return `<path d="M350 640L${350 + Math.cos(a - .05) * 620} ${640 + Math.sin(a - .05) * 620}L${350 + Math.cos(a + .05) * 620} ${640 + Math.sin(a + .05) * 620}Z" fill="#ffd27a" opacity=".38"/>`; }).join('');
+    return `<rect x="0" y="0" width="700" height="980" fill="#fff6e2"/><g filter="url(#ink)">` + wash(350, 560, 420, 260, '#ffc46b', .75) + rays + el(350, 640, 178, 178, '#ffd15c', '') +
+      p('M-10 660C80 600 170 640 250 612C350 580 470 640 560 604C620 584 680 600 710 612V990H-10Z', '#a9c3a0', '') +
+      [[40, 660, .8], [96, 648, .95], [160, 652, .75], [530, 640, .8], [676, 646, .9]].map(([x, y, s]) => at(x, y, s, tree('#7fa878'))).join('') +
+      at(568, 566, .68, p('M0 50L60 4L120 50Z', '#8c4a3a') + R(12, 50, 96, 70, '#f4e3c4') + R(26, 64, 24, 24, '#9fd3e0') + R(68, 70, 24, 50, '#7a5a44') + p('M86 24V0H100V35Z', '#b86b52')) +
+      p('M-10 760C120 690 260 700 380 716C520 734 640 720 710 700V990H-10Z', '#6f9f68', '') +
+      p('M618 646C606 700 520 704 524 756C530 806 600 812 596 900H676C680 800 606 792 594 752C588 712 654 694 636 646Z', '#efd6a2', '') +
+      p('M-10 872C160 830 420 900 710 850V990H-10Z', '#4f8357', '') +
+      at(214, 500, 1.5, bird({ wing: 'up' })) +
+      at(520, 826, 1, p('M0 34L14 22 26 38 38 20 52 36 66 22 78 36C80 66 62 82 39 82C16 82 -2 66 0 34Z', '#ffeec9') + `<circle cx="28" cy="58" r="7" fill="#f2a65a"/><circle cx="56" cy="54" r="5" fill="#f2a65a"/>`) +
+      at(598, 846, .8, p('M0 30L16 14 30 30 44 12 56 34C50 52 8 52 0 30Z', '#ffeec9')) +
+      line('M60 900l6 -22M74 902l2 -26M88 902l10 -20M620 900l6 -22M634 902l2 -26M650 902l10 -20M180 930l4 -18M194 930l8 -16', 4, '#2f6140') + '</g>' +
+      `<g class="brush" text-anchor="middle"><text x="350" y="158" font-size="158" fill="#b3261e">42 YEARS</text><text x="350" y="262" font-size="106" fill="#e0561c">OF FIREBIRD</text><text x="350" y="328" font-size="54" fill="#1d7474">1984–2026</text></g>`;
+  });
+
+page('about', 'About this book',
+  'A quiet page. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.',
+  'Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original.',
+  [], () => {
+    const id = [['https://www.bytebase.com/40-years-of-postgres/']];
+    return `<rect width="700" height="980" fill="#fffdf7"/><g filter="url(#ink)">` + wash(350, 560, 260, 120, '#ffe2a8', .8) + line('M110 640H590', 3) +
+      at(150, 548, .9, egg()) + at(268, 516, .84, chick()) + at(420, 446, .82, bird({ wing: 'down' })) + '</g>' +
+      [['1984', 186], ['the InterBase years', 322], ['2000 and after', 506]].map(([t, x]) => T(x, 676, t, 23, { ...A, c: '#7a5a50' })).join('') +
+      T(70, 766, 'Your guide', 30) + ['An egg, then a chick, then a phoenix. One bird the whole way:', 'the code that began as InterBase is the code that became Firebird.'].map((l, i) => T(70, 802 + i * 30, l, 23)).join('') +
+      T(70, 882, 'People are drawn as cartoon figures, not likenesses.', 20, { c: '#7a5a50' }) + T(70, 908, 'Speech bubbles are invented. Dates and facts are sourced.', 20, { c: '#7a5a50' });
+  });
+pages[1].src = [['40 Years of Postgres (Bytebase), the inspiration for this format', 'https://www.bytebase.com/40-years-of-postgres/'], ['More Firebird projects by Mariuz', 'https://mariuz.github.io/']];
+
+/* ---------- 1 ---------- */
+page('before', 'Before the bird',
+  'At DEC in the 1970s Jim Starkey types Datatrieve on a terminal while an egg sits in a nest. A tangle of linked boxes stands for network databases; then a tidy table appears and the egg starts tapping.',
+  'In the 1970s Jim Starkey wrote Datatrieve at Digital Equipment Corporation, a query language that ran over flat files. Conventional wisdom said only network databases could carry commercial work. Datatrieve’s users wanted more: flexibility, better concurrency and atomic transactions.',
+  ['ann', 'faq'], () =>
+  P(X, 92, W, 258, '#e9f1ec', () => [
+    wash(120, 90, 170, 80, '#bcd9cf') + R(470, 66, 124, 76, '#bfe3ef') + line('M532 66v76M470 104h124') + desk(198) + at(150, 66, .9, jim({ arm: 'type' })) + at(290, 62, 1, crt('DATA\nTRIEVE', { size: 22 })) + at(300, 206, .95, kbd()) + at(500, 188, .8, nest()) + at(506, 122, .72, egg()) + at(498, 196, .86, nest()),
+    cap(12, 12, 'DEC · 1976') + cap(132, 12, 'Jim Starkey writes a query language for plain files.', 490)]) +
+  P(X, 362, W, 236, '#fbe9dc', () => {
+    const b = [[250, 60], [340, 110], [270, 160], [430, 62], [440, 166], [530, 116], [350, 190]];
+    return [wash(400, 130, 190, 90, '#f6c9ae') + line('M280 76C360 20 420 130 460 80C520 10 560 100 556 130M280 76C230 130 420 140 370 126C330 110 470 200 468 182M300 176C340 100 420 60 460 80M380 206C460 240 560 190 556 130M370 126C420 40 560 60 556 130M300 176C210 120 260 80 280 76', 3, '#b04a3a') +
+      b.map(([x, y]) => R(x, y, 60, 32, '#fff', 4) + line(`M${x + 10} ${y + 12}h40M${x + 10} ${y + 21}h26`, 2.2, '#8a98a5')).join('') + at(50, 116, .88, person({ style: 'bob', hair: '#3a2a3a', shirt: '#7a6a9a', mood: 'flat', arm: 'point' })),
+      cap(12, 12, 'Serious business runs on network databases.') + say(134, 80, 'Follow the pointers...', 260, 112, 112)];
+  }) +
+  P(X, 610, W, 226, '#fdf3d6', () => [
+    wash(250, 130, 180, 80, '#ffe09a') + desk(176, 630, 300) + at(170, 76, 1.1, table(170, 100)) + at(470, 168, .9, nest()) + at(474, 92, .84, egg(1)) + at(466, 176, .97, nest()) + burst(506, 96, 44),
+    cap(12, 12, 'Rows and columns look simpler. Can they keep up?') + say(440, 84, 'Tap. Tap.', 200, 486, 110)]) +
+  `<g filter="url(#ink)"><rect x="35" y="850" width="630" height="76" rx="8" fill="#ffe9c9"/></g>` + T(60, 883, 'Jim Starkey', 27) + T(60, 911, 'Wrote Datatrieve, then InterBase, the ancestor of Firebird.', 22, { c: '#a03c1a' }));
+
+/* ---------- 2 ---------- */
+page('eureka', 'Eureka, in the shower',
+  'A house in the woods with steam pouring from a bathroom window and a shout of Eureka. Below, old and new copies of a record sit side by side, a reader looks calmly at the old one, and an undo simply drops the new copy.',
+  'The idea has an address: a blue-tiled shower at 297 Reedy Meadow Road, Groton. Starkey had been playing with keeping shadow copies of records so readers got a repeatable view. One morning he saw that shadows could also prevent update conflicts and undo failed transactions. He began coding a database called jrd.',
+  ['ann', 'wikiIB'], () =>
+  P(X, 92, W, 290, '#d8ecf0', () => [
+    wash(330, 60, 320, 60, '#fff3c9') + at(70, 240, 1.5, tree()) + at(150, 232, 1.2, tree('#5c9150')) + at(560, 238, 1.6, tree()) + at(620, 232, 1.1, tree('#5c9150')) + p('M-10 226C200 210 420 214 640 228V300H-10Z', '#9cc08a') +
+    p('M196 110L330 34L464 110Z', '#8c4a3a') + R(214, 110, 232, 136, '#f4e3c4') + line('M214 136h232M214 162h232M214 188h232M214 214h232', 1.6, '#d8bd90') + R(240, 170, 46, 76, '#7a5a44') + R(344, 122, 76, 66, '#8fd0e4') + line('M382 122v66M344 154h76') + [0, 1, 2].map(i => el(352 + i * 26, 118 - i * 5, 20, 14, '#fff', 'stroke="#9ab" stroke-width="2"')).join('') + el(404, 92, 24, 16, '#fff', 'stroke="#9ab" stroke-width="2"') + el(430, 72, 18, 12, '#fff', 'stroke="#9ab" stroke-width="2"'),
+    cap(12, 12, 'Groton, Massachusetts', 300) + say(526, 92, 'Eureka!', 200, 424, 138, 34)]) +
+  P(X, 394, H2, 250, '#fdf3d6', () => [
+    wash(150, 160, 120, 60, '#ffe09a') + at(50, 108, 1, doc(86, 100, '#e3ded2')) + at(176, 108, 1, doc(86, 100, '#fff')) + arrow(142, 158, 170, 158) + T(93, 232, 'old', 22, A) + T(219, 232, 'new', 22, A),
+    cap(12, 12, 'Don’t overwrite a record. Keep the old one as a shadow.', 262)]) +
+  P(X2, 394, H2, 250, '#e9f1ec', () => [
+    wash(130, 150, 120, 60, '#bcd9cf') + desk(214, 309) + at(40, 92, .8, ann({ arm: 'hold' })) + at(156, 160, .72, doc(80, 80, '#e3ded2')) + at(236, 148, .6, doc(80, 100, '#fff')),
+    cap(12, 12, 'Readers see a steady picture.', 262) + say(224, 98, 'All quiet here.', 120, 124, 128, 21)]) +
+  P(X, 656, W, 270, '#fbe9dc', () => [
+    wash(330, 170, 260, 80, '#f9d3b6') + desk(222) + at(96, 124, 1, doc(84, 96, '#e3ded2')) + at(262, 92, 1, `<g transform="rotate(16)">${doc(84, 96, '#fff')}</g>`) + line('M270 90L336 196M346 106L256 186', 7, '#e8452c') + p('M352 168H432L420 250H364Z', '#b9c3c9') + line('M380 180l4 58M404 180l-4 58', 2.4) + check('#2d9a5f').replace('<path', '<path transform="translate(124 104)"') + at(502, 212, .9, nest()) + at(506, 134, .86, egg(1)) + at(498, 220, .97, nest()) + burst(540, 138, 48),
+    cap(12, 12, 'Need to undo? Drop the new copy. The old one never left.') + say(514, 92, 'Crack!', 200, 540, 130)]));
+
+/* ---------- 3 ---------- */
+page('door', 'A door for a desk',
+  'Jim codes at a desk made from a door laid over two filing cabinets in a spare room. Two Siamese cats sleep on warm computers, a technician vacuums up cat hair, and a chick hatches next to a sign reading Groton Database Systems.',
+  'Starkey founded the company the day after Labor Day weekend in 1984, and Don DePalma and Ann Harrison joined him. Starting capital was $243.50: a comfortable chair, and two filing cabinets to hold up the door that served as a desk. Workstation maker Apollo was the first major deal. Groton Database Systems left its initials behind, and “gds” still turns up in Firebird today.',
+  ['ann', 'jim', 'faq'], () =>
+  P(X, 92, W, 280, '#fdf0d8', () => [
+    wash(200, 80, 240, 70, '#ffe0a0') + R(40, 66, 96, 84, '#bfe3ef') + line('M88 66v84M40 108h96') + at(62, 152, .44, tree()) + p('M-10 250H640V290H-10Z', '#c98b5a') +
+    at(226, 66, .9, jim({ arm: 'type' })) + R(170, 196, 330, 16, '#b5763d') + `<circle cx="482" cy="204" r="5" fill="#ffd84d" stroke="${INK}" stroke-width="2"/>` + R(184, 212, 66, 58, '#9fb0b8') + R(420, 212, 66, 58, '#9fb0b8') + line('M184 240h66M420 240h66M210 226h14M210 254h14M446 226h14M446 254h14') + at(360, 86, .78, crt('jrd', { size: 30 })) + at(530, 168, .62, p('M0 10C0 -6 60 -6 60 10V60H120V90H0Z', '#7a6a9a') + line('M20 90v40M100 90v40', 6)),
+    cap(12, 12, 'September 1984') + cap(170, 12, 'A spare bedroom, a door, two filing cabinets.', 440) + say(548, 104, 'Total budget: $243.50', 120, 488, 150, 22)]) +
+  P(X, 384, H2, 256, '#e9f1ec', () => [
+    wash(150, 150, 130, 70, '#bcd9cf') + desk(220, 309) + at(26, 128, .78, crt('zzz')) + at(168, 128, .78, crt('zz')) + at(28, 72, .9, cat()) + at(172, 72, .9, cat('#f0e2c8', '#5a4438')),
+    cap(12, 12, 'Cassandra and Hector supervise.', 280)]) +
+  P(X2, 384, H2, 256, '#fbe9dc', () => [
+    wash(160, 150, 130, 70, '#f6c9ae') + p('M-10 226H320V260H-10Z', '#c98b5a') + at(44, 100, .74, person({ style: 'short', hair: '#222', shirt: '#4a6fa5', arm: 'hold' })) + line('M164 206L222 112', 8, '#7a8890') + p('M140 206H196L206 226H130Z', '#b9c3c9') + at(232, 134, .7, crt('!')) + [[180, 180], [214, 196], [222, 172], [206, 160]].map(([x, y]) => line(`M${x} ${y}q6 -8 10 0t10 -2`, 2, '#7a5a44')).join(''),
+    cap(12, 12, 'Apollo’s crew comes weekly to vacuum out the cat hair.', 276)]) +
+  P(X, 652, W, 274, '#d8ecf0', () => [
+    wash(300, 120, 260, 80, '#fff3c9') + p('M-10 222C200 208 420 212 640 224V280H-10Z', '#9cc08a') + line('M92 232V120M330 232V120', 8, '#8a5a34') + at(66, 88, 1, sign(290, '', '#fff', 26, 86)) + T(211, 126, 'GROTON DATABASE', 27, { ...A }) + T(211, 158, 'SYSTEMS', 27, A) + at(430, 108, .9, chick({ wing: 'up' })) + p('M418 214L432 198 446 218 462 196 480 218 496 198 510 216 524 200 536 214C540 250 516 262 478 262C440 262 416 250 418 214Z', '#ffeec9') + `<circle cx="452" cy="238" r="7" fill="#f2a65a"/><circle cx="500" cy="240" r="5" fill="#f2a65a"/>`,
+    cap(12, 12, 'The company is named after the town.') + say(536, 78, 'Hello, world!', 200, 512, 132)]));
+
+/* ---------- 4 ---------- */
+page('versions', 'Readers don’t block writers',
+  'First, a queue of grumpy people waits behind a padlocked table. Then a record is shown as a chain of versions, with a reader on version 2 while a writer adds version 3. Finally the chick sweeps old versions into a dustpan.',
+  'This is the multi-generational architecture, today usually called MVCC. Each update creates a new record version, so a long report can read a consistent snapshot while others keep writing. Rollback is simple and crash recovery is automatic. The price is housekeeping: versions nobody needs must be swept away.',
+  ['ann', 'wiki'], () =>
+  P(X, 92, W, 236, '#f3dfdc', () => [
+    wash(460, 130, 160, 70, '#e8b8b0') + p('M-10 216H640V240H-10Z', '#c0a09a') + at(30, 96, .8, person({ style: 'bald', hair: '#555', shirt: '#8a98a5', mood: 'flat' })) + at(146, 96, .8, ann({ mood: 'flat' })) + at(262, 96, .8, don({ mood: 'flat' })) + at(424, 92, 1.1, table(140, 100)) + at(470, 104, 1.15, lock()),
+    cap(12, 12, 'The old way: one at a time, please.') + say(400, 78, 'Still waiting...', 200, 336, 128)]) +
+  P(X, 340, W, 330, '#fdf3d6', () => [
+    wash(320, 180, 280, 90, '#ffe09a') + [['v1', 60, '#e3ded2'], ['v2', 250, '#cfe6dc'], ['v3', 440, '#ffd9b0']].map(([t, x, c]) => at(x, 92, 1, R(0, 0, 128, 78, c, 6) + T(64, 50, t, 36, A))).join('') + arrow(246, 131, 194, 131) + arrow(436, 131, 384, 131) + at(120, 216, .74, ann({ arm: 'point' })) + arrow(248, 246, 300, 180, '#1d8a8a', 5) + at(560, 216, .74, don({ arm: 'point' }), 1) + arrow(460, 250, 500, 180, '#e0561c', 5),
+    cap(12, 12, 'The new way: every change adds a version.') + T(66, 252, 'reader', 25, { ...A, c: '#146a6a' }) + T(590, 252, 'writer', 25, { ...A, c: '#b5400f' }) + say(352, 226, 'I’m reading v2.', 150, 218, 258, 21) + say(370, 288, 'I’m saving v3.', 150, 486, 270, 21)]) +
+  P(X, 682, W, 244, '#e9f1ec', () => [
+    wash(260, 150, 220, 70, '#bcd9cf') + p('M-10 206H640V250H-10Z', '#b9d3c6') + at(112, 74, .95, chick({ wing: 'up' })) + line('M98 112L214 200', 7, '#8a5a34') + p('M200 186L228 176L262 214L214 222Z', '#e8c15a') + line('M218 198l12 18M230 190l16 22', 2) + at(282, 162, .62, doc(70, 74, '#e3ded2')) + at(330, 178, .55, `<g transform="rotate(-14)">${doc(70, 74, '#e3ded2')}</g>`) + at(380, 160, .62, `<g transform="rotate(10)">${doc(70, 74, '#e3ded2')}</g>`) + p('M470 196H590L576 226H486Z', '#e0561c') + line('M590 198l36 -22', 8, '#e0561c') + T(530, 218, '', 16),
+    cap(12, 12, 'When nobody needs an old version, sweep it out.') + say(346, 108, 'Tidy database, fast database.', 170, 226, 122)]));
+
+/* ---------- 5 ---------- */
+page('name', 'Picking a name',
+  'Three columns of syllables on a blackboard with Inter, ba and se circled. A small office with a sagging floor sits above a donut shop. Someone trips over a power cord; a moment later the database is simply back.',
+  'Better names kept failing trademark search, so the founders made lists and took a syllable from each column: InterBase, around 1986. By then they were a company of seven, working above what became a donut shop. They ran everything on their own database, and tripping over the power cord was a regular test of crash recovery.',
+  ['jim', 'ann', 'faq'], () =>
+  P(X, 92, W, 290, '#f1e3cc', () => {
+    const c = (x, L, k) => L.map((t, i) => T(x, 128 + i * 42, t, 33, { ...A, c: i === k ? '#ffe06a' : '#b9d3c6' })).join('');
+    return [R(150, 66, 450, 206, '#2f5d50', 4) + line('M300 82v172M450 82v172', 2, '#8fb5a6') + at(6, 110, .9, ann({ arm: 'point' })) + line('M180 160C180 136 274 136 274 160C274 184 180 184 180 160ZM346 116C346 94 410 94 410 116C410 140 346 140 346 116ZM488 202C488 178 560 178 560 202C560 226 488 226 488 202Z', 3.5, '#ffe06a') + at(566, 190, .62, chick()),
+      cap(12, 12, 'One syllable from column A, one from B, one from C.') + c(226, ['Data', 'Inter', 'Rela', 'Omni'], 1) + c(378, ['ba', 'to', 'vi', 'lo'], 0) + c(524, ['nix', 'rex', 'se', 'dex'], 2)];
+  }) +
+  P(X, 394, W, 270, '#d8ecf0', () => [
+    at(60, 60, 1, cloud()) + at(500, 50, 1.1, cloud()) + p('M-10 236H640V280H-10Z', '#b9b3a8') + R(150, 84, 330, 156, '#f2d2b0') + p('M136 84H494L480 62H150Z', '#8c4a3a') + [0, 1, 2, 3].map(i => R(172 + i * 76, 98, 50, 44, '#fff3c9') + el(197 + i * 76, 124, 10, 11, ['#f2c6a0', '#c98f66', '#f2c6a0', '#8d5b3c'][i]) + p(`M${182 + i * 76} 142q15 -16 30 0Z`, ['#4f7d6a', '#9a4f6b', '#c98b3b', '#4a6fa5'][i])).join('') + line('M150 156Q315 172 480 156', 5) + R(170, 184, 190, 56, '#bfe3ef') + R(392, 176, 60, 64, '#7a5a44') + at(170, 164, 1, R(0, 0, 190, 34, '#f59ab0', 4)) + el(520, 170, 32, 32, '#e8a05c') + el(520, 170, 11, 11, '#d8ecf0') + line('M500 154l6 6M532 150l-4 8M544 172l-9 1M506 190l6 -6', 4, '#e0466a') + T(265, 188, 'DONUTS', 25, A),
+    cap(12, 12, 'Seven people, one sagging floor.') + say(544, 66, 'Smells better than the dry cleaner!', 124, 466, 124, 20)]) +
+  P(X, 676, H2, 250, '#fbe9dc', () => [
+    wash(150, 150, 130, 60, '#f6c9ae') + p('M-10 216H320V260H-10Z', '#c98b5a') + at(192, 104, .74, crt('', { c: '#222' })) + `<g transform="rotate(-20 90 150)">${at(50, 92, .68, don({ arm: 'both', mood: 'oh' }))}</g>` + line('M204 206C170 232 140 200 108 226C90 238 70 232 52 230', 5) + R(28, 222, 24, 16, '#fff'),
+    cap(12, 12, 'Trip over the power cord?')]) +
+  P(X2, 676, H2, 250, '#e9f1ec', () => [
+    wash(150, 150, 130, 60, '#bcd9cf') + desk(208, 309) + at(38, 90, .88, crt('READY', { size: 26 })) + at(186, 92, .8, chick({ wing: 'up', eye: 'shut' })),
+    cap(12, 12, 'It just comes back.') + say(236, 76, 'Ta-da!', 120, 246, 106)]));
+
+/* ---------- 6 ---------- */
+page('fish', 'Changing hands',
+  'Three fish, each swallowing the next: Borland, Ashton-Tate and InterBase. The chick looks out from the smallest fish. Then the chick arrives in California with a suitcase and gets new tools: stored procedures, a Windows port and SuperServer.',
+  'Ashton-Tate, the dBASE company, took a stake and then exercised its option to buy InterBase in 1991. That October Borland bought Ashton-Tate and got InterBase, then at version 3, with it. Part of the company moved to Scotts Valley, California. Under Borland it gained stored procedures, a Windows port and SuperServer.',
+  ['jim', 'hist', 'faq'], () =>
+  P(X, 92, W, 330, '#bfe3ef', () => {
+    const fish = (s, c, e) => `<g transform="scale(${s})">` + p('M0 60C40 -6 150 -14 206 34L262 4C254 40 254 80 262 116L206 86C150 134 40 126 0 60Z', c) + p('M96 12C112 -14 150 -18 168 -8L160 18Z', c) + line('M76 28C92 46 92 76 76 96', 3) + el(46, 42, 10 + e, 10 + e, '#fff') + `<circle cx="43" cy="43" r="5" fill="${INK}"/>` + '</g>';
+    return [wash(300, 170, 320, 120, '#dff2f6') + line('M20 80q14 -10 28 0t28 0M500 290q14 -10 28 0t28 0M40 300q14 -10 28 0t28 0M330 62q14 -10 28 0t28 0', 3, '#7fb6c8') +
+      at(252, 92, 1, fish(1.4, '#e8705a', 1)) + p('M252 176C286 150 296 150 300 176C296 206 286 206 252 176Z', '#7a2f28') + at(128, 112, 1, fish(.84, '#f2b04c', 0)) + p('M128 164C150 148 158 148 162 164C158 182 150 182 128 164Z', '#8a5a1c') + at(30, 128, 1, fish(.46, '#8fcf9c', 2)) + [[24, 110, 6], [34, 92, 4], [18, 78, 5]].map(([x, y, r]) => el(x, y, r, r, '#fff', `stroke="#7fb6c8" stroke-width="2"`)).join(''),
+      cap(12, 12, '1991: a very busy year in the food chain.') + T(92, 222, 'InterBase', 23, A) + line('M92 202V186', 2.5) + T(262, 170, 'Ashton-Tate', 21, A) + T(470, 190, 'Borland', 40, { ...A, c: '#fff' }) + say(108, 88, 'Is this normal?', 200, 52, 140)];
+  }) +
+  P(X, 434, H2, 492, '#fdf0d8', () => [
+    wash(160, 160, 150, 90, '#ffd98a') + el(236, 136, 34, 34, '#ffc93c') + p('M-10 350C60 300 130 330 200 310C250 296 290 310 330 320V500H-10Z', '#9cc08a') + p('M-10 420C100 390 200 410 330 396V500H-10Z', '#e8cf98') + line('M62 420C66 340 58 290 70 232', 11, '#8a5a34') + [[-50, 10], [-40, -22], [0, -40], [42, -22], [50, 12]].map(([x, y]) => p(`M70 232Q${70 + x * .5} ${232 + y - 16} ${70 + x} ${232 + y + 12}Q${70 + x * .6} ${232 + y + 4} 70 232Z`, '#5c9150')).join('') + at(128, 290, 1.05, chick()) + R(246, 400, 50, 40, '#a8743c') + line('M260 400v-9h22v9', 4),
+    cap(12, 12, 'Part of the company moves to Scotts Valley, California.', 270) + say(206, 240, 'Warmer than Groton.', 130, 206, 290)]) +
+  P(X2, 434, H2, 240, '#e9f1ec', () => [
+    wash(150, 140, 130, 60, '#bcd9cf') + desk(196, 309) + R(30, 96, 110, 100, '#fff', 4) + at(192, 92, .8, crt('EXECUTE\nPROCEDURE', { size: 18 })) + `<g text-anchor="start">${['CREATE', ' PROCEDURE', '  ... SUSPEND;', 'END'].map((l, i) => T(38, 120 + i * 21, l, 15)).join('')}</g>` + arrow(148, 142, 184, 142),
+    cap(12, 12, 'New tools: stored procedures...', 280)]) +
+  P(X2, 686, H2, 240, '#fbe9dc', () => [
+    wash(150, 140, 130, 60, '#f6c9ae') + desk(206, 309) + at(34, 84, .82, tower('Super\nServer', '#ffe0b0')) + R(140, 92, 136, 104, '#4a8fb5', 4) + line('M208 92v104M140 144h136', 6),
+    cap(12, 12, '...a Windows port, and SuperServer.', 280)]));
+
+/* ---------- 7 ---------- */
+page('lights', 'Lights out?',
+  'A dark office with empty chairs and the chick holding a candle. Then letters fly between people around a world map. Finally a newspaper reads: InterBase goes open source.',
+  'In late 1999 Borland, by then called Inprise, halted work on version 6. Its key InterBase people resigned. Customers and developers organised as the InterBase Developer Initiative and made it plain that serious businesses depended on the database. On 3 January 2000 Inprise announced it would open the source.',
+  ['hist', 'paper', 'faq'], () =>
+  P(X, 92, W, 270, '#2d2a44', () => [
+    wash(420, 170, 130, 90, '#ffcf6a', .55) + R(60, 66, 130, 100, '#171630') + line('M125 66v100M60 116h130', 3) + el(158, 92, 12, 12, '#fff3c9', '') + p('M-10 226H640V280H-10Z', '#211e36') + R(230, 160, 120, 12, '#4a4468') + line('M244 172v58M336 172v58', 5) + at(254, 92, .56, crt('', { c: '#111' })) + R(90, 186, 70, 54, '#5a4a3a') + line('M90 200h70M112 186v-10M130 186v-18', 4) + at(410, 108, .86, chick({ eye: 'up' })) + R(528, 176, 18, 50, '#fff8e6') + at(537, 176, .34, flame()),
+    cap(12, 12, 'Late 1999 · Version 6 is stopped. People leave.') + say(400, 82, 'Is this the end?', 200, 450, 112)]) +
+  P(X, 374, W, 280, '#d8ecf0', () => [
+    p('M40 110C80 70 160 70 190 100C200 130 160 140 150 170C140 210 120 200 116 170C80 160 40 150 40 110Z', '#b5d3a6', '') + p('M286 96C330 66 440 70 540 84C590 100 560 140 520 140C500 170 470 160 450 140C420 150 400 140 390 150C396 200 370 240 346 200C330 170 300 160 286 96Z', '#b5d3a6', '') + p('M510 196C540 180 586 190 580 220C560 240 516 236 510 196Z', '#b5d3a6', '') +
+    line('M110 130Q220 50 330 116M330 116Q450 40 510 112M510 112Q590 160 546 208M110 130Q220 260 350 190M350 190Q450 260 546 208', 3, '#e0561c') + [[110, 130, '#c98b3b'], [330, 116, '#9a4f6b'], [510, 112, '#4f7d6a'], [546, 208, '#4a6fa5'], [350, 190, '#7a6a9a']].map(([x, y, c]) => p(`M${x - 19} ${y + 28}q19 -34 38 0Z`, c) + el(x, y, 13, 14, '#f2c6a0')).join('') + at(196, 66, .7, mail()) + at(404, 62, .7, mail()) + at(168, 168, .7, mail()) + at(430, 216, .7, mail()),
+    cap(12, 12, 'The users refuse to let go.') + cap(12, 234, 'InterBase Developer Initiative') ]) +
+  P(X, 666, W, 260, '#fdf3d6', () => [
+    wash(300, 130, 260, 80, '#ffe09a') + desk(216) + at(120, 64, 1, `<g transform="rotate(-4)">${R(0, 0, 280, 172, '#fffdf4', 2) + line('M16 42h248', 2) + line('M16 118h70M16 132h70M16 146h60M98 118h70M98 132h60M98 146h70', 2.2, '#8a98a5') + R(184, 110, 80, 48, '#e3ded2') + `<text x="140" y="32" font-size="22" text-anchor="middle" fill="${INK}">THE DATABASE NEWS</text><text x="140" y="72" font-size="28" text-anchor="middle" fill="${INK}">InterBase to become</text><text x="140" y="102" font-size="28" text-anchor="middle" fill="${INK}">open source</text>`}</g>`) + at(470, 92, .92, chick({ wing: 'up' })),
+    cap(12, 12, '3 January 2000') + say(500, 64, 'Open to everyone?', 220, 530, 98)]));
+
+/* ---------- 8 ---------- */
+page('rises', 'The phoenix rises',
+  'On 25 July 2000 a treasure chest full of source code is opened. Below, in a tall panel, the chick has become a phoenix rising out of flames with wings spread.',
+  'On 25 July 2000 InterBase 6.0 was released as open source, and Inprise ended talks to spin the product off. A source tree was up within 24 hours. Mark O’Donohue, in Australia, forked the code that same day, and by the end of the month the Firebird project was live on SourceForge.',
+  ['hist', 'retro', 'paper'], () =>
+  P(X, 92, W, 264, '#fdf0d8', () => [
+    wash(250, 120, 210, 90, '#ffe09a') + p('M-10 220H640V270H-10Z', '#d9b27c') + p('M150 138L166 92H354L370 138Z', '#8a5a34') + [[176, 74, -8], [232, 60, 4], [290, 72, 10]].map(([x, y, r]) => at(x, y, .9, `<g transform="rotate(${r})">${doc(62, 84, '#fff')}</g>`)).join('') + R(146, 138, 228, 94, '#b5763d', 5) + line('M146 166h228', 3) + R(244, 152, 32, 34, '#ffd84d') + at(446, 98, .86, chick({ wing: 'up' })),
+    cap(12, 12, '25 July 2000 · InterBase 6.0 source code is released.') + say(520, 78, 'All of it?!', 200, 506, 104) + T(260, 214, 'SOURCE', 27, A)]) +
+  P(X, 368, W, 558, '#ffd9a0', () => {
+    const r = Array.from({ length: 11 }, (_, i) => { const a = Math.PI * 1.04 + i * Math.PI * .092; return `<path d="M315 400L${315 + Math.cos(a - .06) * 700} ${400 + Math.sin(a - .06) * 700}L${315 + Math.cos(a + .06) * 700} ${400 + Math.sin(a + .06) * 700}Z" fill="#ffeab8" opacity=".75"/>`; }).join('');
+    return [r + wash(315, 420, 300, 130, '#f9a11b', .8) + [[60, 560, 1.5], [150, 566, 1.9], [490, 566, 1.9], [580, 560, 1.5], [315, 566, 2.3], [230, 570, 1.7], [400, 570, 1.7]].map(([x, y, s]) => at(x, y, s, flame())).join('') + at(194, 130, 1.32, bird({ wing: 'up' })) + [[130, 570, 1], [270, 572, 1.1], [360, 572, 1.1], [510, 570, 1], [20, 570, 1], [620, 570, 1]].map(([x, y, s]) => at(x, y, s, flame())).join(''),
+      cap(12, 12, 'Within a week, the code has a new home and a new name.') + say(520, 130, 'Hello again, world!', 150, 432, 218, 27) + T(96, 120, '', 20)];
+  }));
+
+/* ---------- 9 ---------- */
+page('backdoor', 'politically / correct',
+  'The phoenix and a developer read source code with a magnifying glass and spot something odd. A little door in the side of a database carries a login card: user politically, password correct. Calendars show 1994 to 2000. At last the door is boarded up.',
+  'In December 2000 Frank Schlottmann-Gödde, reading the newly opened source, found an account compiled into the server: user “politically”, password “correct”. It had shipped since 1994 and could not be changed or removed. CERT published it in January 2001 and fixes followed from both Borland and the Firebird side. Opening the code is what exposed it.',
+  ['cert', 'faq', 'wikiIB', 'hist'], () =>
+  P(X, 92, W, 270, '#e3e8f3', () => [
+    wash(330, 140, 260, 90, '#c5d0ea') + desk(226) + at(40, 82, .84, person({ style: 'short', hair: '#b58a4a', shirt: '#5a6a8a', arm: 'hold', mood: 'oh' })) + R(206, 66, 246, 150, '#12323a', 8) + el(352, 154, 44, 44, '#fff', `stroke="${INK}" stroke-width="7" fill-opacity=".16"`) + line('M384 186L420 222', 12, '#8a5a34') + at(470, 74, .68, bird({ wing: 'hold' }), 0),
+    cap(12, 12, 'December 2000 · Many eyes start reading.') + ['jrd/dyn.e', 'jrd/isc.c', 'jrd/jrd.c'].map((l, i) => T(222, 96 + i * 26, l, 20, { c: '#8fb5a6' })).join('') + T(352, 161, 'pwd.h', 25, { ...A, c: '#ffe06a' }) + say(560, 58, 'Hmm...', 120, 576, 92, 22)]) +
+  P(X, 374, W, 300, '#f3dfdc', () => [
+    wash(240, 160, 200, 100, '#e8b8b0') + p('M-10 266H640V310H-10Z', '#c0a09a') + at(60, 62, 1, db(230, 214, '#8fc0d0')) + p('M120 160H206V266H120Z', '#2d2a44') + p('M206 160L256 176V282L206 266Z', '#b5763d') + el(246, 226, 5, 5, '#ffd84d') + R(306, 76, 226, 112, '#fffdf4', 8) + line('M306 132h226', 2, '#c9bfa8') + at(612, 144, .56, bird({ beak: 'shut', eye: '' }), 1),
+    cap(12, 12, 'A back door, compiled right into the server.') + T(324, 112, 'user: politically', 27) + T(324, 168, 'password: correct', 27) + say(398, 230, 'Who left this here?', 210, 512, 202, 23)]) +
+  P(X, 686, H2, 240, '#fdf3d6', () => [
+    wash(150, 150, 130, 60, '#ffe09a') + [1994, 1996, 1998, 2000].map((y, i) => at(26 + i * 64, 128 - i * 6, 1, R(0, 0, 58, 64, '#fff', 4) + `<rect x="1.5" y="1.5" width="55" height="15" fill="#e8452c"/>` + T(29, 47, y, 23, A))).join(''),
+    cap(12, 12, 'It had been shipping since 1994.', 280)]) +
+  P(X2, 686, H2, 240, '#e9f1ec', () => [
+    wash(150, 150, 130, 60, '#bcd9cf') + p('M-10 214H320V250H-10Z', '#b9d3c6') + at(34, 84, .62, bird({ wing: 'point' })) + R(196, 92, 84, 126, '#b5763d') + line('M190 128l96 46M286 128l-96 46', 15) + line('M190 128l96 46M286 128l-96 46', 9, '#e8c15a'),
+    cap(12, 12, 'Found in the open. Fixed.', 280)]));
+
+/* ---------- 10 ---------- */
+page('own-feet', 'On its own feet',
+  'In March 2002 the phoenix cuts the ribbon on Firebird 1.0. In November members gather around a Firebird Foundation table. In 2004 a grey block marked C gives way to a bright one marked C++ while the phoenix cheers.',
+  'Firebird 1.0 arrived in March 2002: the InterBase 6 code, cleaned up, with long-standing bugs fixed. The FirebirdSQL Foundation was incorporated that November with 15 financial members, to fund development. Firebird 1.5, in February 2004, moved the whole codebase from C to C++ to make room for bigger changes.',
+  ['paper', 'retro', 'faq', 'wiki'], () =>
+  P(X, 92, W, 270, '#fdf0d8', () => [
+    wash(330, 120, 260, 90, '#ffe09a') + p('M-10 226H640V280H-10Z', '#d9b27c') + at(370, 92, 1, db(130, 136, '#f26a2e')) + R(250, 120, 12, 110, '#8a5a34') + R(560, 120, 12, 110, '#8a5a34') + p('M256 146Q330 172 408 158L404 176Q330 190 256 164Z', '#1d8a8a') + p('M566 146Q500 172 426 158L430 176Q500 190 566 164Z', '#1d8a8a') + at(60, 62, .72, bird({ wing: 'point' })) + line('M226 138l26 18M226 160l26 -14', 5, '#7a8890') + el(220, 134, 8, 8, 'none') + el(220, 164, 8, 8, 'none'),
+    cap(12, 12, 'March 2002') + T(435, 216, '1.0', 40, { ...A, c: '#fff' }) + say(336, 58, 'Our very own release!', 240, 204, 118)]) +
+  P(X, 374, W, 270, '#e9f1ec', () => [
+    wash(330, 120, 280, 80, '#bcd9cf') + at(64, 84, .86, person({ style: 'short', hair: '#6a6a6a', shirt: '#4a6fa5' })) + at(186, 84, .86, person({ style: 'bob', hair: '#c9a15a', shirt: '#9a4f6b', glasses: 1 })) + at(308, 84, .86, person({ style: 'bald', hair: '#555', shirt: '#c98b3b', beard: 1 })) + at(430, 66, .76, bird({ wing: 'down' })) + desk(204) + at(150, 216, 1, sign(330, 'FirebirdSQL Foundation', '#ffe9b8', 28, 42)),
+    cap(12, 12, 'November 2002 · Members chip in to pay for the work.')]) +
+  P(X, 656, W, 270, '#fbe9dc', () => [
+    wash(330, 150, 260, 80, '#f6c9ae') + p('M-10 226H640V280H-10Z', '#c98b5a') + R(60, 138, 92, 92, '#b9c3c9', 5) + arrow(168, 184, 226, 184, '#e0561c', 7) + R(242, 110, 164, 120, '#f9a11b', 6) + at(436, 74, .72, bird({ wing: 'up', eye: 'shut' })) + at(58, 250, 0, ''),
+    cap(12, 12, 'February 2004 · Firebird 1.5 is rebuilt in C++.') + T(106, 204, 'C', 60, A) + T(324, 190, 'C++', 70, { ...A, c: '#fff' }) + T(106, 122, 'heavy!', 22, { ...A, c: '#7a5a50' })]));
+
+/* ---------- 11 ---------- */
+const fox = () => p('M18 62L6 6L48 28Z', '#e8843c') + p('M102 62L114 6L72 28Z', '#e8843c') + p('M6 62C10 26 110 26 114 62C112 92 82 118 60 120C38 118 8 92 6 62Z', '#e8843c') + p('M10 72C30 70 48 84 60 116C40 118 14 98 10 72ZM110 72C90 70 72 84 60 116C80 118 106 98 110 72Z', '#fff6e2', '') + el(40, 62, 6, 7, INK, '') + el(80, 62, 6, 7, INK, '') + el(60, 108, 8, 6, INK, '') + `<circle cx="42" cy="59" r="2" fill="#fff"/><circle cx="82" cy="59" r="2" fill="#fff"/>`;
+const browser = (w, h, t) => R(0, 0, w, h, '#fff', 8) + line(`M0 30H${w}`, 2.5) + ['#e8452c', '#ffc93c', '#3fae6a'].map((c, i) => `<circle cx="${18 + i * 18}" cy="16" r="5.5" fill="${c}"/>`).join('') + R(72, 7, w - 86, 17, '#eef1f3', 8, `stroke="${INK}" stroke-width="1.6"`) + (t ? T(w / 2, h / 2 + 22, t, 30, A) : '');
+page('two-birds', 'Two Firebirds',
+  'In April 2003 a web browser window introduces itself as Firebird and the phoenix does a double take. Letters pour in. In February 2004 a fox leans out of the browser window and the two wave to each other.',
+  'In April 2003 Mozilla renamed its Phoenix browser, after a trademark complaint, to Firebird, a name this project had used since 2000. The database community objected loudly. On 9 February 2004 the browser was renamed again, to Firefox, and has kept that name ever since.',
+  ['wiki'], () =>
+  P(X, 92, W, 290, '#e3e8f3', () => [
+    wash(330, 140, 280, 90, '#c5d0ea') + p('M-10 250H640V300H-10Z', '#aab6d6') + at(60, 70, .8, bird({ wing: 'up', beak: 'open' })) + at(330, 106, 1, browser(230, 140, '')) + line('M380 246v12M510 246v12', 6) + el(408, 178, 5, 6, INK, '') + el(482, 178, 5, 6, INK, '') + line('M428 198q17 14 34 0', 4),
+    cap(12, 12, 'April 2003 · A browser needs a new name.') + say(466, 76, 'Hi! I’m Firebird.', 220, 446, 152) + say(270, 92, 'Wait, what?', 200, 212, 130)]) +
+  P(X, 394, W, 224, '#fbe9dc', () => [
+    wash(330, 130, 260, 70, '#f6c9ae') + desk(186) + [[40, 80, -14], [112, 66, 8], [190, 84, -6], [84, 128, 5], [168, 132, 12], [250, 118, -10], [258, 66, 14]].map(([x, y, r]) => at(x, y, 1, `<g transform="rotate(${r})">${mail()}</g>`)).join('') + line('M330 88h26M338 108h30M330 128h22', 3) + at(400, 78, .6, bird({ wing: 'hold', eye: 'down' })),
+    cap(12, 12, 'The database community writes in. A lot.') + say(554, 84, 'We had it first!', 110, 520, 120)]) +
+  P(X, 630, W, 296, '#d8ecf0', () => [
+    wash(330, 120, 280, 80, '#fff3c9') + p('M-10 250C200 238 420 242 640 252V300H-10Z', '#9cc08a') + at(54, 72, .78, bird({ wing: 'point', eye: 'shut' })) + at(376, 92, 1, browser(230, 160, '')) + at(438, 128, .9, fox()) + line('M426 252v8M556 252v8', 5),
+    cap(12, 12, 'February 2004 · The browser becomes Firefox.') + say(276, 92, 'No hard feelings.', 200, 206, 136)]));
+
+/* ---------- 12 ---------- */
+page('growing', 'Growing up',
+  'Firebird 2.0 launches in November 2006 in front of the Prague skyline. Two trophies read 2007 and 2009, and a small volcano stands for the Vulcan branch. In October 2010 four threads run in parallel lanes and a trace log prints out.',
+  'Firebird 2.0 was released in November 2006, launched in Prague, with work across the engine and optimizer. SourceForge users voted it best enterprise project in 2007 and 2009. Meanwhile Starkey had returned to rework threading in a branch called Vulcan, commissioned by SAS. Firebird 2.5, in October 2010, brought a new threading architecture and trace and audit services.',
+  ['wiki', 'paper', 'fb25', 'rn25'], () =>
+  P(X, 92, W, 270, '#fdf0d8', () => [
+    wash(330, 100, 300, 80, '#ffd98a') + p('M-10 220V170H30V120L46 84L62 120V170H110V140H150V170H200V96L212 60L224 96V80L236 50L248 80V170H320V150L350 130L380 150V170H430V110L442 78L454 110V170H520V146H566V170H640V220Z', '#d9a877', '') + p('M-10 226C80 190 180 190 260 226C340 190 450 190 530 226C580 206 620 206 640 214V280H-10Z', '#a8b9c4') + p('M-10 238H640V280H-10Z', '#8fb0c0') + at(396, 62, .74, bird({ wing: 'up' })) + R(388, 238, 180, 26, '#b5763d') + at(130, 120, 1, db(92, 106, '#f26a2e')),
+    cap(12, 12, 'November 2006 · Firebird 2.0 launches in Prague.') + T(176, 194, '2.0', 36, { ...A, c: '#fff' }) + say(320, 88, 'Dobrý den!', 200, 424, 130)]) +
+  P(X, 374, H2, 270, '#fdf3d6', () => {
+    const cup = () => p('M0 0H60C60 34 48 50 36 52V68H50V80H10V68H24V52C12 50 0 34 0 0Z', '#ffc93c') + line('M0 8C-20 8 -16 36 8 34M60 8C80 8 76 36 52 34', 5);
+    return [wash(150, 160, 130, 70, '#ffe09a') + desk(206, 309) + at(50, 120, 1.1, cup()) + at(190, 120, 1.1, cup()) + T(83, 156, '2007', 22, A) + T(223, 156, '2009', 22, A) + burst(83, 134, 34, '#e0561c') + burst(223, 134, 34, '#e0561c'),
+      cap(12, 12, 'Voted best enterprise project on SourceForge. Twice.', 280) + T(154, 246, 'Community Choice Awards', 22, A)];
+  }) +
+  P(X2, 374, H2, 270, '#f3dfdc', () => [
+    wash(150, 170, 140, 70, '#e8b8b0') + p('M40 250L120 130H180L262 250Z', '#8a6a6a') + p('M120 130Q150 148 180 130L172 156Q150 148 140 168L130 150Z', '#e8452c') + at(150, 132, .55, flame()) + at(22, 152, .5, jim({ arm: 'point' })),
+    cap(12, 12, 'A side branch, Vulcan, reworks the threading.', 280)]) +
+  P(X, 656, W, 270, '#e9f1ec', () => [
+    wash(330, 150, 280, 80, '#bcd9cf') + [0, 1, 2, 3].map(i => line(`M30 ${92 + i * 42}C110 ${72 + i * 42} 190 ${112 + i * 42} 330 ${92 + i * 42}`, 12) + line(`M30 ${92 + i * 42}C110 ${72 + i * 42} 190 ${112 + i * 42} 330 ${92 + i * 42}`, 7, ['#e8452c', '#f9a11b', '#1d8a8a', '#4a6fa5'][i])).join('') + R(400, 186, 180, 62, '#b9c3c9', 6) + R(420, 70, 140, 130, '#fffdf4', 2) + line('M434 92h100M434 108h112M434 124h80M434 140h106M434 156h90M434 172h64', 3, '#8a98a5') + R(394, 192, 192, 14, '#7a8890', 4),
+    cap(12, 12, 'October 2010 · Firebird 2.5: new threading, and a trace of who did what.', 600) + T(490, 236, 'TRACE', 24, A)]));
+
+/* ---------- 13 ---------- */
+page('three', 'One engine, many cores',
+  'Three separate servers labelled Classic, SuperClassic and SuperServer are joined into one. The engine is then shown driving eight CPU cores at once. A padlocked database and a true/false switch show encryption and the new Boolean type.',
+  'Firebird 3.0, released on 19 April 2016, rebuilt the core. Its main goals were to unify the server architecture and make proper use of multi-core hardware, so SuperServer could finally work with many cores and one shared cache. It also added database and connection encryption, plug-ins, and the long-awaited BOOLEAN type.',
+  ['fb3', 'rn3', 'wiki', 'gh'], () =>
+  P(X, 92, W, 284, '#e3e8f3', () => [
+    wash(330, 140, 280, 90, '#c5d0ea') + p('M-10 246H640V290H-10Z', '#aab6d6') + at(30, 112, .9, tower('Classic')) + at(120, 112, .9, tower('Super\nClassic')) + at(210, 112, .9, tower('Super\nServer')) + arrow(304, 180, 356, 180, '#e0561c', 8) + R(374, 92, 110, 160, '#f26a2e', 8) + R(390, 108, 78, 14, '#ffe0b0') + R(390, 130, 78, 14, '#ffe0b0') + at(488, 118, .56, bird({ wing: 'up' })),
+    cap(12, 12, '19 April 2016 · Three server designs become one.') + T(429, 206, '3.0', 48, { ...A, c: '#fff' })]) +
+  P(X, 388, W, 262, '#fdf3d6', () => [
+    wash(330, 150, 280, 70, '#ffe09a') + line('M300 70v20M340 70v20M380 70v20M420 70v20M460 70v20M500 70v20M300 236v16M340 236v16M380 236v16M420 236v16M460 236v16M500 236v16', 5) + R(270, 88, 264, 150, '#3c5a52', 8) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => at(286 + (i % 4) * 60, 102 + (i >> 2) * 64, 1, R(0, 0, 52, 56, '#ffd84d', 5) + at(26, 28, .62, gear('#f26a2e', 22)))).join('') + at(60, 66, .7, bird({ wing: 'point' })),
+    cap(12, 12, 'Every core pulls its weight.') + say(570, 60, 'Whirr!', 100, 530, 108)]) +
+  P(X, 662, H2, 264, '#e9f1ec', () => [
+    wash(150, 160, 130, 70, '#bcd9cf') + at(92, 96, 1, db(124, 146, '#8fc0d0')) + at(124, 138, 1.15, lock()),
+    cap(12, 12, 'Encryption, on disk and in transit.', 280)]) +
+  P(X2, 662, H2, 264, '#fbe9dc', () => [
+    wash(150, 160, 130, 70, '#f6c9ae') + R(64, 124, 180, 76, '#3fae6a', 38) + el(206, 162, 30, 30, '#fff'),
+    cap(12, 12, 'After a long wait: BOOLEAN.', 280) + T(122, 173, 'TRUE', 34, { ...A, c: '#fff' }) + T(154, 238, 'no more CHAR(1)', 23, A)]));
+
+/* ---------- 14 ---------- */
+page('four-five', 'Copies, clocks and threads',
+  'In 2021 two databases mirror each other through built-in replication, beside very long numbers and world clocks. In 2024 several phoenixes rake one field together for parallel operations, and a profiler times a query.',
+  'Firebird 4.0, on 1 June 2021, built in logical replication and added INT128, DECFLOAT and international time zones. Firebird 5.0, on 11 January 2024, put several workers on one job with parallel operations, and added a SQL and PSQL profiler, denser record compression and a cache of compiled statements.',
+  ['fb4', 'rn5', 'gh'], () =>
+  P(X, 92, W, 256, '#d8ecf0', () => [
+    wash(330, 140, 280, 80, '#fff3c9') + p('M-10 222H640V260H-10Z', '#a9cdd6') + at(64, 84, 1, db(120, 142, '#f26a2e')) + at(446, 84, 1, db(120, 142, '#f9b45c')) + arrow(200, 126, 430, 126, '#1d8a8a', 7) + at(236, 108, .62, doc(60, 56)) + at(296, 108, .62, doc(60, 56)) + at(356, 108, .62, doc(60, 56)) + at(262, 140, .34, bird({ wing: 'up' })),
+    cap(12, 12, 'June 2021 · Firebird 4.0 learns to replicate itself.') + T(124, 188, 'primary', 25, { ...A, c: '#fff' }) + T(506, 188, 'replica', 25, A)]) +
+  P(X, 360, H2, 236, '#fdf3d6', () => [
+    wash(150, 140, 140, 60, '#ffe09a') + R(22, 74, 264, 42, '#fff', 4) + R(22, 152, 264, 42, '#fff', 4),
+    cap(12, 12, 'Numbers get longer...') + T(154, 103, '170141183460469231731...', 24, A) + T(154, 182, '0.1 + 0.2 = 0.3', 28, A) + T(26, 136, 'INT128', 18, { c: '#a03c1a' }) + T(26, 215, 'DECFLOAT', 18, { c: '#a03c1a' })]) +
+  P(X2, 360, H2, 236, '#e3e8f3', () => [
+    wash(150, 140, 140, 60, '#c5d0ea') + [[62, 'Tokyo', -2, 6], [155, 'Prague', 5, 2], [248, 'Rio', -6, -3]].map(([x, t, a, b], i) => el(x, 132, 38, 38, '#fff') + line([`M${x} 132v-24M${x} 132l-14 -8`, `M${x} 132v-24M${x} 132l14 -8`, `M${x} 132v-24M${x} 132l-14 -8`][i], 4) + T(x, 200, t, 23, A)).join(''),
+    cap(12, 12, '...and clocks learn time zones.')]) +
+  P(X, 608, W, 318, '#fbe9dc', () => [
+    wash(330, 170, 300, 90, '#f6c9ae') + p('M-10 244H640V330H-10Z', '#c98b5a') + [0, 1, 2, 3].map(i => at(30 + i * 98, 116, .5, bird({ wing: 'hold', eye: i % 2 ? 'shut' : '' })) + line(`M${106 + i * 98} 184L${124 + i * 98} 270`, 5, '#8a5a34') + line(`M${110 + i * 98} 272h30M${112 + i * 98} 272v10M${125 + i * 98} 272v10M${138 + i * 98} 272v10`, 4)).join('') + line('M20 296h420M40 308h360', 3, '#8a5a34') + el(540, 188, 56, 56, '#fff') + R(530, 112, 20, 18, '#b9c3c9') + p('M540 188V142A46 46 0 0 1 582 206Z', '#f9a11b') + line('M540 188V148', 4),
+    cap(12, 12, 'January 2024 · Firebird 5.0 puts many workers on one job...', 600) + cap(454, 262, '...and times them.') + say(236, 84, 'Index by lunchtime!', 260, 200, 122)]));
+
+/* ---------- 15 ---------- */
+page('still-rising', 'Still rising',
+  'In April 2026 three steps show versions 3.0.14, 4.0.7 and 5.0.4. A workshop checklist for Firebird 6.0 shows schemas and tablespaces ticked off and JSON in review. Contributors around the world close the page.',
+  'The current release is 5.0.4, from April 2026. Firebird 6.0 is being built: SQL schemas, tablespaces and a shared metadata cache are finished, and JSON functions are in review. As of the October 2026 roadmap the alpha is planned for the end of this year and the final release for late 2027.',
+  ['gh', 'road'], () =>
+  P(X, 92, W, 262, '#fdf0d8', () => [
+    wash(330, 110, 300, 80, '#ffd98a') + p('M-10 232H640V270H-10Z', '#d9b27c') + [['3.0', 70, 60, '#9fb0b8'], ['4.0', 160, 90, '#8fc0d0'], ['5.0', 250, 120, '#f26a2e']].map(([t, x, h, c]) => R(x, 236 - h, 90, h, c, 3)).join('') + at(380, 66, .74, bird({ wing: 'up' })),
+    cap(12, 12, 'April 2026 · 3.0, 4.0 and 5.0 all get fresh updates.') + T(115, 216, '3.0.14', 25, A) + T(205, 200, '4.0.7', 25, A) + T(295, 184, '5.0.4', 27, { ...A, c: '#fff' }) ]) +
+  P(X, 366, W, 320, '#e9f1ec', () => {
+    const r = [['SQL schemas', 1], ['Tablespaces', 1], ['Shared metadata cache', 1], ['JSON functions', 0]];
+    return [wash(330, 170, 300, 90, '#bcd9cf') + desk(286, 630, 340) + R(44, 64, 340, 214, '#fffdf4', 5) + r.map(([, d], i) => R(66, 116 + i * 38, 26, 26, '#fff', 3) + (d ? at(68, 127 + i * 38, .9, check()) : '')).join('') + line('M62 106h304', 2.5) + at(440, 112, .74, bird({ wing: 'hold' }), 0) + at(590, 252, .9, gear('#b9c3c9', 24)) + line('M552 224l30 -34', 9, '#7a8890'),
+      cap(12, 12, 'In the workshop') + T(214, 98, 'FIREBIRD 6.0', 30, { ...A, c: '#b3261e' }) + r.map(([t, d], i) => T(106, 138 + i * 38, t + (d ? '' : ' (in review)'), 25)).join('') + say(514, 74, 'Mind the wet paint.', 220, 534, 122)];
+  }) +
+  P(X, 698, W, 228, '#d8ecf0', () => [
+    wash(330, 100, 300, 70, '#fff3c9') + p('M-10 206C200 192 420 196 640 208V240H-10Z', '#9cc08a') + [[24, { style: 'curly', hair: '#222', skin: '#8d5b3c', shirt: '#e0a83c' }], [112, { style: 'long', hair: '#b5522c', shirt: '#4f7d6a' }], [200, { style: 'bald', hair: '#777', shirt: '#7a6a9a', glasses: 1 }], [400, { style: 'bob', hair: '#222', skin: '#e3b088', shirt: '#e0561c' }], [488, { style: 'short', hair: '#d0a050', shirt: '#4a6fa5', beard: 1 }]].map(([x, o]) => at(x, 92, .74, person(o))).join('') + at(290, 80, .52, bird({ wing: 'up', eye: 'shut' })) + at(562, 112, .6, jim({})),
+    cap(12, 12, 'Same idea. Same gds. Many more hands.')]));
+
+/* ---------- 16 ---------- */
+page('one-more', 'One more thing…',
+  'A monitor shows a blocky first-person corridor with a status bar. The phoenix sits at the keyboard. Below, a SELECT statement turns into a game frame. At the bottom the phoenix flies off into the sunset.',
+  'Of course it runs DOOM. Firebird 6, compiled to WebAssembly, runs the whole game inside the database in a browser tab: each game tic is a stored procedure call and each frame is a SELECT. Forty-two years on, old record versions are still keeping readers out of writers’ way. Happy querying.',
+  ['play', 'doom'], () => {
+    const corridor = () => R(0, 0, 320, 200, '#2a1a14', 4) + `<path d="M2 2H318L214 70H106Z" fill="#4a3a30"/><path d="M2 160H318L214 112H106Z" fill="#6a5238"/><path d="M2 2L106 70V112L2 160Z" fill="#8a4a30"/><path d="M318 2L214 70V112L318 160Z" fill="#723a26"/><rect x="106" y="70" width="108" height="42" fill="#3a2a22"/><rect x="146" y="76" width="28" height="36" fill="#b3261e"/>` + line('M40 27V143M74 49V126M280 27V143M246 49V126', 3, '#4a2418') + line('M2 80L106 90M318 80L214 90', 2.5, '#4a2418') + R(0, 160, 320, 40, '#8a8478', 2) + line('M80 160v40M136 160v40M184 160v40M240 160v40', 2.5) + p('M140 160V142H150V124H170V142H180V160Z', '#b9c3c9') + T(40, 189, '50', 27, { ...A, c: '#b3261e' }) + T(108, 189, '100%', 25, { ...A, c: '#b3261e' }) + `<svg x="139" y="163" width="43" height="35" viewBox="36 -34 162 166">${bird({ beak: 'shut' })}</svg>` + T(212, 189, '42%', 25, { ...A, c: '#b3261e' }) + T(280, 189, 'SQL', 25, { ...A, c: '#b3261e' });
+    return P(X, 92, W, 400, '#2d2a44', () => [
+      wash(300, 190, 280, 130, '#e0561c', .45) + p('M-10 340H640V410H-10Z', '#5a3a2c') + R(84, 68, 356, 240, '#b9ab8c', 12) + at(102, 84, 1, corridor()) + p('M220 308H304L320 342H204Z', '#a2946f') + at(470, 170, .72, bird({ wing: 'hold' }), 0) + at(430, 350, 1, kbd()),
+      cap(12, 12, 'But can it run DOOM?') + say(540, 100, 'It IS running DOOM.', 130, 540, 180)]) +
+      P(X, 504, W, 160, '#fdf3d6', () => [
+        wash(330, 90, 280, 50, '#ffe09a') + R(60, 66, 230, 68, '#12323a', 6) + arrow(304, 100, 352, 100, '#e0561c', 7) + R(368, 58, 100, 84, '#2a1a14', 4) + `<path d="M370 60H466L436 88H400Z" fill="#4a3a30"/><path d="M370 140H466L436 110H400Z" fill="#6a5238"/><path d="M370 60L400 88V110L370 140Z" fill="#8a4a30"/><path d="M466 60L436 88V110L466 140Z" fill="#723a26"/>` + at(500, 48, .42, bird({ wing: 'up', eye: 'shut' })),
+        cap(12, 12, 'Every frame is a SELECT.') + T(175, 94, 'SELECT *', 23, { ...A, c: '#8ff0b0' }) + T(175, 120, 'FROM frame_walls', 23, { ...A, c: '#8ff0b0' })]) +
+      P(X, 676, W, 250, '#ffcf8a', () => [
+        wash(315, 130, 330, 80, '#ff9d5c', .7) + el(315, 196, 92, 92, '#ffe06a', '') + p('M-10 206C100 176 200 190 315 196C430 202 540 176 640 200V260H-10Z', '#7a5a78', '') + p('M-10 226C160 206 420 232 640 214V260H-10Z', '#4a3a58', '') + at(392, 64, .5, bird({ wing: 'up' }), 0, -10) + line('M120 120q12 -12 22 0q10 -12 22 0M186 88q9 -9 16 0q8 -9 16 0', 3.5),
+        cap(12, 12, '42 years, still rising.') + say(544, 62, 'See you in 2084!', 120, 482, 96, 22)]);
+  });
+
+// page frame: paper, title, number
+const { width, brush, warnings } = K;
+pages.forEach((pg, i) => {
+  if (i < 2) return;
+  const n = i - 1; let s = 54; while (width(pg.title, s, brush) > 610) s--;
+  pg.art = `<rect width="700" height="980" fill="#fffdf7"/><text class="brush" x="350" y="64" font-size="${s}" text-anchor="middle" fill="#a32418">${K.esc(pg.title)}</text>` + pg.art +
+    T(n % 2 ? 665 : 35, 958, String(n).padStart(2, '0'), 24, { a: n % 2 ? 'end' : 'start', c: '#c2410c' });
+});
+module.exports = { pages, warnings };
