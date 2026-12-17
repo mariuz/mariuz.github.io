@@ -164,17 +164,24 @@ page('name', 'Picking a name',
 
 /* ---------- 6 ---------- */
 page('fish', 'Changing hands',
-  'Three fish, each swallowing the next: Borland, Ashton-Tate and InterBase. The chick looks out from the smallest fish. Then the chick arrives in California with a suitcase and gets new tools: stored procedures, a Windows port and SuperServer.',
+  'A big fish, Borland, has its jaws around a middle fish, Ashton-Tate, which has its jaws around a small one, InterBase. Then the chick arrives in California with a suitcase and gets new tools: stored procedures, a Windows port and SuperServer.',
   'Ashton-Tate, the dBASE company, took a stake and then exercised its option to buy InterBase in 1991. That October Borland bought Ashton-Tate and got InterBase, then at version 3, with it. Part of the company moved to Scotts Valley, California. Under Borland it gained stored procedures, a Windows port and SuperServer.',
   ['jim', 'hist', 'faq'], () =>
   P(X, 92, W, 330, '#bfe3ef', () => {
-    const scales = Array.from({ length: 26 }, (_, i) => { const x = 92 + (i % 9) * 13 + (i / 9 | 0) % 2 * 6, y = 40 + (i / 9 | 0) * 16; return `M${x} ${y - 6}q6 6 0 12`; }).join('');
-    const fish = (s, c) => `<g transform="scale(${s})">` + p('M92 10C108 -22 156 -22 178 6L166 20C140 8 116 6 92 10Z', tone(c, -.08)) + p('M112 110C118 130 136 136 150 130L146 106Z', tone(c, -.08)) + p('M200 46C226 34 244 14 268 6C256 34 252 48 254 62C254 80 260 96 270 114C246 106 226 90 200 78Z', tone(c, -.06)) +
-      p('M0 60C30 14 92 -4 146 10C178 18 196 36 214 48C218 58 218 66 214 76C194 90 176 106 144 112C90 122 30 104 0 60Z', c) + `<path d="M8 66C40 104 92 116 144 110C174 104 194 90 212 76C170 92 90 100 8 66Z" fill="#fff" opacity=".28"/>` + line(scales, 1.8, tone(c, -.2)) + line('M70 22C86 42 86 82 66 102', 2.6) + p('M88 66C104 60 124 68 132 82C116 86 98 82 88 66Z', tone(c, -.1)) + line('M212 54L256 24M214 62L252 62M212 70L258 98M108 8L118 -8M128 8L142 -8M148 12L162 -2', 1.6, tone(c, -.25)) +
-      el(42, 46, 7.5, 7.5, '#e8d9a8') + `<circle cx="41" cy="46" r="4.2" fill="#1c1210"/><circle cx="39.5" cy="44.5" r="1.2" fill="#fff"/></g>`;
+    // a fish is drawn at 270x120; with `prey` its jaws gape, and the prey sits between the mouth cavity and the body
+    const fish = (x, y, s, c, prey) => {
+      const g = t => `<g transform="translate(${x} ${y}) scale(${s})">${t}</g>`, o = prey ? 34 : 0, cols = prey ? 6 : 9;
+      const scales = Array.from({ length: cols * 3 }, (_, i) => `M${92 + o + (i % cols) * 13 + (i / cols | 0) % 2 * 6} ${34 + (i / cols | 0) * 16}q6 6 0 12`).join('');
+      const body = prey ? 'M2 2C36 -14 100 -12 146 8C178 18 196 36 214 48C218 58 218 66 214 76C194 94 176 112 144 118C100 132 50 136 12 124C8 120 8 114 14 112C44 106 66 90 84 64C64 42 40 24 6 14C0 12 -2 6 2 2Z' : 'M0 60C30 14 92 -4 146 10C178 18 196 36 214 48C218 58 218 66 214 76C194 90 176 106 144 112C90 122 30 104 0 60Z';
+      const belly = prey ? 'M14 123C50 134 100 130 144 117C174 108 194 92 212 76C170 96 120 108 72 92C58 106 38 112 14 114Z' : 'M8 66C40 104 92 116 144 110C174 104 194 90 212 76C170 92 90 100 8 66Z';
+      return (prey ? g(p('M6 10C40 20 70 40 86 64C70 92 44 108 14 116C34 86 32 40 6 10Z', '#4a1a1a')) + prey + g('<path d="M34 22C58 32 74 48 86 64C74 84 60 98 40 108C56 80 54 48 34 22Z" fill="#2a0c0c" opacity=".5"/>') : '') + g(
+        p('M92 10C108 -22 156 -22 178 6L166 20C140 8 116 6 92 10Z', tone(c, -.08)) + p('M112 110C118 130 136 136 150 130L146 106Z', tone(c, -.08)) + p('M200 46C226 34 244 14 268 6C256 34 252 48 254 62C254 80 260 96 270 114C246 106 226 90 200 78Z', tone(c, -.06)) +
+        (prey ? p('M14 16L19 27 25 20L31 32 37 26L42 39 49 33L53 46 60 42M20 111L24 100 31 107L36 95 43 101L47 88 55 92L58 79 66 83', '#fdf6e4') : '') + p(body, c) + `<path d="${belly}" fill="#fff" opacity=".28"/>` + line(scales, 1.8, tone(c, -.2)) + line(`M${prey ? 100 : 70} ${prey ? 18 : 22}c16 20 16 ${prey ? '66 -4 88' : '60 -4 80'}`, 2.6) + p(`M${88 + o} 66c16 -6 36 2 44 16c-16 4 -34 0 -44 -16Z`, tone(c, -.1)) + line('M212 54L256 24M214 62L252 62M212 70L258 98M108 8L118 -8M128 8L142 -8M148 12L162 -2', 1.6, tone(c, -.25)) +
+        `<g transform="translate(${prey ? 30 : 0} ${prey ? -26 : 0})">` + el(42, 46, 7.5, 7.5, '#e8d9a8') + `<circle cx="41" cy="46" r="4.2" fill="#1c1210"/><circle cx="39.5" cy="44.5" r="1.2" fill="#fff"/></g>`);
+    };
     return [wash(300, 170, 320, 120, '#dff2f6') + line('M20 80q14 -10 28 0t28 0M500 290q14 -10 28 0t28 0M40 300q14 -10 28 0t28 0M330 62q14 -10 28 0t28 0', 3, '#7fb6c8') +
-      at(252, 92, 1, fish(1.4, '#c9604a')) + p('M252 176C286 150 296 150 300 176C296 206 286 206 252 176Z', '#7a2f28') + at(128, 112, 1, fish(.84, '#d9a04c')) + p('M128 164C150 148 158 148 162 164C158 182 150 182 128 164Z', '#8a5a1c') + at(30, 128, 1, fish(.46, '#7fae86')) + [[24, 110, 6], [34, 92, 4], [18, 78, 5]].map(([x, y, r]) => el(x, y, r, r, '#fff', `stroke="#7fb6c8" stroke-width="2"`)).join(''),
-      cap(12, 12, '1991: a very busy year in the food chain.') + T(92, 222, 'InterBase', 23, A) + line('M92 202V186', 2.5) + T(262, 170, 'Ashton-Tate', 21, A) + T(470, 190, 'Borland', 40, { ...A, c: '#fff' }) + say(108, 88, 'Is this normal?', 200, 52, 140)];
+      fish(225, 84, 1.5, '#c9604a', fish(122, 128, .8, '#d9a04c', fish(58, 152, .45, '#7fae86'))) + [[52, 158, 6], [38, 140, 4], [48, 124, 5]].map(([x, y, r]) => el(x, y, r, r, '#fff', `stroke="#7fb6c8" stroke-width="2"`)).join(''),
+      cap(12, 12, '1991: a very busy year in the food chain.') + T(80, 246, 'InterBase', 23, A) + line('M90 227V211', 2.5) + T(172, 284, 'Ashton-Tate', 23, A) + line('M176 265V240', 2.5) + T(470, 160, 'Borland', 38, { ...A, c: '#fff' }) + say(112, 84, 'Is this normal?', 200, 66, 170)];
   }) +
   P(X, 434, H2, 492, '#fdf0d8', () => [
     wash(160, 160, 150, 90, '#ffd98a') + el(236, 136, 34, 34, '#ffc93c') + p('M-10 350C60 300 130 330 200 310C250 296 290 310 330 320V500H-10Z', '#9cc08a') + p('M-10 420C100 390 200 410 330 396V500H-10Z', '#e8cf98') + line('M62 420C66 340 58 290 70 232', 11, '#8a5a34') + [[-50, 10], [-40, -22], [0, -40], [42, -22], [50, 12]].map(([x, y]) => p(`M70 232Q${70 + x * .5} ${232 + y - 16} ${70 + x} ${232 + y + 12}Q${70 + x * .6} ${232 + y + 4} 70 232Z`, '#5c9150')).join('') + at(128, 290, 1.05, chick()) + R(246, 400, 50, 40, '#a8743c') + line('M260 400v-9h22v9', 4),
