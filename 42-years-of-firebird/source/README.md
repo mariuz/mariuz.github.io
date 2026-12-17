@@ -20,13 +20,14 @@ This rewrites `../index.html` and `../fonts/*.woff2`. To write somewhere else, u
 | File | What it holds |
 |---|---|
 | `pages.js` | The book itself: each page's title, text, sources, alt text and panels |
-| `kit.js` | The drawing kit: phoenix, chick, people, props, captions, speech bubbles |
+| `mascot.js` | The egg, the chick and the phoenix, with their poses |
+| `kit.js` | The drawing kit: people, props, shading, captions, speech bubbles |
 | `build.js` | The web page around the book: layout, navigation, styles |
 | `social.js` | The link preview card |
-| `fonts/` | Patrick Hand and Caveat Brush, used to measure and set the lettering |
+| `fonts/` | Crimson Text and Alegreya SC, used to measure and set the lettering |
 
-The build warns when a caption or bubble runs out of its panel or overlaps another. It does not check words against drawings, so look at the result: `preview/sheet0.html` to `sheet8.html` show each spread at full size.
+The build warns when a caption or bubble runs out of its panel or overlaps another. It does not check words against drawings, so look at the result: `preview/sheet0.html` to `sheet9.html` show each spread at full size.
 
 ## Fonts
 
-Patrick Hand and Caveat Brush are under the SIL Open Font License; the licence texts are in [`../fonts`](../fonts).
+Crimson Text and Alegreya SC are under the SIL Open Font License; the licence texts are in [`../fonts`](../fonts).

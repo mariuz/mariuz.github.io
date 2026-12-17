@@ -1,11 +1,29 @@
-// Drawing kit: hand-lettered comic pieces as SVG strings.
+// Drawing kit: shaded, storybook-style pieces as SVG strings.
 const opentype = require('opentype.js');
 const fs = require('fs');
 const load = f => { const b = fs.readFileSync(f); return opentype.parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
-const hand = load(__dirname + '/fonts/PatrickHand.ttf');
-const brush = load(__dirname + '/fonts/CaveatBrush.ttf');
-const INK = '#2a1a22';
-const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const hand = load(__dirname + '/fonts/CrimsonText.ttf');
+const brush = load(__dirname + '/fonts/AlegreyaSC.ttf');
+const INK = '#3d2b27';
+const S = `stroke="${INK}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"`;
+
+// Every flat colour given to a shape becomes a muted, softly lit gradient of itself.
+const tones = new Map();
+function tone(hex, dl = 0, ds = .8) {
+  const [R0, G0, B0] = (hex.length === 4 ? [...hex.slice(1)].map(c => c + c) : hex.slice(1).match(/../g)).map(c => parseInt(c, 16) / 255);
+  const mx = Math.max(R0, G0, B0), mn = Math.min(R0, G0, B0), d = mx - mn, l = (mx + mn) / 2;
+  let h = 0; const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+  if (d) h = mx === R0 ? ((G0 - B0) / d + 6) % 6 : mx === G0 ? (B0 - R0) / d + 2 : (R0 - G0) / d + 4;
+  return `hsl(${Math.round(h * 60)} ${Math.round(Math.min(1, s * ds * (l > .93 ? .35 : 1)) * 100)}% ${Math.round(Math.max(.04, Math.min(.985, l + dl)) * 100)}%)`;
+}
+function lit(c, dir = 'v') {
+  if (!/^#/.test(c)) return c;
+  const id = (dir === 'h' ? 'h' : 't') + c.slice(1);
+  if (!tones.has(id)) tones.set(id, dir === 'h'
+    ? `<linearGradient id="${id}"><stop offset="0" stop-color="${tone(c, -.1)}"/><stop offset=".28" stop-color="${tone(c, .07)}"/><stop offset=".55" stop-color="${tone(c, -.01)}"/><stop offset="1" stop-color="${tone(c, -.19)}"/></linearGradient>`
+    : `<linearGradient id="${id}" x1=".1" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${tone(c, .05)}"/><stop offset=".5" stop-color="${tone(c, -.015)}"/><stop offset="1" stop-color="${tone(c, -.12)}"/></linearGradient>`);
+  return `url(#${id})`;
+}
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const width = (t, size, f = hand) => f.getAdvanceWidth(t, size);
 const warnings = [];
@@ -28,125 +46,101 @@ const T = (x, y, t, size = 22, o = {}) =>
   `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${o.a || 'start'}" fill="${o.c || INK}"${o.f ? ` class="${o.f}"` : ''}${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${esc(t)}</text>`;
 
 // Yellow caption box; x,y is its top-left corner.
-function cap(x, y, t, max = 560, size = 23) {
+function cap(x, y, t, max = 560, size = 21) {
   const L = wrap(t, size, max), lh = size * 1.12;
   const w = Math.max(...L.map(l => width(l, size))) + 22, h = L.length * lh + 13;
   note(x, y, w, h, t);
-  return `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="#fff1c4" stroke="${INK}" stroke-width="2.2"/>` +
+  return `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="#fbf4e3" stroke="#8a7158" stroke-width="1"/>` +
     L.map((l, i) => T(x + 11, (y + 5 + size * .88 + i * lh).toFixed(1), l, size)).join('');
 }
 // Speech bubble centred at cx,cy with its tail tip at tx,ty.
-function say(cx, cy, t, max, tx, ty, size = 23) {
+function say(cx, cy, t, max, tx, ty, size = 21) {
   const L = wrap(t, size, max), lh = size * 1.1;
   const w = Math.max(...L.map(l => width(l, size))) + 36, h = L.length * lh + 24;
   note(cx - w / 2, cy - h / 2, w, h, t);
-  const dx = tx - cx, dy = ty - cy, d = Math.hypot(dx, dy) || 1, px = -dy / d * 11, py = dx / d * 11;
+  const dx = tx - cx, dy = ty - cy, d = Math.hypot(dx, dy) || 1, px = -dy / d * 7, py = dx / d * 7;
   // start the tail at the bubble edge region so it reads as a tail, not a wedge
   const k = Math.min((w / 2 - 14) / Math.abs(dx || .01), (h / 2 - 6) / Math.abs(dy || .01), 1);
   const bx = cx + dx * k, by = cy + dy * k;
-  const shape = `<rect x="${(cx - w / 2).toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(h / 2, 28).toFixed(1)}"/>` +
+  const shape = `<rect x="${(cx - w / 2).toFixed(1)}" y="${(cy - h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(h / 2, 15).toFixed(1)}"/>` +
     `<path d="M${(bx + px).toFixed(1)} ${(by + py).toFixed(1)} L${tx} ${ty} L${(bx - px).toFixed(1)} ${(by - py).toFixed(1)}Z"/>`;
-  return `<g fill="${INK}" stroke="${INK}" stroke-width="5" stroke-linejoin="round">${shape}</g><g fill="#fff">${shape}</g>` +
+  return `<g fill="${INK}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round">${shape}</g><g fill="#fffdf6">${shape}</g>` +
     L.map((l, i) => T(cx, (cy - h / 2 + 12 + size * .82 + i * lh).toFixed(1), l, size, { a: 'middle' })).join('');
 }
 const at = (x, y, s, c, flip, r) => `<g transform="translate(${x} ${y})${r ? ` rotate(${r})` : ''} scale(${flip ? -s : s} ${s})">${c}</g>`;
-const p = (d, f, e = S) => `<path d="${d}" fill="${f}" ${e}/>`;
-const line = (d, w = 3, c = INK) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const el = (x, y, rx, ry, f, e = S) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${e}/>`;
-const R = (x, y, w, h, f, rx = 3, e = S) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${e}/>`;
-const wash = (x, y, rx, ry, c, o = .5) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" opacity="${o}" filter="url(#wash)"/>`;
+const p = (d, f, e = S) => `<path d="${d}" fill="${lit(f)}" ${e}/>`;
+const line = (d, w = 3, c = INK) => `<path d="${d}" fill="none" stroke="${/^#/.test(c) && c !== INK ? tone(c) : c}" stroke-width="${w < 5 ? +(w * .62).toFixed(2) : w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const el = (x, y, rx, ry, f, e = S) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${lit(f)}" ${e}/>`;
+const R = (x, y, w, h, f, rx = 3, e = S) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(rx, 6)}" fill="${lit(f)}" ${e}/>`;
+const shadow = (x, y, rx, ry = 6, o = .28) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#2a1712" opacity="${o}" filter="url(#soft)"/>`;
+const wash = (x, y, rx, ry, c, o = .5) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${tone(c, 0, .7)}" opacity="${o}" filter="url(#wash)"/>`;
 
-const eyes = (m, a, b, r) => m === 'shut'
-  ? line(`M${a[0] - r} ${a[1]}q${r} ${-r} ${2 * r} 0M${b[0] - r} ${b[1]}q${r} ${-r} ${2 * r} 0`, 4)
-  : [a, b].map(([x, y]) => el(x, y, r, r * 1.12, '#fff', `stroke="${INK}" stroke-width="2.6"`) +
-    `<circle cx="${x + (m === 'down' ? 0 : 2.5)}" cy="${y + (m === 'down' ? 4 : m === 'up' ? -4 : 1)}" r="${r * .48}" fill="${INK}"/><circle cx="${x + 4}" cy="${y - 2 + (m === 'up' ? -4 : 0)}" r="${r * .16}" fill="#fff"/>`).join('');
-
-// The phoenix. Roughly 220 x 240, feet at y=240, faces right.
-function bird({ wing = 'down', eye = '', beak = 'open' } = {}) {
-  const back = wing === 'up' ? p('M146 138C176 122 200 92 206 48C190 54 184 62 180 70C176 62 170 60 164 62C162 84 142 100 134 124Z', '#e8452c') : '';
-  const w = {
-    down: p('M80 134C56 152 52 186 68 208C76 204 78 200 80 196C84 202 88 204 94 204C112 190 118 164 110 138Z', '#e8452c'),
-    up: p('M96 140C62 130 34 98 26 50C42 56 48 64 52 74C56 64 62 62 70 64C74 88 104 102 114 128Z', '#e8452c'),
-    point: p('M104 134C138 124 172 122 218 108C214 120 206 126 200 130C206 132 208 136 208 140C176 158 138 172 106 162Z', '#e8452c'),
-    hold: p('M92 138C110 142 136 150 166 148C172 160 166 168 158 170C130 180 100 176 88 160Z', '#e8452c'),
-  }[wing];
-  return p('M66 168C34 178 6 160 -14 122C-6 126 4 126 12 122C-2 106 -6 88 -2 66C8 80 18 86 30 86C28 72 34 62 42 52C46 84 60 112 78 130Z', '#f9a11b') +
-    p('M68 164C46 166 24 150 12 126C22 130 32 128 38 124C32 112 30 104 32 92C46 106 60 120 76 138Z', '#ffd84d', '') +
-    line('M96 214v22m0 0l-10 5m10 -5l11 5M128 214v22m0 0l-10 5m10 -5l11 5', 5, '#c8741a') + back +
-    p('M64 138C54 186 74 222 112 222C150 222 168 184 156 136Z', '#f26a2e') +
-    p('M96 142C86 180 96 212 118 213C142 212 154 180 146 142Z', '#ffd98a', '') +
-    p('M88 34C74 14 82 0 78 -20C94 -12 102 2 104 12C106 -8 118 -22 130 -30C130 -14 134 -4 132 8C140 -2 150 -8 160 -8C152 10 150 24 140 40Z', '#f9a11b') +
-    p('M98 34C92 22 96 14 95 6C104 14 108 20 110 26C112 12 118 4 124 -4C126 10 126 22 126 34Z', '#ffe06a', '') +
-    p('M62 78C58 40 88 22 116 24C148 26 166 50 162 80C158 110 138 126 110 126C82 126 66 108 62 78Z', '#f26a2e') +
-    (beak === 'open'
-      ? p('M144 92C150 104 162 108 170 104C168 98 166 94 164 90Z', '#c9462a') + p('M142 78C160 66 184 76 190 90C176 96 156 98 144 94Z', '#ffc93c')
-      : p('M142 80C160 68 184 78 188 90C176 100 156 102 144 98Z', '#ffc93c')) +
-    `<ellipse cx="92" cy="98" rx="11" ry="7" fill="#ff9d86" opacity=".9"/>` +
-    eyes(eye, [112, 68], [142, 64], 12.5) +
-    p('M66 120C88 136 134 138 158 118C162 126 162 132 160 138C134 154 88 152 64 136Z', '#1d8a8a') +
-    p('M78 138C70 152 62 160 50 166C60 172 68 172 74 168C74 174 76 178 80 182C92 170 96 156 96 144Z', '#1d8a8a') + w;
-}
-// The InterBase-era chick. Roughly 130 x 150, feet at y=150.
-function chick({ wing = 'down', eye = '' } = {}) {
-  const u = wing === 'up';
-  return line('M54 132v14m0 0l-8 3m8 -3l9 3M78 132v14m0 0l-8 3m8 -3l9 3', 4, '#c8741a') +
-    p('M54 18C48 8 50 2 46 -6C56 -2 60 4 62 8C64 0 70 -4 76 -6C74 4 76 12 72 20Z', '#f9a11b') +
-    (u ? p('M104 82C122 72 132 58 134 42C120 46 106 56 96 72Z', '#ffc93c') : '') +
-    p('M10 78C8 34 34 14 66 14C98 14 120 38 116 80C114 116 94 136 64 136C32 136 12 114 10 78Z', '#ffd84d') +
-    p('M84 62C98 52 118 60 122 70C112 80 94 80 86 76Z', '#f28a1e') +
-    `<ellipse cx="42" cy="74" rx="9" ry="6" fill="#ffab7a"/>` + eyes(eye, [58, 52], [86, 48], 10.5) +
-    p('M14 88C40 102 92 102 114 86C115 94 114 98 112 102C88 116 40 116 16 102Z', '#1d8a8a') +
-    (u ? p('M28 92C10 82 -2 66 -4 48C12 52 28 64 38 82Z', '#ffc93c') : p('M24 102C16 114 20 126 32 130C44 124 48 112 44 102Z', '#ffc93c'));
-}
-const egg = (crack) => p('M0 60C0 24 20 0 38 0C58 0 78 26 78 60C78 88 60 104 39 104C17 104 0 88 0 60Z', '#ffeec9') +
-  `<circle cx="24" cy="46" r="6" fill="#f2a65a"/><circle cx="52" cy="68" r="8" fill="#f2a65a"/><circle cx="46" cy="28" r="4" fill="#f2a65a"/>` +
-  (crack ? line('M4 46l12 10 9 -13 11 14 12 -14 10 13 16 -10', 3) : '');
+const { bird, chick, egg, paint, poses } = require('./mascot.js');
 const nest = () => p('M-22 0C-18 34 96 34 102 0C70 14 10 14 -22 0Z', '#a8743c') + line('M-10 8l26 12M20 10l30 10M90 8l-28 14M50 10l20 8', 2);
 
-// A person from the waist up, 120 x 200. Generic cartoon figures, not portraits.
-function person({ skin = '#f2c6a0', hair = '#4a2f20', style = 'short', shirt = '#5b7f95', glasses, beard, arm = '', mood = 'smile' } = {}) {
-  const limb = d => line(d, 29) + line(d, 23, shirt), fist = (x, y) => el(x, y, 13, 12, skin);
+// A person from the waist up, 120 x 210. Invented faces, not portraits.
+function person({ skin = '#e8bd98', hair = '#4a2f20', style = 'short', shirt = '#5b7f95', glasses, beard, arm = '', mood = 'smile' } = {}) {
+  const dark = tone(skin, -.22), hl = tone(hair, .13), hd = tone(hair, -.08);
+  const limb = d => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${tone(shirt, -.05)}" stroke-width="22.4" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${tone(shirt, .07)}" stroke-width="8" stroke-linecap="round" transform="translate(-2 -5)" opacity=".5"/>`;
+  // hand at x,y with fingers along angle a
+  const hand_ = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})">` + p('M-9 -8C-2 -10 6 -9 11 -8C17 -9 22 -8 23 -6C23 -4 18 -4 14 -4C19 -4 25 -3 25 0C25 2 19 2 15 1C19 2 23 4 22 6C20 8 16 6 12 5C15 7 17 9 15 10C11 11 6 9 2 9C-3 9 -8 8 -9 7Z', skin) + p('M-2 -8C0 -13 5 -16 9 -16C11 -14 7 -11 6 -8Z', skin) + '</g>';
   const arms = {
-    '': '', point: limb('M92 128L150 106') + fist(162, 102), type: limb('M30 130Q22 176 72 182') + limb('M90 130Q104 172 140 172') + fist(86, 182) + fist(152, 170),
-    up: limb('M92 128L136 74') + fist(142, 62), both: limb('M92 128L136 74') + fist(142, 62) + limb('M28 128L-16 74') + fist(-22, 62), hold: limb('M92 130Q110 160 146 148') + fist(158, 144),
+    '': '', point: limb('M92 130L146 108') + hand_(164, 101, -22), type: limb('M28 132Q18 172 62 182') + limb('M92 132Q104 170 134 172') + hand_(80, 184, 4) + hand_(150, 172, 0),
+    up: limb('M92 130L132 80') + hand_(142, 66, -54), both: limb('M92 130L132 80') + hand_(142, 66, -54) + limb('M28 130L-12 80') + `<g transform="translate(-22 66) scale(-1 1) translate(22 -66)">${hand_(-22, 66, -54)}</g>`, hold: limb('M92 132Q106 158 138 152') + hand_(154, 147, -12),
   }[arm];
-  const H = {
-    short: p('M22 50C16 12 42 -4 64 -2C92 0 106 20 98 52C92 40 90 32 84 24C66 32 44 30 34 26C28 34 26 42 22 50Z', hair),
-    curly: [[26, 36], [34, 18], [52, 6], [72, 6], [88, 18], [96, 36], [22, 54], [98, 54]].map(c => el(...c, 15, 15, hair)).join('') + `<circle cx="60" cy="24" r="24" fill="${hair}"/>`,
-    long: p('M22 52C14 8 44 -6 62 -4C94 -4 108 20 100 60C104 84 104 96 108 110L88 106L90 36C70 34 50 30 36 22C30 40 32 80 32 106L12 110C18 90 20 80 22 52Z', hair),
-    bald: p('M22 54C20 44 20 40 24 34C28 40 28 48 28 58ZM98 54C100 44 100 40 96 34C92 40 92 48 92 58Z', hair),
-    bob: p('M18 74C8 20 36 -4 62 -4C92 -4 112 22 102 74L88 70C92 50 90 38 84 26C68 34 46 32 36 26C30 38 30 54 32 72Z', hair),
+  const strands = ds => ds.map(d => line(d, 1.7, hl)).join('');
+  const parted = p('M35 52C30 22 45 5 63 5C82 5 92 24 87 52C85 40 79 30 66 19C56 28 41 34 35 52Z', hair) + strands(['M64 9C52 12 42 24 39 40', 'M66 9C78 14 84 26 85 42', 'M60 12C48 18 42 28 40 36', 'M71 12C78 18 82 26 83 34']);
+  const front = {
+    short: p('M36 46C31 22 44 5 64 5C83 5 93 22 86 47C85 38 83 32 78 26C68 30 55 27 47 25C41 31 39 38 36 46Z', hair) + strands(['M44 22C50 12 60 9 70 10', 'M50 24C58 16 68 14 78 18', 'M41 30C43 20 50 13 58 10', 'M60 26C68 22 76 22 81 26']),
+    curly: [[40, 30, 10], [45, 17, 11], [58, 9, 12], [72, 11, 12], [83, 21, 11], [87, 35, 9], [36, 43, 8], [89, 47, 7], [60, 18, 13], [74, 20, 11]].map(([x, y, q]) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${tone(hair)}"/>`).join('') + strands(['M42 26q6 -8 12 -2', 'M52 14q6 -8 12 0', 'M66 12q8 -6 11 3', 'M78 24q8 -4 8 5', 'M56 22q6 -6 10 0', 'M38 38q2 -7 8 -5', 'M70 22q5 -5 9 1']),
+    long: parted, bob: parted,
+    bald: p('M36 50C33 40 35 32 41 28C40 36 39 42 39 52ZM86 50C89 40 87 32 81 28C82 36 83 42 83 52Z', hair) + `<ellipse cx="56" cy="20" rx="10" ry="4" fill="#fff" opacity=".28" transform="rotate(-16 56 20)"/>`,
   }[style];
-  const back = style === 'long' ? p('M24 40L14 112L106 112L98 40Z', hair) : '';
-  return back + p('M2 210C-2 140 20 106 60 104C100 106 122 140 118 210Z', shirt) + p('M46 88L46 110Q60 124 74 110L74 88Z', skin) +
-    p('M26 50C26 20 40 10 60 10C82 10 94 22 94 50C94 80 78 96 60 96C42 96 26 80 26 50Z', skin) +
-    (beard ? p('M28 58C34 70 48 66 60 68C72 66 88 70 92 58C92 88 78 104 60 104C42 104 28 88 28 58Z', hair) : '') + H +
-    `<circle cx="49" cy="50" r="3.6" fill="${INK}"/><circle cx="76" cy="50" r="3.6" fill="${INK}"/>` + line('M62 54q7 6 -1 9', 2.4) +
-    (glasses ? `<g fill="#fff" fill-opacity=".35" stroke="${INK}" stroke-width="2.6"><circle cx="49" cy="50" r="11"/><circle cx="76" cy="50" r="11"/></g>` + line('M60 50h5', 2.6) : '') +
-    (mood === 'smile' ? line('M50 74q12 10 23 0', 3) : mood === 'oh' ? el(62, 78, 6, 7, '#8c3b2e') : line('M50 80q12 -9 23 0', 3)) + arms;
+  const back = style === 'long' ? p('M37 26C24 56 30 88 20 116C34 126 48 118 51 98L73 98C77 118 92 126 104 114C94 88 98 56 86 24Z', hair) + strands(['M34 50C32 76 32 98 27 114', 'M90 50C92 76 92 98 97 112', 'M39 60C38 86 38 100 36 116', 'M86 60C87 86 87 100 89 114']) : style === 'bob' ? p('M36 30C27 52 28 74 34 88C44 93 80 93 89 87C96 72 96 50 87 28Z', hair) + strands(['M34 48C32 64 34 76 38 86', 'M90 48C92 64 90 76 86 85']) : '';
+  const eye = x => `<path d="M${x - 5.4} 48.5Q${x} 43.6 ${x + 5.4} 48.5Q${x} 52 ${x - 5.4} 48.5Z" fill="#fdf8ee"/><circle cx="${x + .6}" cy="47.8" r="2.5" fill="#3a2418"/><circle cx="${x + 1.4}" cy="47" r=".7" fill="#fff"/><path d="M${x - 6} 48.6Q${x} 43 ${x + 6} 48.2" fill="none" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/>`;
+  const brow = mood === 'flat' ? 'M47 40Q52 40 58 43M66 43Q72 40 78 40' : mood === 'oh' ? 'M46 38Q52 33 58 37M66 37Q72 33 78 38' : 'M46 41Q52 37 58 40M66 40Q72 37 78 41';
+  const lips = '#8c4636';
+  const mouth = mood === 'oh' ? `<ellipse cx="62" cy="73" rx="4.4" ry="5.4" fill="#5c2420" stroke="${lips}" stroke-width="1.4"/>` : mood === 'flat' ? line('M55 74Q62 71.5 70 74', 2.8, lips) + line('M58 78Q62 77 66 78', 1.6, dark) : line('M53.5 70.5Q62 77 71 70', 2.8, lips) + line('M58 78.5Q62 80 66 78.4', 1.6, dark);
+  return back + p('M-2 214C-5 164 2 126 32 111C43 106 49 103 50 98Q62 108 75 98C76 103 82 106 92 110C120 124 125 164 122 214Z', shirt) +
+    line('M16 150C18 170 16 190 14 212M104 150C102 172 105 190 106 212M34 128C40 136 46 140 52 142M90 128C84 136 80 140 74 142', 2, tone(shirt, -.2)) + line('M62 122V212', 1.6, tone(shirt, -.2)) +
+    p('M50 72L49 100Q62 114 76 100L74 72Z', skin) + `<path d="M50 82Q62 96 74 82L75 92Q62 102 50 92Z" fill="${dark}" opacity=".45"/>` + p('M49 97L40 108L58 126L62 112ZM76 97L85 108L67 126L62 112Z', '#f3ecdf') +
+    el(37.5, 51, 4, 7, skin) + el(85, 51, 4, 7, skin) + p('M38 44C37 24 47 13 61 13C76 13 85 25 84.5 45C84 63 75 86 62 87C49 86 39 64 38 44Z', skin) +
+    `<path d="M38 44C37 24 47 13 61 13C50 26 47 60 62 87C49 86 39 64 38 44Z" fill="${dark}" opacity=".22"/><ellipse cx="74" cy="61" rx="7" ry="5" fill="#c9604a" opacity=".16"/><ellipse cx="50" cy="61" rx="6" ry="5" fill="#c9604a" opacity=".14"/>` +
+    (beard ? p('M38.5 52C42 64 50 64 56 62C60 60 65 60 69 62C75 64 81 62 84 51C84 76 75 96 62 97C49 96 39 76 38.5 52Z', hair) + strands(['M44 66C46 76 51 86 57 92', 'M79 66C77 76 72 86 67 92', 'M50 70C53 80 56 86 60 93', 'M73 70C70 80 68 86 64 93', 'M42 60C43 66 45 72 47 76', 'M82 60C81 66 79 72 77 76']) + `<path d="M53 69.5Q62 ${mood === 'smile' ? 77 : 73} 71 69.5Q62 73 53 69.5Z" fill="#b5604c"/>` : mouth) +
+    front + eye(52.5) + eye(71.5) + `<path d="${brow}" fill="none" stroke="${style === 'bald' ? tone(hair) : hd}" stroke-width="2.1" stroke-linecap="round"/>` + `<path d="M64 48Q66.5 56 68 60Q65 63.5 59.5 61.5" fill="none" stroke="${dark}" stroke-width="1.4" stroke-linecap="round"/>` +
+    (glasses ? `<g fill="#fff" fill-opacity=".14" stroke="${INK}" stroke-width="1.5"><rect x="43.5" y="40.5" width="17" height="15" rx="6"/><rect x="63.5" y="40.5" width="17" height="15" rx="6"/></g><path d="M60.5 46Q62 44.6 63.5 46M43.5 46L38 45M80.5 46L85 45" stroke="${INK}" stroke-width="1.4" fill="none"/>` : '') + arms;
 }
 const jim = o => person({ hair: '#6b4a2c', style: 'short', glasses: 1, beard: 1, shirt: '#4f7d6a', ...o });
 const ann = o => person({ hair: '#8a5a34', style: 'bob', shirt: '#9a4f6b', ...o });
 const don = o => person({ hair: '#2f2420', style: 'curly', shirt: '#c98b3b', ...o });
 
-const cat = (c = '#e8d5b5', d = '#7a5a44') => p('M86 50C104 44 108 24 98 14C112 16 120 46 92 62Z', d) + p('M14 62C6 36 30 26 52 28C82 28 96 42 92 64Z', c) +
-  p('M4 34L2 10L16 18Q24 14 32 18L44 10L44 36C42 50 8 50 4 34Z', c) + p('M14 32C16 24 32 24 34 32C32 42 18 42 14 32Z', d, '') +
-  line('M10 28q4 4 8 0M28 28q4 4 8 0', 2.4) + `<circle cx="24" cy="35" r="2.4" fill="${INK}"/>`;
-const crt = (t = '', { c = '#12323a', tc = '#8ff0b0', size = 20 } = {}) => p('M14 128L10 146H130L126 128Z', '#cdbf9f') + R(0, 0, 140, 120, '#e6dabd', 10) + R(13, 12, 114, 88, c, 12) +
+const cat = (c = '#e8d5b5', d = '#6a4a38') => shadow(56, 62, 50, 4) + p('M8 62C0 44 16 30 44 26C78 20 106 34 106 62Z', c) + line('M62 30C80 34 92 46 92 60M50 34C64 38 72 48 72 60', 2, tone(c, -.2)) +
+  p('M104 60C112 48 108 34 96 30C112 28 122 44 114 62C100 68 70 67 52 64C68 62 92 64 104 60Z', d) + p('M6 46C4 36 6 26 9 18L18 25Q25 22 32 25L42 19C44 28 44 38 42 46C38 56 12 57 6 46Z', c) +
+  p('M9 18L18 25L11 32ZM42 19L32 25L40 33Z', d) + `<ellipse cx="24" cy="43" rx="10" ry="9" fill="${tone(d)}" opacity=".75"/>` + line('M13 37q4 3 8 1M28 38q4 2 8 -1', 2.6) + p('M22 43h5l-2.500 3Z', '#b5786a', '') + line('M24.500 46v3M14 45L0 43M14 48L2 51M35 45L49 43M35 48L47 51', 1.2);
+const crt = (t = '', { c = '#12323a', tc = '#8ff0b0', size = 20 } = {}) => shadow(70, 144, 72, 6) + p('M14 128L10 146H130L126 128Z', '#cdbf9f') + p('M44 116H96L102 130H38Z', '#b9ab8c') + R(0, 0, 140, 120, '#e6dabd', 10) + R(9, 8, 122, 96, '#c9bc9c', 8) + R(14, 13, 112, 86, c, 10) + '<path d="M20 18H70L34 94H20Z" fill="#fff" opacity=".07"/>' + line('M20 112h40', 2) +
   String(t).split('\n').map((l, i, A) => T(70, 62 + (i - (A.length - 1) / 2) * (size + 3), l, size, { a: 'middle', c: tc })).join('') + `<circle cx="118" cy="110" r="4" fill="#e8452c"/>`;
 const kbd = () => p('M8 0H118L128 22H-2Z', '#efe5cc') + line('M14 7h98M12 14h104', 2);
-const db = (w = 90, h = 100, c = '#f9a11b', t = '', size = 22, tc = INK) => { const r = w * .17; return p(`M0 ${r}V${h - r}C0 ${h + r * .4} ${w} ${h + r * .4} ${w} ${h - r}V${r}Z`, c) + el(w / 2, r, w / 2, r, '#ffe9b8') + (h > 70 ? line(`M0 ${h * .46}C0 ${h * .46 + r * 1.3} ${w} ${h * .46 + r * 1.3} ${w} ${h * .46}`, 2.2) : '') + String(t).split('\n').map((l, i) => T(w / 2, h * .72 + i * size, l, size, { a: 'middle', c: tc })).join(''); };
+// a paler version of a colour, for the lit top of a cylinder
+const tint = c => tone(c, .2, .6);
+const db = (w = 90, h = 100, c = '#f9a11b', t = '', size = 22, tc = INK) => { const r = w * .17; return shadow(w / 2, h - r * .3, w * .56, r * .8) + p(`M0 ${r}V${h - r}C0 ${h + r * .4} ${w} ${h + r * .4} ${w} ${h - r}V${r}Z`, lit(c, 'h')) + el(w / 2, r, w / 2, r, tint(c)) + el(w / 2, r, w * .4, r * .72, 'none', `stroke="${INK}" stroke-width=".8" opacity=".4"`) + (h > 70 ? line(`M0 ${h * .46}C0 ${h * .46 + r * 1.3} ${w} ${h * .46 + r * 1.3} ${w} ${h * .46}`, 2.4) + `<path d="M${w * .2} ${r * 2.1}V${h - r * 1.1}" stroke="#fff" stroke-width="${w * .05}" opacity=".3" stroke-linecap="round"/>` : '') + String(t).split('\n').map((l, i) => T(w / 2, h * .72 + i * size, l, size, { a: 'middle', c: tc })).join(''); };
 const doc = (w = 70, h = 88, c = '#fff', t = '', size = 22) => R(0, 0, w, h, c, 3) + (t ? T(w / 2, h / 2 + size * .35, t, size, { a: 'middle' }) : Array.from({ length: Math.floor((h - 18) / 13) }, (_, i) => line(`M10 ${16 + i * 13}H${w - (i % 3 === 2 ? 28 : 10)}`, 2.2, '#8a98a5')).join(''));
 const table = (w = 130, h = 90, c = '#fff') => R(0, 0, w, h, c, 3) + `<rect x="1.5" y="1.5" width="${w - 3}" height="${h / 4}" fill="#f9a11b"/>` + line(`M0 ${h / 4}H${w}M0 ${h / 2}H${w}M0 ${h * .75}H${w}M${w / 3} 0V${h}M${w * 2 / 3} 0V${h}`, 2.2);
-const tower = (t = '', c = '#d9d3c4') => R(0, 0, 84, 150, c, 5) + R(12, 14, 60, 12, '#f5f1e6') + R(12, 34, 60, 12, '#f5f1e6') + `<circle cx="20" cy="132" r="5" fill="#3fae6a"/><circle cx="36" cy="132" r="5" fill="#f9a11b"/>` + String(t).split('\n').map((l, i) => T(42, 76 + i * 20, l, 19, { a: 'middle' })).join('');
-const desk = (y, w = 630, h = 300, c = '#d99a5b') => p(`M-10 ${y}H${w + 10}V${h}H-10Z`, c) + line(`M30 ${y + 18}h120M${w * .5} ${y + 24}h150`, 2, '#b5763d');
+const tower = (t = '', c = '#d9d3c4') => shadow(42, 149, 48, 5) + R(0, 0, 84, 150, c, 5) + R(12, 14, 60, 12, '#f5f1e6') + R(12, 34, 60, 12, '#f5f1e6') + `<circle cx="20" cy="132" r="5" fill="#3fae6a"/><circle cx="36" cy="132" r="5" fill="#f9a11b"/>` + String(t).split('\n').map((l, i) => T(42, 76 + i * 20, l, 19, { a: 'middle' })).join('');
+const desk = (y, w = 630, h = 420, c = '#b98252') => p(`M-10 ${y}H${w + 10}V${h}H-10Z`, c) + `<path d="M-10 ${y + 1.5}H${w + 10}" stroke="#fff" stroke-width="2" opacity=".3"/>` + line(`M10 ${y + 12}C${w * .3} ${y + 8} ${w * .4} ${y + 18} ${w * .7} ${y + 12}M${w * .2} ${y + 24}C${w * .4} ${y + 20} ${w * .7} ${y + 30} ${w} ${y + 22}M0 ${y + 38}C${w * .3} ${y + 34} ${w * .5} ${y + 44} ${w * .9} ${y + 38}`, 1.6, '#8a5c38');
 const sign = (w, t, c = '#fff', size = 24, h = 44) => R(0, 0, w, h, c, 4) + T(w / 2, h / 2 + size * .33, t, size, { a: 'middle' });
-const tree = (s = '#6fa35a') => p('M-8 0L-5 -50H5L8 0Z', '#8a5a34') + p('M-40 -44C-58 -64 -44 -92 -24 -92C-22 -118 22 -120 26 -94C48 -92 56 -62 38 -44C22 -32 -22 -32 -40 -44Z', s);
-const cloud = () => `<path d="M0 30C-12 10 12 0 22 8C30 -10 60 -8 64 8C84 2 94 22 80 32Z" fill="#fff" opacity=".9"/>`;
+const tree = (s = '#6fa35a') => shadow(4, 0, 34, 5) + p('M-7 1C-4 -14 -5 -30 -6 -46L-18 -60L-3 -52L2 -70L4 -50L16 -60L6 -44C5 -28 5 -12 9 1Z', '#7a5a40') +
+  [[-24, -64, 22, 18, -.05], [22, -62, 22, 18, -.07], [0, -60, 22, 15, -.1], [-14, -84, 22, 18, .02], [14, -84, 20, 18, 0], [0, -100, 18, 14, .05], [-26, -72, 12, 9, .07], [4, -90, 13, 9, .1], [24, -72, 10, 7, .05]].map(([x, y, a, b, l], i) => `<path d="${tuft(x, y, a, b, 15 + i % 3)}" fill="${tone(s, l, .62)}"/>`).join('');
+// leafy edge for foliage
+function tuft(cx, cy, rx, ry, n) {
+  let d = '';
+  for (let i = 0; i <= n; i++) { const a = i / n * 6.2832, b = (i - .5) / n * 6.2832, k = 1.1 + (i * 5 % 4) * .05; d += i ? `Q${(cx + Math.cos(b) * rx * k * 1.08).toFixed(1)} ${(cy + Math.sin(b) * ry * k * 1.08).toFixed(1)} ${(cx + Math.cos(a) * rx).toFixed(1)} ${(cy + Math.sin(a) * ry).toFixed(1)}` : `M${cx + rx} ${cy}`; }
+  return d + 'Z';
+}
+const cloud = () => `<g fill="#fff" opacity=".75" filter="url(#soft)"><ellipse cx="34" cy="24" rx="40" ry="11"/><ellipse cx="24" cy="14" rx="18" ry="12"/><ellipse cx="50" cy="12" rx="20" ry="14"/></g>`;
 const gear = (c = '#b9c3c9', r = 26) => { let d = ''; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, q = i % 2 ? r : r * 1.28, b = a + Math.PI / 10; d += `${i ? 'L' : 'M'}${(Math.cos(a) * q).toFixed(1)} ${(Math.sin(a) * q).toFixed(1)}L${(Math.cos(b) * q).toFixed(1)} ${(Math.sin(b) * q).toFixed(1)}`; } return p(d + 'Z', c) + el(0, 0, r * .4, r * .4, '#fff'); };
-const flame = (s = 1) => `<g transform="scale(${s})">` + p('M0 0C-34 -6 -40 -40 -22 -62C-20 -50 -14 -46 -8 -46C-12 -72 2 -92 18 -102C14 -80 34 -70 36 -44C38 -20 24 -2 0 0Z', '#f26a2e') + p('M2 -4C-16 -8 -18 -28 -6 -40C-2 -32 4 -32 6 -38C10 -46 12 -50 14 -54C24 -34 24 -8 2 -4Z', '#ffd84d', '') + '</g>';
+const flame = (s = 1) => `<g transform="scale(${s})"><path d="M0 0C-34 -6 -40 -40 -22 -62C-20 -50 -14 -46 -8 -46C-12 -72 2 -92 18 -102C14 -80 34 -70 36 -44C38 -20 24 -2 0 0Z" fill="url(#flameA)"/><path d="M0 -2C-24 -8 -26 -32 -14 -48C-10 -38 -2 -36 2 -42C4 -56 8 -66 14 -74C14 -58 28 -48 27 -32C26 -14 16 -4 0 -2Z" fill="url(#flameB)"/><path d="M3 -4C-9 -8 -10 -22 -1 -32C2 -24 8 -28 11 -40C20 -24 18 -8 3 -4Z" fill="#fff3c4" opacity=".9"/></g>`;
 const arrow = (x1, y1, x2, y2, c = INK, w = 4) => { const a = Math.atan2(y2 - y1, x2 - x1), q = (o) => `${(x2 - 13 * Math.cos(a + o)).toFixed(1)} ${(y2 - 13 * Math.sin(a + o)).toFixed(1)}`; return line(`M${x1} ${y1}L${x2} ${y2}M${q(.55)}L${x2} ${y2}L${q(-.55)}`, w, c); };
-const burst = (x, y, r = 30, c = INK) => line([-2.5, -2, -1.5, -1, -.5].map(a => `M${(x + Math.cos(a) * r).toFixed(1)} ${(y + Math.sin(a) * r).toFixed(1)}L${(x + Math.cos(a) * r * 1.45).toFixed(1)} ${(y + Math.sin(a) * r * 1.45).toFixed(1)}`).join(''), 3, c);
+const burst = () => ''; // comic impact lines, retired
 const mail = () => R(0, 0, 58, 38, '#fff') + line('M2 3L29 23L56 3', 2.6);
 const lock = (c = '#ffc93c') => line('M12 24V14C12 -4 42 -4 42 14V24', 7) + R(4, 22, 46, 38, c, 5) + `<circle cx="27" cy="38" r="5" fill="${INK}"/>` + line('M27 40v9', 4);
 const check = (c = '#2d9a5f') => line('M0 10l9 10 18 -24', 6, c);
@@ -155,7 +149,7 @@ let pid = 0;
 // parts are drawn back to front; art gets the wobbly ink filter, words stay crisp.
 function panel(x, y, w, h, bg, art, words = '') {
   const id = 'c' + (++pid);
-  return `<g transform="translate(${x} ${y})"><clipPath id="${id}"><rect width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="${bg}"/><g filter="url(#ink)">${art}</g>${words}</g><rect width="${w}" height="${h}" fill="none" stroke="${INK}" stroke-width="3.5"/></g>`;
+  return `<g transform="translate(${x} ${y})"><clipPath id="${id}"><rect width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})"><g filter="url(#ink)"><rect x="-6" y="-6" width="${w + 12}" height="${h + 12}" fill="${lit(bg)}"/>${art}</g><rect width="${w}" height="${h}" fill="url(#vignette)"/>${words}</g><rect width="${w}" height="${h}" fill="none" stroke="#6b5140" stroke-width="1.6"/></g>`;
 }
 // Runs a panel definition, linting that its words fit inside and never collide.
 function P(x, y, w, h, bg, f) {
@@ -168,4 +162,6 @@ function P(x, y, w, h, bg, f) {
   });
   return panel(x, y, w, h, bg, art, words);
 }
-module.exports = { INK, S, T, cap, say, at, p, line, el, R, wash, bird, chick, egg, nest, person, jim, ann, don, cat, crt, kbd, db, doc, table, tower, desk, sign, tree, cloud, gear, flame, arrow, burst, mail, lock, check, P, warnings, width, brush, hand, esc };
+// Everything the page's <defs> must hold. Read it after the pages are drawn.
+const defs = () => paint + `<linearGradient id="flameA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8792a"/><stop offset=".5" stop-color="#d4481f"/><stop offset="1" stop-color="#a62a1a" stop-opacity=".75"/></linearGradient><linearGradient id="flameB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f08a2c" stop-opacity=".85"/></linearGradient><radialGradient id="vignette" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#4a2a18" stop-opacity="0"/><stop offset="1" stop-color="#4a2a18" stop-opacity=".2"/></radialGradient>` + [...tones.values()].join('') + poses();
+module.exports = { defs, tone, lit, shadow, INK, S, T, cap, say, at, p, line, el, R, wash, bird, chick, egg, nest, person, jim, ann, don, cat, crt, kbd, db, doc, table, tower, desk, sign, tree, cloud, gear, flame, arrow, burst, mail, lock, check, P, warnings, width, brush, hand, esc };

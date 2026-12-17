@@ -1,13 +1,16 @@
 const fs = require('fs'), path = require('path');
 const { pages, warnings } = require('./pages.js');
-const { esc } = require('./kit.js');
+const { esc, defs: paintDefs } = require('./kit.js');
 // Output folder: the published book, one level up, unless another is given.
 const out = process.argv[2] || path.join(__dirname, '..'), URL_ = 'https://mariuz.github.io/42-years-of-firebird/';
 const spreads = []; for (let i = 0; i < pages.length; i += 2) spreads.push([i, i + 1]);
-const label = i => i === 0 ? 'Cover' : i === spreads.length - 1 ? 'Page 15 and one more thing' : `Pages ${i * 2 - 1}–${i * 2}`;
+const label = i => i === 0 ? 'Cover' : i === spreads.length - 1 ? `Page ${i * 2 - 1} and one more thing` : `Pages ${i * 2 - 1}–${i * 2}`;
 const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="ink" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .08  0 .6 0 0 -.25" result="g0"/><feComposite in="g0" in2="SourceAlpha" operator="in" result="g"/><feMerge><feMergeNode in="d"/><feMergeNode in="g"/></feMerge></filter>
+<filter id="plain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
 <filter id="wash" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".015" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70"/><feGaussianBlur stdDeviation="7"/></filter>
+${paintDefs()}
 </defs></svg>`;
 const desc = 'An illustrated history of the Firebird relational database: from a spare bedroom in Groton in 1984, through InterBase and Borland, to the open-source phoenix of 2026.';
 const html = `<!doctype html>
@@ -25,10 +28,10 @@ const html = `<!doctype html>
 <meta property="og:image" content="${URL_}social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Cpath d='M50 108C8 100 2 60 24 32c2 14 8 20 16 20C34 22 52 10 70 0c-4 24 20 34 24 64 2 26-18 42-44 44z' fill='%23e8452c'/%3E%3Cpath d='M52 104c-22-4-24-28-8-42 4 10 12 10 16 2 4-8 6-12 8-18 14 24 12 54-16 58z' fill='%23ffd84d'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/PatrickHand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/CrimsonText.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Patrick Hand";src:url(fonts/PatrickHand.woff2) format("woff2");font-display:block}
-@font-face{font-family:"Caveat Brush";src:url(fonts/CaveatBrush.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Crimson Text";src:url(fonts/CrimsonText.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Alegreya SC";src:url(fonts/AlegreyaSC.woff2) format("woff2");font-display:block}
 :root{--bg:#f6f1e8;--text:#2a1a22;--muted:#6d5a60;--line:#ddd2c2;--card:#fffdf7;--accent:#b5400f}
 @media (prefers-color-scheme:dark){:root{--bg:#1b1519;--text:#f1e8e2;--muted:#b5a5a5;--line:#3d3136;--card:#271e23;--accent:#ff9a5c}}
 *{box-sizing:border-box}
@@ -45,8 +48,8 @@ nav select{padding:0 12px;min-width:0;max-width:270px}
 .js .spread:not(.on){display:none}
 .spread+.spread{margin-top:48px}.js .spread+.spread{margin-top:0}
 article{min-width:0;scroll-margin-top:90px}
-.sheet{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fffdf7;font-family:"Patrick Hand","Comic Sans MS",cursive}
-.sheet .brush{font-family:"Caveat Brush","Patrick Hand",cursive}
+.sheet{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fffdf7;font-family:"Crimson Text",Georgia,serif}
+.sheet .brush{font-family:"Alegreya SC","Crimson Text",Georgia,serif}
 h2{font-size:21px;line-height:1.3;margin:22px 0 8px;font-weight:600}
 p{margin:0 0 16px}
 .src{font-size:14px;color:var(--muted)}.src b{font-weight:600}
@@ -76,7 +79,7 @@ ${spreads.map((s, i) => `<section class="spread${i ? '' : ' on'}" aria-label="${
 </article>`).join('')}
 </section>`).join('\n')}
 </main>
-<footer><div>Published by <a href="https://mariuz.github.io/">Mariuz</a>. Get Firebird at <a href="https://firebirdsql.org/">firebirdsql.org</a>. An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Patrick Hand and Caveat Brush, under the SIL Open Font License.</div></footer>
+<footer><div>Published by <a href="https://mariuz.github.io/">Mariuz</a>. Get Firebird at <a href="https://firebirdsql.org/">firebirdsql.org</a>. An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.</div></footer>
 <script>
 (function(){
   var S=[].slice.call(document.querySelectorAll('.spread')),pick=document.getElementById('pick'),prev=document.getElementById('prev'),next=document.getElementById('next'),cur=0;
@@ -111,7 +114,7 @@ ${spreads.map((s, i) => `<section class="spread${i ? '' : ' on'}" aria-label="${
 (async () => {
   fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
   const w = require('wawoff2');
-  for (const f of ['PatrickHand', 'CaveatBrush']) {
+  for (const f of ['CrimsonText', 'AlegreyaSC']) {
     fs.writeFileSync(path.join(out, 'fonts', f + '.woff2'), await w.compress(fs.readFileSync(`${__dirname}/fonts/${f}.ttf`)));
   }
   fs.writeFileSync(path.join(out, 'index.html'), html);
@@ -120,6 +123,6 @@ ${spreads.map((s, i) => `<section class="spread${i ? '' : ' on'}" aria-label="${
   const head = html.match(/<style>[\s\S]*?<\/style>/)[0].replace(/url\(fonts/g, `url(file:///${path.resolve(out).replace(/\\/g, '/')}/fonts`);
   const svg = (g, w) => `<svg class="sheet" style="width:${w}px;flex:none" viewBox="0 0 700 980">${g.art}</svg>`;
   for (let i = 0; i < pages.length; i += 2) fs.writeFileSync(`${tmp}/sheet${i / 2}.html`, `<meta charset=utf-8>${head}${defs}<div style="display:flex">${svg(pages[i], 700)}${svg(pages[i + 1], 700)}</div>`);
-  fs.writeFileSync(`${tmp}/social.html`, `<meta charset=utf-8>${head}<style>body{background:#fff6e2;overflow:hidden}</style>${defs}<div style="display:flex;gap:18px;padding:0 40px;height:630px;align-items:center;justify-content:center">${svg(pages[0], 432)}${svg(pages[9], 330)}${svg(pages[17], 330)}</div>`);
+  fs.writeFileSync(`${tmp}/social.html`, `<meta charset=utf-8>${head}<style>body{background:#fff6e2;overflow:hidden}</style>${defs}<div style="display:flex;gap:18px;padding:0 40px;height:630px;align-items:center;justify-content:center">${svg(pages[0], 432)}${svg(pages[9], 330)}${svg(pages[pages.length - 1], 330)}</div>`);
   console.log(pages.length, 'pages', (html.length / 1024 | 0) + 'KB', warnings.length ? '\n' + warnings.join('\n') : 'no text warnings');
 })();
