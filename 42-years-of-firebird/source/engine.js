@@ -45,6 +45,32 @@ const SRC = {
   tAdv: ['Thread: Fields in security advisories', GG + 'Nhg1wFvJLqk'],
   tOss: ['Thread: OSS Scanner, an opt-in vulnerability scanner', GG + 'i0RNK6XXArs'],
   tLtt: ['Thread: Created Local Temporary Tables', GG + 'rXR42z0blV4'],
+  tCtas: ['Thread: CTAS, recursive query as source', GG + 'QgkYzbMVgow'],
+  tCtasNull: ['Thread: CTAS, columns NULL-inheritance', GG + 'XE4MuMCKTC0'],
+  tCtasPrec: ['Thread: CTAS, scale and precision of decimal columns', GG + 'tp2UhWmljHU'],
+  tCtasType: ['Thread: CTAS, RDB$FIELD_PRECISION for numerical datatypes', GG + 'DQ8fCFerQXk'],
+  tCtasRepl: ['Thread: CTAS, replication stops when WITH DATA is used', GG + 'pk63tZbeSeg'],
+  tOutdated: ['Thread: Package constants, “Statement format outdated”', GG + 'xIxhL_QAjEg'],
+  tPlace: ['Thread: Package with constants, placement of items in the body', GG + 'kCFeM5-tmSQ'],
+  tPriv: ['Thread: Private packaged temporary table and EXECUTE STATEMENT', GG + 'reLukwY2ylY'],
+  tGroups: ['Thread: GROUPS became a reserved word', GG + 'DOl4wrEprug'],
+  tEmpty: ['Thread: new error message with a Firebird 6 snapshot', GG + 'b-JeAyWfxYs'],
+  tFlag: ['Thread: Setting RDB$PRIVATE_FLAG to 0 for normal tables', GG + 'vGAR9totpDY'],
+  tFunc: ['Thread: Purpose of RDB$FUNCTION_NAME', GG + 'fjEfsRdknwo'],
+  tQaCrash: ['Thread: Packaged temp tables, crash on ALTER PACKAGE', GG + 'azqX6VgM59k'],
+  tQaRestart: ['Thread: Firebird 6 bug? ALTER TABLE … RESTART WITH', GG + 'iCJ8NHTD_E8'],
+  tQaPriv: ['Thread: private packaged procedure callable from outside', GG + '8Cu7J8pD_M4'],
+  tQaDep: ['Thread: Shared metacache, refreshing TYPE OF COLUMN parameters', GG + 'JdxhFXrbPGM'],
+  tQaGtt: ['Thread: GTT behavior changed in master', GG + 'DfxVxtU3Iuk'],
+  tTom: ['Thread: Libtommath error code -3', GG + 'pXdNlZeLMHA'],
+  tRpath: ['Thread: rpath flags in Mac Firebird.framework', GG + 'h33ifVfpreY'],
+  i9004: ['Issue #9004: Firebird 5.0.4 missing LC_RPATH on macOS', FB + 'issues/9004'],
+  tGstat: ['Thread: FBSVCMGR, DB header when the database is in full shutdown', GG + 'PP7rxLrdsLE'],
+  tAuo: ['Thread: Scope of AllowUpdateOverwrite', GG + 'q2HMSunTqpI'],
+  tPk: ['Thread: Indexless primary key', GG + 'm0pMlbFZXnE'],
+  tPad: ['Thread: Garbage stored when writing timestamp with time zone', GG + 'NKWyo-mLNoI'],
+  i8890: ['Issue #8890: WITH TIME ZONE types store garbage for padding', FB + 'issues/8890'],
+  tPip: ['Thread: Value of pip_used in Firebird 5', GG + 'VSSqE9D1bNw'],
   tDltt: ['Thread: Declared Local Temporary Tables', GG + 'IOffGQQfP9Q'],
   tBlr: ['Thread: BLR versions', GG + '5WIx9g8nW8g'],
   tVar: ['Thread: Introducing a default VARCHAR length', GG + '4ewVpoWqA4I'],
@@ -134,7 +160,7 @@ const month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 /* ---------- cover ---------- */
 page('cover', 'Firebird 3 to 6',
   'Cover: four database cylinders in a rising row, numbered 3, 4, 5 and 6, with the years 2016, 2021 and 2024 under the first three and the word alpha under the fourth. The phoenix stands on the tallest one.',
-  'The major changes in Firebird 3, 4 and 5, what is already merged for Firebird 6, what is still planned, and what the developers discussed on their mailing list during 2026. About fifteen minutes to read.', [],
+  'The major changes in Firebird 3, 4 and 5, what is already merged for Firebird 6, what is still planned, and what the developers discussed on their mailing list during 2026. About twenty minutes to read.', [],
   () => {
     const V = [['3', '2016', '#4a7a9a', 190], ['4', '2021', '#5f8a6a', 270], ['5', '2024', '#c9962c', 350], ['6', 'alpha', C.fb, 430]];
     const x = i => 72 + i * 148;
@@ -499,6 +525,65 @@ sheet('list-short', 'On the list: short answers',
     }, 1],
   ]);
 
+const rowTable = (s, cap, rows) => {
+  s.cap(cap).a(shadow(315, 814, 280, 6) + R(20, 58, 590, 754, '#fffdf4', 2) + rows.map((_, i) => i ? line(`M38 ${66 + i * 106}H592`, 1.2, '#cfc3a8') : '').join(''));
+  rows.forEach(([t, d, st, c], i) => { const y = 100 + i * 106; s.t(40, y, t, 21, { max: 400 }).pill(594, y - 20, st, c).para(40, y + 28, d, 550, 17, { c: MUT }); });
+};
+
+sheet('list-ctas', 'On the list: CREATE TABLE AS SELECT',
+  'Three drawings. First, a table named orders, an arrow labelled with a CREATE TABLE AS SELECT statement, and a new table that copies its column types. Second, a note on whether the query needs parentheses. Third, a note on replication.',
+  'CREATE TABLE AS SELECT, a table made from a query, arrived in the Firebird 6 snapshots in the summer of 2026, and July brought a run of threads that settled how it behaves. Pavel Zotov tested it and asked; Adriano dos Santos Fernandes answered and changed the code. The rule that came out: a column taken straight from a table keeps that column’s exact type, its declared precision and its NOT NULL flag, while any other expression gets the type the query computes. The longest of these threads, 17 messages from 2 July, was about syntax. The SQL standard wants the query in parentheses; other databases accept it bare; a recursive query worked in neither form. The fix accepts both forms. One question is open: such a table has no unique key, so replicating it fails, and the list has not agreed where a clause to switch publication on or off should go.',
+  ['tCtas', 'tCtasNull', 'tCtasPrec', 'tCtasType', 'tCtasRepl'], [
+    [330, s => {
+      s.cap('A table made from a query').meta('Five threads, 2 to 27 July 2026 · started by Pavel Zotov');
+      s.box(20, 100, 150, 70, '#4a7a9a', 'orders', 'the source table', { size: 21 }).arr(176, 135, 436, 135, '#4a3a34', 3).t(306, 122, 'CREATE TABLE copy AS (SELECT …)', 16, { ...A, c: CODE }).box(444, 100, 166, 70, '#5f8a6a', 'copy', 'the new table', { size: 21 });
+      s.list(30, 212, ['A plain column keeps its exact type and precision', 'NOT NULL is kept', 'Any other expression gets the type the query computes'], 34, 19, 570);
+    }],
+    [264, s => s.cap('With or without parentheses?').meta('Started 2 July 2026 by Pavel Zotov · 17 messages').para(24, 108, 'The standard wants the query in parentheses; other databases accept it bare. A recursive query failed either way. Vlad Khorsun and Mark Rotteveel leaned to the standard form; the fix accepts both.', 580, 19).pill(606, 216, 'fixed, both forms accepted', C.ship)],
+    [216, s => s.cap('And replication?').meta('Started 18 July 2026 by Pavel Zotov · 6 messages').para(24, 106, 'A table made this way has no unique key, so a replica stops on its first delete. A publication clause is wanted; where it goes in the syntax is not agreed.', 580, 18).pill(606, 174, 'open', C.review)],
+  ]);
+
+sheet('list-names', 'On the list: packages and names',
+  'A table of seven threads from March to August 2026 about packages, reserved words and system tables, each with a one-line outcome.',
+  'Seven threads about packages, names and the system tables. Package constants, new in Firebird 6, caused the longest: 25 messages on an error that asked for a statement to be prepared again, traced to a checksum that included a memory address. Two answers define behaviour users will meet: constants must come first in a package body, and a private packaged table cannot be reached through EXECUTE STATEMENT. The word GROUPS became reserved in the snapshots, as in the SQL standard; whether to relax that was left with opinions split. Dmitry Yemanov stated a principle in passing: the existing system tables are a contract with users and drivers, and columns are not removed for tidiness.',
+  ['tOutdated', 'tPlace', 'tPriv', 'tGroups', 'tEmpty', 'tFlag', 'tFunc'], [
+    [834, s => rowTable(s, 'Seven threads, March to August 2026', [
+      ['“Statement format outdated”', '27 May, Pavel Zotov, 25 messages. A package constant’s checksum included a memory address. Fixed; one later report was left open.', 'fixed', C.ship],
+      ['Where constants go in a package body', '2 June, Pavel Zotov. Before the first routine, because of a parser limit. Adriano and Alex Peshkoff: fine as it is.', 'kept', C.plan],
+      ['Private tables and EXECUTE STATEMENT', '1 June, Pavel Zotov. A dynamic statement cannot reach a table private to the package. Adriano: intended.', 'as designed', C.plan],
+      ['GROUPS becomes a reserved word', '4 June. Reserved in the SQL standard, but a common column name. Alex Peshkoff: keep it; Vlad Khorsun: listen to users.', 'open', C.review],
+      ['Empty names are now rejected', '5 May to 6 June, Marius Popa. Firebird 6 refuses an empty character set or role name at connect. Fixed in the client.', 'answered', C.ship],
+      ['RDB$PRIVATE_FLAG for ordinary tables', '25 August, Mark Rotteveel: store 0, not NULL. Adriano agreed it makes sense.', 'agreed', C.merged],
+      ['Is RDB$FUNCTION_NAME still needed?', '16 March to 24 May, Mark Rotteveel. Dmitry Yemanov: system tables are a contract; the column stays.', 'stays', C.plan]]), 1],
+  ]);
+
+sheet('list-qa', 'On the list: the testing stream',
+  'Three drawings. First, four plaques joined by arrows: a snapshot build, a report on the list, a fix, and a test added. Second, two plaques about reporting on the list and about recreating Firebird 6 databases. Third, a note on work still in progress.',
+  'A third of the year’s threads follow one pattern. Pavel Zotov, who runs Firebird’s quality tests, takes the latest Firebird 6 snapshot, finds a crash or a wrong answer in a new feature, and posts a small script that shows it. A developer, most often Adriano dos Santos Fernandes or Alex Peshkoff, replies that it is fixed, usually within days, and Zotov adds a test. By this book’s count 47 of the 141 threads were started by him: on declared and packaged temporary tables, package constants, CREATE TABLE AS SELECT, custom aggregates and the shared metadata cache. Asked why these are not filed as issues, he said Alex Peshkoff had asked for problems in unreleased code to be reported on the list. One answer is worth knowing if you try the snapshots: Firebird 6 is not yet an alpha and its on-disk format still changes, so a database made by an older snapshot may have to be created again. Not everything was closed in its thread: Alex Peshkoff is working on a general way to refresh dependent objects when a column changes, on a branch named depend_update.',
+  ['tQaCrash', 'tQaRestart', 'tQaPriv', 'tQaDep', 'tQaGtt'], [
+    [300, s => {
+      s.cap('From snapshot to test').meta('47 of the year’s 141 threads were started by Pavel Zotov');
+      [['Snapshot', 'a new build', C.plan], ['Report', 'a small script', C.fb], ['Fix', 'often in days', '#4a7a9a'], ['Test', 'kept for good', '#5f8a6a']].forEach(([t, u, c], i) => { const x = 14 + i * 153; s.box(x, 102, 130, 66, c, t, u, { size: 20, ss: 16 }); if (i) s.arr(x - 21, 135, x - 3, 135, '#4a3a34', 3); });
+      s.para(24, 212, 'Most reports concern features new in Firebird 6: temporary tables, package constants, CREATE TABLE AS SELECT, aggregates, the metadata cache.', 580, 18);
+    }],
+    [300, s => s.cap('Two things worth knowing').box(20, 62, 590, 104, '#8a5a40', 'Why the list and not the tracker', 'July 2026: asked why crashes are not filed as issues, Pavel Zotov said Alex Peshkoff wants problems in unreleased code reported on the list.', { size: 20, ss: 17 }).box(20, 178, 590, 104, '#4a7a9a', 'Old Firebird 6 databases', 'June 2026, Alex Peshkoff: Firebird 6 is not yet an alpha and its on-disk format still changes, so recreate databases after updating a snapshot.', { size: 20, ss: 17 })],
+    [210, s => s.cap('Still in progress').meta('Shared metadata cache · 25 September 2026, Alexey Mochalov').para(24, 106, 'A function declared with TYPE OF COLUMN kept the old type after the column changed. Alex Peshkoff is working on a general answer, on the branch depend_update.', 580, 18).pill(606, 168, 'in progress', C.prog)],
+  ]);
+
+sheet('list-misc', 'On the list: seven more answers',
+  'A table of seven threads from February to December 2026 about the bundled maths library, the macOS framework, gstat, a configuration setting, keys without an index, padding bytes and file growth, each with a one-line outcome.',
+  'Seven more threads with something to take away. Sergey Khalyutin, building with Clang on Windows, chased a login failure into the old copy of the libtommath library that ships inside Firebird’s source; replacing it cured the fault, and Alex Peshkoff asked him for a pull request. Hamish Moffatt could not ship Firebird 5.0.4 inside a macOS application because of a linker setting; that issue, #9004, was closed on 21 August 2026. Two answers describe intended behaviour: in Firebird 6 a remote gstat checks your rights first, so it cannot read a database that is fully shut down, and the AllowUpdateOverwrite setting covers every kind of update but not DELETE. And one corrects a rumour: only foreign keys without an index are planned, not primary keys.',
+  ['tTom', 'tRpath', 'i9004', 'tGstat', 'tAuo', 'tPk', 'tPad', 'i8890', 'tPip'], [
+    [834, s => rowTable(s, 'Seven threads, February to December 2026', [
+      ['A login failure traced to libtommath', '19 February, Sergey Khalyutin, 21 messages. The bundled copy misbehaved under Clang on Windows; the current upstream version works.', 'PR invited', C.prog],
+      ['Firebird.framework on macOS', '4 August, Hamish Moffatt. A linker setting in 5.0.4 broke embedding the framework in applications. Issue #9004.', 'issue closed', C.ship],
+      ['gstat and a database in full shutdown', '18 July, Pavel Zotov. Remote gstat now checks your rights first, so it must attach. Run it locally instead.', 'as designed', C.plan],
+      ['What AllowUpdateOverwrite covers', '7 June, Mark Rotteveel. Vlad Khorsun: every kind of update, MERGE included, but not DELETE.', 'answered', C.ship],
+      ['A primary key without an index?', '20 March, Dimitry Sibiryakov. Vlad Khorsun: not planned; the plan is only for foreign keys without an index.', 'not planned', C.plan],
+      ['Stray bytes in time zone timestamps', '8 February, Mark Rotteveel. Two padding bytes were stored uninitialised. Issue #8890, closed 10 February.', 'issue closed', C.ship],
+      ['How a database file grows', '1 December, Dimitry Sibiryakov, 12 messages. Space is reserved, then filled with zeroes a whole extent at a time.', 'explained', C.ship]]), 1],
+  ]);
+
 /* ---------- the developers' list, autumn ---------- */
 sheet('list-tls', 'On the list: TLS for the wire',
   'Three drawings. First, two designs: in design A a TLS tunnel with a padlock runs between the remote layers of client and server; in design B a dashed line stands for a login plugin with a new encryption interface. Second, three plaques with what three developers answered. Third, the current state: a pull request that is open.',
@@ -554,7 +639,7 @@ sheet('list-engine', 'On the list: snapshots and schemas',
 
 sheet('list-security', 'On the list: security',
   'Three drawings. First, a security advisory form with the fields Affected and Patched, and arrows to four branch labels: 3.0, 4.0, 5.0 and master. Second, a note about an opt-in vulnerability scanner. Third, a note on how many threads this book read, with the phoenix beside it.',
-  'Security shaped the end of the year. From 9 to 11 December 2026 Alex Peshkoff and Dmitry Yemanov discussed how draft security advisories should be filled in: which versions are affected, and which are patched. They agreed that fixes already merged should be carried to the stable branches and listed; for fixes not merged yet, the question stayed open. On 13 October Marius Popa pointed the list to an opt-in vulnerability scanning service for open-source projects. Firebird has not been scanned, because maintainers must sign up; Mark Rotteveel answered that it could be useful if the core developers agree, and that one of them should make the request. A note on coverage: the list had 141 threads active in 2026, up to 11 December. The ten list pages of this book retell 51 of them, the design discussions. Most of the others are bug reports from testing Firebird 6 snapshots, usually answered with a fix within days.',
+  'Security shaped the end of the year. From 9 to 11 December 2026 Alex Peshkoff and Dmitry Yemanov discussed how draft security advisories should be filled in: which versions are affected, and which are patched. They agreed that fixes already merged should be carried to the stable branches and listed; for fixes not merged yet, the question stayed open. On 13 October Marius Popa pointed the list to an opt-in vulnerability scanning service for open-source projects. Firebird has not been scanned, because maintainers must sign up; Mark Rotteveel answered that it could be useful if the core developers agree, and that one of them should make the request. A note on coverage: the list had 141 threads active in 2026, up to 11 December. All of them were read for this book, and its fourteen list pages retell 75. The others are mostly single bug reports and questions about the source code.',
   ['tAdv', 'tOss', 't3015', 'list'], [
     [290, s => {
       s.cap('Fields in security advisories').meta('Started 9 December 2026 by Alex Peshkoff · 4 messages');
@@ -565,7 +650,7 @@ sheet('list-security', 'On the list: security',
       s.pill(606, 250, 'partly agreed', C.review);
     }],
     [240, s => s.cap('An opt-in vulnerability scanner').meta('Started 13 October 2026 by Marius Popa · 5 messages').para(24, 108, 'A pointer to a scanning service that open-source projects can sign up for. Firebird has not been scanned: the maintainers must opt in. The reply: useful if the core developers agree, and one of them should send the request.', 580, 19).pill(606, 196, 'open', C.review)],
-    [280, s => s.cap('What this book read').para(24, 84, 'The list had 141 threads active in 2026, up to 11 December. This book retells 51: the design discussions. Most of the rest are bug reports from testing Firebird 6 snapshots, usually fixed within days.', 400, 19).bird(456, 64, .7, 'hold')],
+    [280, s => s.cap('What this book read').para(24, 84, 'The list had 141 threads active in 2026, up to 11 December. All were read for this book, and 75 are retold. The rest are mostly single bug reports and questions about the source code.', 400, 19).bird(456, 64, .7, 'hold')],
   ]);
 
 sheet('glance', 'At a glance',
