@@ -45,3 +45,16 @@ npm run social:drivers
 Each driver page is one call to `driver()`: its name, latest version, the list of changes and the release dates
 for the year line. `build.js` takes the name of a page script as its argument, so a third book is one more file.
 The preview sheets in `preview/` belong to whichever book was built last.
+
+## A third book: Firebird 3 to 6
+
+`engine.js` draws [Firebird 3 to 6](https://mariuz.github.io/firebird-3-to-6/): the major changes in Firebird 3, 4 and 5,
+what is merged for Firebird 6, the roadmap, and threads from the firebird-devel list. It is written to `../../firebird-3-to-6/`.
+
+```
+npm run build:engine
+npm run social:engine
+```
+
+Most pages are one call to `sheet()`: a stack of panels, each drawn on a `scene` that keeps drawings and words apart
+and warns when a word is wider than its box. Diagrams are made of `box`, `tag`, `arr` and `pill` calls.
