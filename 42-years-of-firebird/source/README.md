@@ -31,3 +31,17 @@ The build warns when a caption or bubble runs out of its panel or overlaps anoth
 ## Fonts
 
 Crimson Text and Alegreya SC are under the SIL Open Font License; the licence texts are in [`../fonts`](../fonts).
+
+## A second book: Firebird Drivers 2026
+
+`drivers.js` draws [Firebird Drivers 2026](https://mariuz.github.io/firebird-drivers-2026/) with the same kit.
+It is written to `../../firebird-drivers-2026/`.
+
+```
+npm run build:drivers
+npm run social:drivers
+```
+
+Each driver page is one call to `driver()`: its name, latest version, the list of changes and the release dates
+for the year line. `build.js` takes the name of a page script as its argument, so a third book is one more file.
+The preview sheets in `preview/` belong to whichever book was built last.

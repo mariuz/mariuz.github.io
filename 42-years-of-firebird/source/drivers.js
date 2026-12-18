@@ -1,0 +1,214 @@
+// Firebird Drivers 2026: a second book, drawn with the same kit. Build with: node build.js drivers
+const K = require('./kit.js');
+const { T, cap, at, p, line, el, R, wash, bird, db, check, P, tone, shadow } = K;
+const X = 35, W = 630, A = { a: 'middle' };
+// what build.js needs to know about this book
+const meta = {
+  dir: 'firebird-drivers-2026', title: 'Firebird Drivers 2026: What Changed This Year', short: 'Firebird Drivers 2026',
+  h1: 'Firebird Drivers 2026: what changed this year',
+  desc: 'An illustrated tour of the Firebird database drivers in 2026: the official Java, .NET, Python, PHP and ODBC drivers, and community drivers for Node.js, Rust, Perl, Go, C++ and Laravel, with what changed in each.',
+  social: [0, 2, 7],
+};
+const GH = (r, t) => [t, `https://github.com/${r}/releases`];
+const SRC = {
+  drv: ['Firebird drivers (firebirdsql.org)', 'https://firebirdsql.org/en/drivers/'],
+  jay: GH('FirebirdSQL/jaybird', 'Jaybird releases (GitHub)'),
+  net: GH('FirebirdSQL/NETProvider', 'Firebird .NET provider releases (GitHub)'),
+  py: GH('FirebirdSQL/python3-driver', 'firebird-driver releases (GitHub)'),
+  sqla: GH('fdcastel/sqlalchemy-firebird', 'sqlalchemy-firebird releases (GitHub)'),
+  php: GH('FirebirdSQL/php-firebird', 'php-firebird releases (GitHub)'),
+  odbc: GH('FirebirdSQL/firebird-odbc-driver', 'Firebird ODBC driver releases (GitHub)'),
+  node: GH('hgourvest/node-firebird', 'node-firebird releases (GitHub)'),
+  nodena: ['node-firebird-drivers (GitHub)', 'https://github.com/asfernandes/node-firebird-drivers'],
+  rust: GH('fernandobatels/rsfbclient', 'rsfbclient releases (GitHub)'),
+  perl: GH('mariuz/perl-dbd-firebird', 'DBD::Firebird releases (GitHub)'),
+  cpp: ['fb-cpp (GitHub)', 'https://github.com/asfernandes/fb-cpp'],
+  cppdoc: ['fb-cpp documentation', 'https://asfernandes.github.io/fb-cpp'],
+  lara: GH('MrSpockDe/laravel-firebird', 'laravel-firebird releases (GitHub)'),
+  laraann: ['Laravel Firebird driver v4.0.0-rc.1 announcement (firebird-general)', 'https://groups.google.com/g/firebird-general/c/IYHryqT2e3s'],
+  go: ['firebirdsql for Go (GitHub)', 'https://github.com/nakagami/firebirdsql'],
+  pyfb: ['pyfirebirdsql (GitHub)', 'https://github.com/nakagami/pyfirebirdsql'],
+  ex: ['firebirdex for Elixir (GitHub)', 'https://github.com/nakagami/firebirdex'],
+  lisp: ['cl-firebird for Common Lisp (GitHub)', 'https://github.com/mariuz/cl-firebird'],
+  book: ['42 Years of Firebird, the illustrated history', 'https://mariuz.github.io/42-years-of-firebird/'],
+};
+const pages = [];
+const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt, text, src: src.map(k => SRC[k]), art: art() });
+const GOLD = '#c9962c', TEAL = '#3f8a8a';
+// gold seal with a tick: official. teal seal with a plus: community
+const seal = (x, y, off) => shadow(x, y + 30, 26, 4) + el(x, y, 27, 27, off ? GOLD : TEAL) + el(x, y, 21, 21, off ? '#e8c35c' : '#7fc0bc') + (off ? at(x - 11, y + 2, .8, check('#6a4a10')) : line(`M${x - 9} ${y}h18M${x} ${y - 9}v18`, 5, '#1f5a5a'));
+// one year as a line: x for a date 'M-D'
+const dx = d => { const [m, day] = d.split('-').map(Number); return 44 + ((m - 1) * 30.4 + day) / 365 * 542; };
+const MON = 'JFMAMJJASOND'.split('');
+// rel: [[date, label?], ...]; labelled releases get a bigger dot and a name, staggered when close
+const timeline = (rel, y = 112) => {
+  let last = -99, up = 0;
+  const lab = rel.filter(r => r[1]).map(([d, l]) => { const x = dx(d); up = x - last < 66 ? up + 1 : 0; last = x; return [x, l, up % 3]; });
+  return [line(`M40 ${y}H592`, 4, '#6b5a50') + MON.map((_, i) => line(`M${dx(`${i + 1}-1`)} ${y - 6}v12`, 2.4, '#6b5a50')).join('') + lab.map(([x, , u]) => line(`M${x} ${y - 8}V${y - 16 - u * 19}`, 1.6, '#8a4a2a')).join('') + rel.map(([d, l]) => el(dx(d), y, l ? 6.5 : 4, l ? 6.5 : 4, l ? '#c9502c' : '#e0a04c')).join(''),
+    MON.map((m, i) => T(dx(`${i + 1}-16`), y + 30, m, 15, { ...A, c: '#6b5a50' })).join('') + lab.map(([x, l, u]) => T(Math.min(Math.max(x, 56), 572), y - 21 - u * 19, l, 15, { ...A, c: '#5a2a1a' })).join('')];
+};
+const tints = [['#e3e6ea', '#c9d3dc'], ['#efe4cf', '#e6cf9f'], ['#e6ebe0', '#c8d8c0'], ['#f3e0cc', '#eac49c'], ['#e9e2f0', '#d5c9e6']];
+// the standard page: who it is, what changed, when it shipped
+const driver = (slug, ttl, o) => page(slug, ttl, o.alt, o.text, o.src, () => {
+  const [bg, ws] = tints[pages.length % tints.length], n = o.changes.length, step = Math.min(44, 292 / n);
+  return P(X, 92, W, 236, bg, () => [
+    wash(315, 130, 290, 80, ws) + p('M-10 196H640V250H-10Z', tone(ws, -.12)) + at(30, 70, 1, db(104, 122, '#c9502c', 'Firebird', 20, '#fff')) + line('M134 130C166 130 160 124 190 124', 5.5, '#4a3a34') + shadow(336, 176, 150, 6) + R(190, 76, 292, 98, '#fbf4e3', 4) + R(190, 76, 11, 98, o.color, 2) + seal(474, 72, o.official) + shadow(562, 198, 34, 5) + at(o.flip ? 612 : 512, 104, .5, bird({ wing: o.wing || 'down' }), o.flip),
+    cap(12, 12, o.official ? 'Official: kept by the Firebird project' : 'From the community') + T(216, 118, o.lang, 34) + T(216, 143, o.name, 18, { c: '#6b5a50' }) + T(216, 164, o.latest, 16, { c: '#8a4a2a' })]) +
+    P(X, 340, W, 392, '#f4efe2', () => [
+      wash(315, 200, 290, 130, '#e6dcc0', .5) + shadow(315, 374, 280, 6) + R(22, 56, 586, 316, '#fffdf4', 2) + o.changes.map((_, i) => at(42, 92 + i * step, .74, check('#4f8a5f'))).join(''),
+      cap(12, 12, 'What changed in 2026') + o.changes.map((t, i) => T(72, 102 + i * step, t, 21)).join('')]) +
+    P(X, 744, W, 182, bg, () => { const [a, t] = timeline(o.rel); return [wash(315, 100, 290, 50, ws) + a, cap(12, 12, o.relcap || 'Releases in 2026') + t]; });
+});
+
+/* ---------- cover ---------- */
+page('cover', 'Firebird Drivers 2026',
+  'Cover: a Firebird database in the middle, with cables running out to eleven plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++ and Laravel. The phoenix stands on top.',
+  'What changed in the Firebird drivers during 2026: the five official ones, and the community drivers around them. About six minutes to read.', [],
+  () => {
+    const L = [['Java', '#b5602c'], ['.NET', '#6a5a9a'], ['Python', '#4a7a9a'], ['PHP', '#7a7aa8'], ['ODBC', '#5f8a6a'], ['Node.js', '#5f8a4a'], ['Rust', '#8a5a40'], ['Perl', '#4a6a8a'], ['Go', '#4a9aa8'], ['C++', '#3f5f8a'], ['Laravel', '#b5413a']];
+    const pos = L.map((_, i) => i < 4 ? [116 + i * 156, 742] : i < 8 ? [116 + (i - 4) * 156, 826] : [194 + (i - 8) * 156, 910]);
+    return `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 520, 420, 300, '#ffc46b', .6) + el(350, 500, 230, 230, '#ffe09a', '') +
+      pos.map(([x, y]) => line(`M350 640C350 ${y - 30} ${x} ${y - 90} ${x} ${y - 20}`, 5, '#4a3a34')).join('') +
+      at(270, 478, 1, db(160, 180, '#c9502c')) + at(260, 304, .92, bird({ wing: 'up' })) +
+      pos.map(([x, y], i) => shadow(x, y + 30, 56, 5) + R(x - 56, y - 26, 112, 52, '#fbf4e3', 4) + R(x - 56, y - 26, 9, 52, L[i][1], 2)).join('') + '</g>' +
+      `<g class="brush" text-anchor="middle">${[['Firebird Drivers', 128, 560, '#7d1f1a'], ['2026', 222, 200, '#b5411f']].map(([t, y, w, c]) => `<text x="350" y="${y}" font-size="${(w / K.width(t, 1, K.brush)).toFixed(1)}" fill="${c}">${t}</text>`).join('')}</g>` +
+      T(350, 264, 'what changed this year', 30, { ...A, c: '#4a3a34' }) + T(350, 592, 'Firebird', 30, { ...A, c: '#fff' }) + pos.map(([x, y], i) => T(x + 4, y + 8, L[i][0], 23, A)).join('');
+  });
+
+page('about', 'How to read this book',
+  'A gold seal with a tick marks official drivers; a teal seal with a plus marks community drivers. Below, a sample year line with dots for releases.',
+  'Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book.',
+  ['drv', 'book'], () => {
+    const [a, t] = timeline([['2-10', 'a release'], ['5-4'], ['6-20'], ['10-11', 'another']], 800);
+    return `<rect x="0" y="0" width="700" height="980" fill="#fffdf7"/><g filter="url(#plain)">` + wash(350, 400, 250, 150, '#ffe09a', .5) + seal(130, 330, 1) + seal(130, 430, 0) + at(516, 300, .8, bird({ wing: 'hold' })) + `<g transform="translate(35 0)">${a}</g></g>` +
+      T(350, 200, 'How to read this book', 40, A) + T(176, 326, 'Official', 28) + T(176, 350, 'kept by the Firebird project', 19, { c: '#6b5a50' }) + T(176, 426, 'Community', 28) + T(176, 450, 'kept by volunteers and companies', 19, { c: '#6b5a50' }) +
+      T(350, 700, 'One year, one line. Each dot is a release.', 24, A) + `<g transform="translate(35 0)">${t}</g>`;
+  });
+
+driver('java', 'Java: Jaybird', {
+  official: 1, lang: 'Java', name: 'Jaybird, the JDBC driver', latest: '6.0.7 · 11 October 2026', color: '#b5602c', wing: 'up',
+  changes: ['JDBC 4.5: quoting helpers, a standard DECFLOAT type code', 'Runs on Java 17, 21, 25 and 27', 'Fixed: legacy login with non-ASCII passwords', 'Fixed: closing a statement during an async fetch', 'New switches to keep a connection after a fatal error', 'Jaybird 5 is still maintained: 5.0.13 in August'],
+  rel: [['1-22', '6.0.4'], ['3-27', '6.0.5'], ['8-21', '6.0.6'], ['10-11', '6.0.7']],
+  alt: 'The Firebird database connected to a plaque reading Java, Jaybird, with a gold official seal. A list of six changes. A year line with four releases: 6.0.4 in January, 6.0.5 in March, 6.0.6 in August and 6.0.7 in October.',
+  text: 'Jaybird 6 had four releases in 2026, ending with 6.0.7 on 11 October. The March release added JDBC 4.5 support: the quoting methods enquoteIdentifier and enquoteLiteral, and the standard type code for DECFLOAT. Later releases fixed legacy authentication with non-ASCII passwords and a broken connection after closing a statement during an asynchronous fetch. Jaybird 6 supports Firebird 3, 4 and 5 on Java 17, 21, 25 and 27. The Jaybird 5 line received matching fixes, up to 5.0.13.',
+  src: ['jay', 'drv'],
+});
+
+driver('dotnet', '.NET: the Firebird provider', {
+  official: 1, lang: '.NET', name: 'ADO.NET, Entity Framework Core', latest: 'EF Core provider 14.0 · 19 November', color: '#6a5a9a', flip: 1,
+  changes: ['Provider 13.0 in February: Entity Framework Core 10', 'Provider 14.0 in November: Entity Framework Core 11', 'Stored procedure calls for insert, update and delete', 'Fixed: temporary tables were mapped as views', 'Fixed: table-valued functions after LATERAL', 'The ADO.NET client stays at 10.3.4, from late 2025'],
+  rel: [['2-8', 'EF Core 13.0'], ['11-19', 'EF Core 14.0']],
+  alt: 'The Firebird database connected to a plaque reading .NET, ADO.NET and Entity Framework Core, with a gold official seal. A list of six changes. A year line with two releases, in February and November.',
+  text: 'The .NET provider shipped two Entity Framework Core releases in 2026. Version 13.0, on 8 February, added EF Core 10 support and stopped global temporary tables from being mapped as views. Version 14.0, on 19 November, added EF Core 11 support, stored procedure calls for inserts, updates and deletes, and a fix for table-valued functions used after LATERAL. The ADO.NET client itself, FirebirdClient 10.3.4, dates from November 2025 and had no new release this year.',
+  src: ['net', 'drv'],
+});
+
+driver('python', 'Python: firebird-driver', {
+  official: 1, lang: 'Python', name: 'firebird-driver', latest: '2.1.2 · 31 October 2026', color: '#4a7a9a', wing: 'hold',
+  changes: ['Pick the client library at run time, through providers', 'Firebird 6 trace plugins are supported', 'A timeout for reading service output', 'Python 3.14 and 3.15 declared and tested', 'Breaking: the keyword keyhoder is now keyholder', 'New documentation site, with an llms.txt', 'Alongside: sqlalchemy-firebird 2.2.0, in May'],
+  rel: [['4-20', '2.0.3'], ['10-23', '2.1.0'], ['10-30'], ['10-31', '2.1.2']],
+  alt: 'The Firebird database connected to a plaque reading Python, firebird-driver, with a gold official seal. A list of seven changes. A year line with releases in April and October.',
+  text: 'firebird-driver 2.1.0, on 23 October, was the year’s main release. It lets a program choose the Firebird client library at run time through providers, supports Firebird 6 trace plugins, and adds a timeout when reading service output. One change breaks old code: the misspelled keyword keyhoder in backup and restore is now keyholder. Two fix releases followed within eight days. The community SQLAlchemy dialect, sqlalchemy-firebird, reached 2.2.0 in May.',
+  src: ['py', 'sqla', 'drv'],
+});
+
+driver('php', 'PHP: php-firebird', {
+  official: 1, lang: 'PHP', name: 'php-firebird (ibase extension)', latest: '6.1.1 · 1 December 2026', color: '#7a7aa8', flip: 1, wing: 'up',
+  changes: ['Firebird 4 and 5 types: INT128, DECFLOAT, time zones', 'Long object names', 'Dates use PHP formats, with fractional seconds', 'Bind and fetch PHP DateTime objects', 'ibase_close() now closes at once', 'Breaking: result resources and SQL_ARRAY are gone', 'New: ibase_query_affected_rows(), a lock timeout'],
+  rel: [['5-4', 'RC 4'], ['11-10', 'RC 5'], ['11-21', 'RC 6'], ['12-1', '6.1.1']],
+  alt: 'The Firebird database connected to a plaque reading PHP, php-firebird, with a gold official seal. A list of seven changes. A year line with release candidates in May and November and the final 6.1.1 on 1 December.',
+  text: 'php-firebird 6.1.1 arrived on 1 December after a long run of release candidates. It supports the Firebird 4 and 5 data types INT128, DECFLOAT and the time zone types, and long object names. Date handling was rewritten around PHP’s own date formats, with fractional seconds and DateTime objects. Some old behaviour is gone: the separate result resource, SQL_ARRAY support and strftime-style formats, so read the release notes before upgrading.',
+  src: ['php', 'drv'],
+});
+
+driver('odbc', 'ODBC', {
+  official: 1, lang: 'ODBC', name: 'Firebird ODBC driver', latest: '3.5.0-rc1 · 11 April 2026', color: '#5f8a6a',
+  changes: ['A build for Windows on ARM64', 'New CMake build; the old build files are removed', 'A regression test suite, run on every change', 'MSI installer and semantic version numbers', 'Fixed: null indicators, quoted column defaults', 'Still a release candidate: 3.0.1 is the stable version'],
+  rel: [['4-11', '3.5.0-rc1']],
+  alt: 'The Firebird database connected to a plaque reading ODBC, with a gold official seal. A list of six changes. A year line with one release candidate in April.',
+  text: 'The ODBC driver’s one release of 2026 was 3.5.0-rc1, on 11 April. It adds a Windows on ARM64 build, replaces the old build files with CMake, and brings a regression test suite that runs automatically, an MSI installer and semantic version numbers. It is a release candidate; the stable version is still 3.0.1.',
+  src: ['odbc', 'drv'],
+});
+
+driver('nodejs', 'Node.js: node-firebird', {
+  lang: 'Node.js', name: 'node-firebird, pure JavaScript', latest: '2.28.0 · 15 December 2026', color: '#5f8a4a', flip: 1, wing: 'up',
+  changes: ['2.0: Firebird 3 protocol, Srp256, wire encryption', 'Rewritten in TypeScript; ChaCha encryption', 'The Firebird 6 protocol works', 'inet:// connection URLs, IPv4 or IPv6', 'ping(), a socket timeout, pool health checks', 'Temporal values, and a list of allowed login plugins', 'Also: node-firebird-native-api 3.3.0, in August'],
+  rel: ['2-15', '2-18', '2-19', '2-20', '5-3', '5-7', '5-18', '6-27', '7-13', '7-14', '7-17', '7-18', '8-2', '8-14', '8-22', '9-8', '9-20', '9-21', '9-23', '10-20', '10-22', '11-5', '11-6', '12-9', '12-10', '12-11', '12-12', '12-13', '12-15'].map(d => [d, { '2-18': '2.0', '7-13': '2.4', '9-8': '2.16', '11-5': '2.20', '12-15': '2.28' }[d]]),
+  relcap: 'Fifty releases in 2026',
+  alt: 'The Firebird database connected to a plaque reading Node.js, node-firebird, with a teal community seal. A list of seven changes. A year line crowded with dots from February to December, from version 2.0 to 2.28.',
+  text: 'node-firebird had its busiest year: fifty releases, from 1.1.10 in February to 2.28.0 on 15 December. Version 2.0 brought the Firebird 3 wire protocol, Srp256 login and wire encryption. Summer releases moved the code to TypeScript, added Srp384, Srp512 and ChaCha encryption, and made the Firebird 6 protocol work. Autumn added inet:// connection URLs, ping, a socket timeout and pool health checks, and December added Temporal values and a list of allowed login plugins. The separate native driver family, node-firebird-drivers, reached 3.3.0 in August.',
+  src: ['node', 'nodena'],
+});
+
+driver('rust', 'Rust: rsfbclient', {
+  lang: 'Rust', name: 'rsfbclient', latest: '0.30.0 · 30 November 2026', color: '#8a5a40', wing: 'hold',
+  changes: ['The pure-Rust client fetches rows in batches', 'Works with wire encryption switched off', 'TCP_NODELAY for quicker round trips', 'Prefers Srp256 when logging in', 'Pipelined BLOB reads and inline BLOBs', 'Diesel updated to 2.3', 'Fixed: long SQL statements were cut short'],
+  rel: [['7-3', '0.27'], ['8-23', '0.28'], ['9-30', '0.29'], ['11-30', '0.30']],
+  alt: 'The Firebird database connected to a plaque reading Rust, rsfbclient, with a teal community seal. A list of seven changes. A year line with four releases from July to November.',
+  text: 'rsfbclient made four releases in the second half of 2026, most of them about speed over the network. The pure-Rust client now fetches several rows per round trip, turns on TCP_NODELAY, reads BLOBs in a pipeline and uses the inline BLOBs of protocol 19. It also works with wire encryption disabled and prefers Srp256. Version 0.30.0, on 30 November, updated Diesel to 2.3 and fixed long SQL statements being cut short.',
+  src: ['rust'],
+});
+
+driver('perl', 'Perl: DBD::Firebird', {
+  lang: 'Perl', name: 'DBD::Firebird', latest: '1.73 · 18 December 2026', color: '#4a6a8a', flip: 1,
+  changes: ['Firebird 4 types: time zones, INT128, DECFLOAT', 'Statement timeouts, cancel, and a cheap ping', 'Streaming BLOBs, ARRAY columns, long names', 'Services: backup, restore, trace, users, repair', 'Scrollable cursors and batch execution', 'Firebird 6 schemas in the catalog methods', 'A prototype FFI backend: no C compiler needed'],
+  rel: ['12-8', '12-9', '12-10', '12-11', '12-12', '12-13', '12-14', '12-15', '12-16', '12-17', '12-18'].map(d => [d, { '12-8': '1.40', '12-18': '1.73' }[d]]),
+  relcap: 'Thirty-four releases, all in December',
+  alt: 'The Firebird database connected to a plaque reading Perl, DBD::Firebird, with a teal community seal. A list of seven changes. A year line that is empty until a tight cluster of dots in December, from 1.40 to 1.73.',
+  text: 'DBD::Firebird caught up in one burst: thirty-four releases between 8 and 18 December, from 1.40 to 1.73. It gained the Firebird 4 types, statement timeouts, cancel and a cheap ping, streaming BLOBs, ARRAY columns and long names. A services API now covers backup, restore, trace, user management and repair. Later releases added scrollable cursors, batch execution, Firebird 6 schemas in the catalog methods, and a prototype second backend built on FFI that needs no C compiler.',
+  src: ['perl'],
+});
+
+driver('cpp', 'C++: fb-cpp', {
+  lang: 'C++', name: 'fb-cpp, a modern C++ wrapper', latest: '1.0.2 · 7 October 2026', color: '#3f5f8a', wing: 'up',
+  changes: ['Version 1.0.0 on 5 September', 'Built on C++20', 'RAII: resources are released automatically', 'Errors are reported as exceptions', 'Optional Boost: load fbclient, big numbers, decimals', 'By Adriano dos Santos Fernandes'],
+  rel: [['9-5', '1.0.0'], ['10-7', '1.0.2']],
+  alt: 'The Firebird database connected to a plaque reading C++, fb-cpp, with a teal community seal. A list of six points. A year line with releases in September and October.',
+  text: 'fb-cpp is a modern C++ wrapper around the Firebird API, written by Adriano dos Santos Fernandes of the Firebird core team. It reached 1.0.0 on 5 September and 1.0.2 on 7 October. It uses C++20, releases resources automatically through RAII and smart pointers, and reports errors as exceptions. Boost is optional, for loading the client library and for large and decimal numbers.',
+  src: ['cpp', 'cppdoc'],
+});
+
+driver('laravel', 'Laravel: laravel-firebird', {
+  lang: 'Laravel', name: 'mrspockde/laravel-firebird', latest: '4.0.0-rc.1 · 27 September 2026', color: '#b5413a', flip: 1, wing: 'hold',
+  changes: ['Continues the driver begun by Harry Gulliford', 'Laravel 12 and 13', 'Firebird 4 and 5, through PDO Firebird', 'PHP 8.2 to 8.5', 'Eloquent, Schema Builder and migrations', 'Still a release candidate: testers are welcome'],
+  rel: [['9-19', 'beta 1'], ['9-27', 'rc 1']],
+  alt: 'The Firebird database connected to a plaque reading Laravel, laravel-firebird, with a teal community seal. A list of six points. A year line with a beta and a release candidate in September.',
+  text: 'A Laravel driver for Firebird came back in 2026 as mrspockde/laravel-firebird, an independent continuation of the package first written by Harry Gulliford. Version 4.0.0-rc.1, on 27 September, supports Laravel 12 and 13 with Firebird 4 and 5 on PHP 8.2 to 8.5, with Eloquent, the Schema Builder and migrations. It is a release candidate, does not cover every Schema Builder operation, and its author asks for testers.',
+  src: ['lara', 'laraann'],
+});
+
+page('wire', 'Go, Python, Elixir, Lisp',
+  'The Firebird database with four cables that plug straight into it, with no client library between. Four plaques: Go firebirdsql 0.9.25, Python pyfirebirdsql 1.5.1, Elixir firebirdex 0.3.16 and Common Lisp cl-firebird 1.0.0. A year line shows their releases from July to December.',
+  'Some drivers need no Firebird client library: they speak the server’s wire protocol themselves. firebirdsql for Go moved from 0.9.20 in September to 0.9.25 on 13 December. pyfirebirdsql, for Python, released 1.5.0 in October and 1.5.1 in November. firebirdex, for Elixir, reached 0.3.16 in September. cl-firebird, for Common Lisp, had its 1.0.0 on 31 July.',
+  ['go', 'pyfb', 'ex', 'lisp'], () => {
+    const L = [['Go', 'firebirdsql 0.9.25 · 13 December', '#4a9aa8'], ['Python', 'pyfirebirdsql 1.5.1 · 9 November', '#4a7a9a'], ['Elixir', 'firebirdex 0.3.16 · 4 September', '#6a4a8a'], ['Common Lisp', 'cl-firebird 1.0.0 · 31 July', '#8a4a5a']];
+    const [a, t] = timeline([['7-31', 'Lisp 1.0.0'], ['9-1'], ['9-4', 'Elixir 0.3.16'], ['10-25', 'Python 1.5.0'], ['11-9'], ['12-13', 'Go 0.9.25']]);
+    return P(X, 92, W, 236, '#e3e6ea', () => [
+      wash(315, 130, 290, 80, '#c9d3dc') + p('M-10 196H640V250H-10Z', '#b3bfc9') + [70, 104, 138, 172].map((y, i) => line(`M312 ${100 + i * 22}C400 ${100 + i * 22} 380 ${y - 8} 470 ${y - 8}`, 5, '#4a3a34') + R(470, y - 18, 96, 20, L[i][2], 3)).join('') + at(200, 64, 1, db(118, 132, '#c9502c', 'Firebird', 21, '#fff')) + shadow(96, 198, 40, 5) + at(46, 96, .56, bird({ wing: 'down' })),
+      cap(12, 12, 'No client library: they speak the wire protocol themselves.')]) +
+      P(X, 340, W, 392, '#f4efe2', () => [
+        wash(315, 200, 290, 130, '#e6dcc0', .5) + L.map(([, , c], i) => shadow(315, 126 + i * 80, 270, 5) + R(40, 62 + i * 80, 550, 62, '#fbf4e3', 4) + R(40, 62 + i * 80, 11, 62, c, 2) + seal(548, 93 + i * 80, 0)).join(''),
+        cap(12, 12, 'Latest versions') + L.map(([l, v], i) => T(66, 90 + i * 80, l, 27) + T(66, 114 + i * 80, v, 19, { c: '#6b5a50' })).join('')]) +
+      P(X, 744, W, 182, '#e3e6ea', () => [wash(315, 100, 290, 50, '#c9d3dc') + a, cap(12, 12, 'Releases in 2026') + t]);
+  });
+
+page('glance', 'The year at a glance',
+  'A table of thirteen drivers with their latest version and release month. The first five, Java, .NET, Python, PHP and ODBC, carry a gold mark as official drivers.',
+  'Thirteen drivers, one table. The five official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.',
+  ['drv'], () => {
+    const rows = [['Java', 'Jaybird', '6.0.7', 'October', 1], ['.NET', 'EF Core provider', '14.0', 'November', 1], ['Python', 'firebird-driver', '2.1.2', 'October', 1], ['PHP', 'php-firebird', '6.1.1', 'December', 1], ['ODBC', 'Firebird ODBC', '3.5.0-rc1', 'April', 1],
+      ['Node.js', 'node-firebird', '2.28.0', 'December'], ['Rust', 'rsfbclient', '0.30.0', 'November'], ['Perl', 'DBD::Firebird', '1.73', 'December'], ['Go', 'firebirdsql', '0.9.25', 'December'], ['C++', 'fb-cpp', '1.0.2', 'October'], ['Laravel', 'laravel-firebird', '4.0.0-rc.1', 'September'], ['Elixir', 'firebirdex', '0.3.16', 'September'], ['Lisp', 'cl-firebird', '1.0.0', 'July']];
+    return P(X, 92, W, 834, '#efe4cf', () => [
+      wash(315, 420, 290, 330, '#e6cf9f') + shadow(315, 812, 280, 6) + R(22, 56, 586, 754, '#fffdf4', 2) + line('M40 104H590', 2, '#8a7a60') + rows.map((r, i) => line(`M40 ${156 + i * 50}H590`, 1.2, '#cfc3a8') + el(52, 132 + i * 50, 7, 7, r[4] ? GOLD : TEAL)).join(''),
+      cap(12, 12, 'Latest versions on 18 December 2026') + [['Language', 72], ['Driver', 190], ['Latest', 400], ['Released', 498]].map(([h, x]) => T(x, 94, h, 19, { c: '#8a4a2a' })).join('') +
+      rows.map((r, i) => T(72, 139 + i * 50, r[0], 23) + T(190, 139 + i * 50, r[1], 21, { c: '#4a3a34' }) + T(400, 139 + i * 50, r[2], 21) + T(498, 139 + i * 50, r[3], 20, { c: '#6b5a50' })).join('') + T(52, 792, 'gold: official · teal: community', 17, { c: '#6b5a50' })]);
+  });
+
+// page frame: paper, title, number
+pages.forEach((pg, i) => {
+  if (i < 2) return;
+  const n = i - 1; let s = 54; while (K.width(pg.title, s, K.brush) > 610) s--;
+  pg.art = `<rect width="700" height="980" fill="#fffdf7"/><text class="brush" x="350" y="64" font-size="${s}" text-anchor="middle" fill="#a32418">${K.esc(pg.title)}</text>` + pg.art +
+    T(n % 2 ? 665 : 35, 958, String(n).padStart(2, '0'), 24, { a: n % 2 ? 'end' : 'start', c: '#c2410c' });
+});
+module.exports = { pages, warnings: K.warnings, meta };

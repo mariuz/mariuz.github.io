@@ -1,10 +1,14 @@
 const fs = require('fs'), path = require('path');
-const { pages, warnings } = require('./pages.js');
+// Which book: 'node build.js' draws the history (pages.js); 'node build.js drivers' draws drivers.js.
+const arg = process.argv[2], isBook = arg && fs.existsSync(path.join(__dirname, arg + '.js'));
+const { pages, warnings, meta = {} } = require(isBook ? `./${arg}.js` : './pages.js');
+const M = { dir: '42-years-of-firebird', title: '42 Years of Firebird: An Illustrated History, 1984–2026', short: '42 Years of Firebird', h1: '42 Years of Firebird: an illustrated history, 1984–2026', last: 1, social: [0, 9, pages.length - 1],
+  desc: 'An illustrated history of the Firebird relational database: from a spare bedroom in Groton in 1984, through InterBase and Borland, to the open-source phoenix of 2026.', ...meta };
 const { esc, defs: paintDefs } = require('./kit.js');
 // Output folder: the published book, one level up, unless another is given.
-const out = process.argv[2] || path.join(__dirname, '..'), URL_ = 'https://mariuz.github.io/42-years-of-firebird/';
+const out = isBook ? path.join(__dirname, '..', '..', M.dir) : arg || path.join(__dirname, '..'), URL_ = `https://mariuz.github.io/${M.dir}/`;
 const spreads = []; for (let i = 0; i < pages.length; i += 2) spreads.push([i, i + 1]);
-const label = i => i === 0 ? 'Cover' : i === spreads.length - 1 ? `Page ${i * 2 - 1} and one more thing` : `Pages ${i * 2 - 1}–${i * 2}`;
+const label = i => i === 0 ? 'Cover' : M.last && i === spreads.length - 1 ? `Page ${i * 2 - 1} and one more thing` : `Pages ${i * 2 - 1}–${i * 2}`;
 const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="ink" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .08  0 .6 0 0 -.25" result="g0"/><feComposite in="g0" in2="SourceAlpha" operator="in" result="g"/><feMerge><feMergeNode in="d"/><feMergeNode in="g"/></feMerge></filter>
 <filter id="plain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -12,17 +16,17 @@ const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <filter id="wash" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".015" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70"/><feGaussianBlur stdDeviation="7"/></filter>
 ${paintDefs()}
 </defs></svg>`;
-const desc = 'An illustrated history of the Firebird relational database: from a spare bedroom in Groton in 1984, through InterBase and Borland, to the open-source phoenix of 2026.';
+const desc = M.desc;
 const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>42 Years of Firebird: An Illustrated History, 1984–2026</title>
+<title>${M.title}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${URL_}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="42 Years of Firebird">
+<meta property="og:title" content="${M.short}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${URL_}">
 <meta property="og:image" content="${URL_}social.png">
@@ -64,7 +68,7 @@ footer div{max-width:1120px;margin:0 auto;padding:20px 16px 32px}
 <script>document.documentElement.classList.add('js')</script>
 ${defs}
 <main>
-<h1>42 Years of Firebird: an illustrated history, 1984–2026</h1>
+<h1>${M.h1}</h1>
 <nav aria-label="Pages">
 <button id="prev" aria-label="Previous pages">‹</button>
 <select id="pick" aria-label="Go to pages">${spreads.map((_, i) => `<option value="${i}">${label(i)}</option>`).join('')}</select>
@@ -123,6 +127,6 @@ ${spreads.map((s, i) => `<section class="spread${i ? '' : ' on'}" aria-label="${
   const head = html.match(/<style>[\s\S]*?<\/style>/)[0].replace(/url\(fonts/g, `url(file:///${path.resolve(out).replace(/\\/g, '/')}/fonts`);
   const svg = (g, w) => `<svg class="sheet" style="width:${w}px;flex:none" viewBox="0 0 700 980">${g.art}</svg>`;
   for (let i = 0; i < pages.length; i += 2) fs.writeFileSync(`${tmp}/sheet${i / 2}.html`, `<meta charset=utf-8>${head}${defs}<div style="display:flex">${svg(pages[i], 700)}${svg(pages[i + 1], 700)}</div>`);
-  fs.writeFileSync(`${tmp}/social.html`, `<meta charset=utf-8>${head}<style>body{background:#fff6e2;overflow:hidden}</style>${defs}<div style="display:flex;gap:18px;padding:0 40px;height:630px;align-items:center;justify-content:center">${svg(pages[0], 432)}${svg(pages[9], 330)}${svg(pages[pages.length - 1], 330)}</div>`);
+  fs.writeFileSync(`${tmp}/social.html`, `<meta charset=utf-8>${head}<style>body{background:#fff6e2;overflow:hidden}</style>${defs}<div style="display:flex;gap:18px;padding:0 40px;height:630px;align-items:center;justify-content:center">${svg(pages[M.social[0]], 432)}${svg(pages[M.social[1]], 330)}${svg(pages[M.social[2]], 330)}</div>`);
   console.log(pages.length, 'pages', (html.length / 1024 | 0) + 'KB', warnings.length ? '\n' + warnings.join('\n') : 'no text warnings');
 })();
