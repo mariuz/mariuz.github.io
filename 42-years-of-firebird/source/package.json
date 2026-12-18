@@ -8,7 +8,9 @@
     "build:drivers": "node build.js drivers",
     "social:drivers": "node social.js ../../firebird-drivers-2026/social.png",
     "build:engine": "node build.js engine",
-    "social:engine": "node social.js ../../firebird-3-to-6/social.png"
+    "social:engine": "node social.js ../../firebird-3-to-6/social.png",
+    "build:standard": "node build.js standard",
+    "social:standard": "node social.js ../../firebird-vs-postgresql/social.png"
   },
   "dependencies": {
     "opentype.js": "1.3.4",

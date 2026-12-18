@@ -58,3 +58,18 @@ npm run social:engine
 
 Most pages are one call to `sheet()`: a stack of panels, each drawn on a `scene` that keeps drawings and words apart
 and warns when a word is wider than its box. Diagrams are made of `box`, `tag`, `arr` and `pill` calls.
+
+## A fourth book: Firebird vs PostgreSQL vs the SQL standard
+
+`standard.js` draws [Firebird vs PostgreSQL vs the SQL standard](https://mariuz.github.io/firebird-vs-postgresql/): what Firebird 5 and
+PostgreSQL 19 support of SQL:2016 and SQL:2023, feature area by feature area, then the two wire protocols, the server architecture,
+embedded use, the WebAssembly builds and what is coming in Firebird 6 and PostgreSQL 20. It is written to `../../firebird-vs-postgresql/`.
+
+```
+npm run build:standard
+npm run social:standard
+```
+
+The pages are in `standard-pages.js`, `standard-pages2.js` and `standard-pages3.js`, the source links in `standard-sources.js`.
+A comparison table is one `grid()` call: a row is the feature, the note on the standard, and a mark and a few words for each database.
+The marks are `yes`, `part`, `no`, `ext` (its own way, outside the standard) and `six` (merged for Firebird 6).
