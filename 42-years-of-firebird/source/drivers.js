@@ -6,8 +6,8 @@ const X = 35, W = 630, A = { a: 'middle' };
 const meta = {
   dir: 'firebird-drivers-2026', title: 'Firebird Drivers 2026: What Changed This Year', short: 'Firebird Drivers 2026',
   h1: 'Firebird Drivers 2026: what changed this year',
-  desc: 'An illustrated tour of the Firebird database drivers in 2026: the official Java, .NET, Python, PHP and ODBC drivers, and community drivers for Node.js, Rust, Perl, Go, C++, Laravel, Ruby, Delphi and Pascal, with what changed in each.',
-  social: [0, 2, 7],  // cover, Java, Node.js
+  desc: 'An illustrated tour of the Firebird database drivers in 2026: the official Java, .NET, Python, PHP, ODBC and Go drivers, and community drivers for Node.js, Rust, Perl, Go, C++, Laravel, Ruby, Delphi and Pascal, with what changed in each.',
+  social: [0, 2, 8],  // cover, Java, Node.js
 };
 const GH = (r, t) => [t, `https://github.com/${r}/releases`];
 const SRC = {
@@ -36,6 +36,14 @@ const SRC = {
   zeos: ['ZeosLib mirror (GitHub)', 'https://github.com/marsupilami79/zeoslib'],
   lara: GH('MrSpockDe/laravel-firebird', 'laravel-firebird, the continuation (GitHub)'),
   laraann: ['Laravel Firebird driver v4.0.0-rc.1 announcement (firebird-general)', 'https://groups.google.com/g/firebird-general/c/IYHryqT2e3s'],
+  fbx: GH('FirebirdSQL/fbx', 'fbx releases (GitHub)'),
+  fbxdoc: ['fbx documentation (pkg.go.dev)', 'https://pkg.go.dev/github.com/firebirdsql/fbx'],
+  npmnode: ['node-firebird on npm', 'https://www.npmjs.com/package/node-firebird'],
+  npmnative: ['node-firebird-driver-native on npm', 'https://www.npmjs.com/package/node-firebird-driver-native'],
+  npmwire: ['node-firebird-driver-wire on npm', 'https://www.npmjs.com/package/node-firebird-driver-wire'],
+  efb: ['Electric Firebird, firebird-wasm (GitHub)', 'https://github.com/mariuz/electric-firebird'],
+  efbdemo: ['Electric Firebird SQL console, in your browser', 'https://mariuz.github.io/electric-firebird/'],
+  npmwasm: ['firebird-wasm on npm', 'https://www.npmjs.com/package/firebird-wasm'],
   go: ['firebirdsql for Go (GitHub)', 'https://github.com/nakagami/firebirdsql'],
   pyfb: ['pyfirebirdsql (GitHub)', 'https://github.com/nakagami/pyfirebirdsql'],
   ex: ['firebirdex for Elixir (GitHub)', 'https://github.com/nakagami/firebirdex'],
@@ -70,10 +78,15 @@ const driver = (slug, ttl, o) => page(slug, ttl, o.alt, o.text, o.src, () => {
     P(X, 744, W, 182, bg, () => { const [a, t] = timeline(o.rel); return [wash(315, 100, 290, 50, ws) + a, cap(12, 12, o.relcap || 'Releases in 2026') + t]; });
 });
 
+// a three-column comparison sheet: rows are [label, left, right]
+const versus = (x, y, w, h, head, rows, step, sizes = [19, 19]) => [
+  shadow(x + w / 2, y + h + 2, w / 2 - 12, 6) + R(x, y, w, h, '#fffdf4', 2) + line(`M${x + 18} ${y + 48}H${x + w - 18}`, 2, '#8a7a60') + rows.map((_, i) => line(`M${x + 18} ${y + 48 + (i + 1) * step}H${x + w - 18}`, 1.2, '#cfc3a8')).join(''),
+  head.map((t, k) => T(x + [20, 178, 356][k], y + 38, t, 19, { c: '#8a4a2a' })).join('') + rows.map((r, i) => T(x + 20, y + 48 + i * step + step * .64, r[0], sizes[0], { c: '#6b5a50' }) + T(x + 178, y + 48 + i * step + step * .64, r[1], sizes[1]) + T(x + 356, y + 48 + i * step + step * .64, r[2], sizes[1])).join('')];
+
 /* ---------- cover ---------- */
 page('cover', 'Firebird Drivers 2026',
   'Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The phoenix stands on top.',
-  'What changed in the Firebird drivers during 2026: the five official ones, and the community drivers around them. About eight minutes to read.', [],
+  'What changed in the Firebird drivers during 2026: the official ones, and the community drivers around them. About eleven minutes to read.', [],
   () => {
     const L = [['Java', '#b5602c'], ['.NET', '#6a5a9a'], ['Python', '#4a7a9a'], ['PHP', '#7a7aa8'], ['ODBC', '#5f8a6a'], ['Node.js', '#5f8a4a'], ['Rust', '#8a5a40'], ['Perl', '#4a6a8a'], ['Go', '#4a9aa8'], ['C++', '#3f5f8a'], ['Laravel', '#b5413a'], ['Ruby', '#a83a3a'], ['Delphi', '#c0452c']];
     const pos = L.map((_, i) => i < 5 ? [94 + i * 128, 742] : i < 10 ? [94 + (i - 5) * 128, 826] : [222 + (i - 10) * 128, 910]);
@@ -140,6 +153,15 @@ driver('odbc', 'ODBC', {
   src: ['odbc', 'drv'],
 });
 
+driver('fbx', 'Go: fbx', {
+  official: 1, lang: 'Go', name: 'fbx, pure Go', latest: '0.8.0 · 30 November 2026', color: '#4a9aa8', flip: 1, wing: 'up',
+  changes: ['New home: the FirebirdSQL organisation, since October', 'Speaks the wire protocol itself; has a connection pool', 'Batches, arrays, INT128, DECFLOAT, time zones', 'Firebird 6: schema names and Unix domain sockets', '0.7: services for trace, maintenance and statistics', '0.8: nbackup, Go 1.27 row scanning, deferred Execute', 'Wire compression, also together with encryption'],
+  rel: [['2-9', '0.2'], ['4-6', '0.3'], ['5-15', '0.4'], ['5-20'], ['6-26', '0.5'], ['9-3', '0.6'], ['10-26', '0.7'], ['11-30', '0.8']],
+  alt: 'The Firebird database connected to a plaque reading Go, fbx, with a gold official seal. A list of seven points. A year line with eight releases, from 0.2 in February to 0.8 in November.',
+  text: 'fbx is a new Go driver kept under the Firebird project: its repository, FirebirdSQL/fbx, was created on 20 October 2026. It is pure Go and speaks the wire protocol itself. Beside the standard database/sql layer it has its own connection API and a connection pool, in the manner of the pgx driver for PostgreSQL. It handles batches, arrays, INT128, DECFLOAT and time zones, and already knows Firebird 6 schema names and Unix domain sockets. Version 0.7, in October, added service modules for trace, maintenance and statistics. Version 0.8.0, on 30 November, added nbackup, the new row scanning of Go 1.27, and a deferred Execute that saves a network round trip. The older community driver, firebirdsql, has its own page.',
+  src: ['fbx', 'fbxdoc'],
+});
+
 driver('nodejs', 'Node.js: node-firebird', {
   lang: 'Node.js', name: 'node-firebird, pure JavaScript', latest: '2.28.0 · 15 December 2026', color: '#5f8a4a', flip: 1, wing: 'up',
   changes: ['2.0: Firebird 3 protocol, Srp256, wire encryption', 'Rewritten in TypeScript; ChaCha encryption', 'The Firebird 6 protocol works', 'inet:// connection URLs, IPv4 or IPv6', 'ping(), a socket timeout, pool health checks', 'Temporal values, and a list of allowed login plugins', 'Also: node-firebird-native-api 3.3.0, in August'],
@@ -149,6 +171,32 @@ driver('nodejs', 'Node.js: node-firebird', {
   text: 'node-firebird had its busiest year: fifty releases, from 1.1.10 in February to 2.28.0 on 15 December. Version 2.0 brought the Firebird 3 wire protocol, Srp256 login and wire encryption. Summer releases moved the code to TypeScript, added Srp384, Srp512 and ChaCha encryption, and made the Firebird 6 protocol work. Autumn added inet:// connection URLs, ping, a socket timeout and pool health checks, and December added Temporal values and a list of allowed login plugins. The separate native driver family, node-firebird-drivers, reached 3.3.0 in August.',
   src: ['node', 'nodena'],
 });
+
+driver('nodedrivers', 'Node.js: node-firebird-drivers', {
+  lang: 'Node.js', name: 'node-firebird-drivers, native and wire', latest: 'native 3.7.1 · wire 0.0.1-beta.4 · August', color: '#3f7a5a', wing: 'hold',
+  changes: ['New: node-firebird-driver-wire, pure TypeScript, in May', 'Wire driver: SRP login, encryption, BLOBs and events', 'Wire driver: faster fetch of large result sets, August', 'Native and wire share one API, so code can switch', 'A searchPath option for Firebird 6 schemas', 'Time zones given as offsets; an OCTETS fix', 'Native API binds the Firebird 4 and 5 interfaces'],
+  rel: [['1-1', '3.3'], ['1-30'], ['2-21', '3.5'], ['5-4', '3.6 and wire'], ['8-8', '3.7'], ['8-9'], ['8-29', 'wire beta 4']],
+  alt: 'The Firebird database connected to a plaque reading Node.js, node-firebird-drivers, with a teal community seal. A list of seven changes. A year line with releases from January to August, with the wire driver first appearing in May.',
+  text: 'node-firebird-drivers is the driver family written by Adriano dos Santos Fernandes. Until this year it reached the server only through the official client library. On 4 May it gained a second backend, node-firebird-driver-wire, written in TypeScript, which speaks the wire protocol itself with SRP login, wire encryption, BLOBs and events. It is still a beta, at 0.0.1-beta.4 since 29 August, when fetching large result sets became faster. Both backends share one API. The native driver went from 3.3.0 to 3.7.1, adding a searchPath option for Firebird 6 schemas and time zones given as offsets, and the low-level API now binds the Firebird 4 and 5 interfaces, IBatch included.',
+  src: ['nodena', 'npmnative', 'npmwire'],
+});
+
+page('nodecompare', 'Node.js: native or wire?', 'Two diagrams. In the first, an application calls a driver, the driver calls the fbclient library, and the library talks to the server. In the second, the driver talks to the server directly. Below, three cards compare node-firebird, node-firebird-driver-native and node-firebird-driver-wire.',
+  'A Node.js program can reach Firebird in two ways. A native driver calls fbclient, the official client library: it must be installed beside the program, and in return the driver can also use the embedded server. A wire driver speaks the network protocol itself: there is nothing to install, which suits containers, but every protocol version has to be written again in JavaScript. node-firebird has always been a wire driver; it is the most used by far, about 524,000 npm downloads a month, and this year it reached protocol 20. node-firebird-driver-native takes the first road, with about 10,900 downloads a month. node-firebird-driver-wire, new in May, offers the second road behind the same API as the native driver, and is still a beta.',
+  ['node', 'nodena', 'npmnode', 'npmnative', 'npmwire'], () => {
+    const box = (x, y, w, t, c) => [shadow(x + w / 2, y + 48, w / 2, 4) + R(x, y, w, 44, '#fbf4e3', 4) + R(x, y, 8, 44, c, 2), T(x + w / 2 + 4, y + 29, t, 20, A)];
+    const row = (y, withLib) => { const b = [box(34, y, 120, 'your app', '#6b5a50'), box(194, y, 120, 'driver', '#5f8a4a')].concat(withLib ? [box(354, y, 120, 'fbclient', '#c9962c')] : []);
+      return [line(`M154 ${y + 22}H194M314 ${y + 22}H${withLib ? 354 : 510}` + (withLib ? `M474 ${y + 22}H510` : ''), 5, '#4a3a34') + b.map(v => v[0]).join('') + at(510, y - 14, 1, db(76, 72, '#c9502c')), b.map(v => v[1]).join('')]; };
+    const cards = [['node-firebird', '#5f8a4a', 'Pure JavaScript with its own wire code. No client library.', 'Reaches protocol 20. Fifty releases this year.', 'About 524,000 npm downloads a month.'],
+      ['node-firebird-driver-native', '#c9962c', 'Calls fbclient, the official client library.', 'Can also use the embedded server. Version 3.7.1.', 'About 10,900 npm downloads a month.'],
+      ['node-firebird-driver-wire', '#3f7a5a', 'New in May: pure TypeScript, no client library.', 'Same API as the native driver. Still a beta.', 'About 170 npm downloads a month.']];
+    const [a1, t1] = row(72, 1), [a2, t2] = row(196, 0);
+    return P(X, 92, W, 290, '#e6ebe0', () => [wash(315, 150, 290, 110, '#c8d8c0') + a1 + a2,
+      cap(12, 12, 'Native: through the client library') + t1 + T(34, 180, 'Wire: straight to the server', 21, { c: '#4a3a34' }) + t2]) +
+      P(X, 394, W, 532, '#f4efe2', () => [
+        wash(315, 270, 290, 200, '#e6dcc0', .5) + cards.map(([, c], i) => shadow(315, 208 + i * 156, 280, 5) + R(22, 62 + i * 156, 586, 144, '#fffdf4', 3) + R(22, 62 + i * 156, 11, 144, c, 2)).join(''),
+        cap(12, 12, 'Three drivers, two roads') + cards.map(([n, , a, b, c], i) => T(50, 98 + i * 156, n, 26) + T(50, 130 + i * 156, a, 19, { c: '#4a3a34' }) + T(50, 158 + i * 156, b, 19, { c: '#4a3a34' }) + T(50, 186 + i * 156, c, 19, { c: '#8a4a2a' })).join('')]);
+  });
 
 driver('rust', 'Rust: rsfbclient', {
   lang: 'Rust', name: 'rsfbclient, native or pure Rust', latest: '0.30.0 · 30 November 2026', color: '#8a5a40', wing: 'hold',
@@ -211,9 +259,19 @@ driver('go', 'Go: firebirdsql', {
   changes: ['Now speaks wire protocols 10 to 19: Firebird 2.5 to 5', 'Protocol 16: batch inserts through PrepareBatch', 'Protocol 18: scrollable cursors', 'Protocol 19: inline BLOBs, with a client cache', 'wire_crypt=required; choose ChaCha64, ChaCha or Arc4', 'A plugin list blocks downgrade to Legacy_Auth', 'Array columns; wire compression fixed for Firebird 3+'],
   rel: [['5-17', '0.9.19'], ['9-1', '0.9.20'], ['9-17'], ['10-6', '0.9.22'], ['10-22'], ['11-28', '0.9.24'], ['12-13', '0.9.25']],
   alt: 'The Firebird database connected to a plaque reading Go, firebirdsql, with a teal community seal. A list of seven changes about the wire protocol. A year line with seven releases from May to December.',
-  text: 'firebirdsql for Go is written in pure Go and speaks the Firebird wire protocol itself. Version 0.9.20, on 1 September, added protocols 16, 18 and 19: batch inserts, scrollable cursors and inline BLOBs with a client-side cache. The year also hardened the connection. wire_crypt gained a required mode that refuses any unencrypted handshake, the cipher can be chosen from ChaCha64, ChaCha and Arc4, and a list of allowed login plugins blocks a forced downgrade to Legacy_Auth. The driver never sends a plain password, and it checks every length the server sends. Array columns arrived in October, and 0.9.25, on 13 December, fixed wire compression on Firebird 3 and later.',
+  text: 'firebirdsql is the long-standing community driver for Go, by Hajime Nakagami. It is written in pure Go and speaks the Firebird wire protocol itself. Version 0.9.20, on 1 September, added protocols 16, 18 and 19: batch inserts, scrollable cursors and inline BLOBs with a client-side cache. The year also hardened the connection. wire_crypt gained a required mode that refuses any unencrypted handshake, the cipher can be chosen from ChaCha64, ChaCha and Arc4, and a list of allowed login plugins blocks a forced downgrade to Legacy_Auth. The driver never sends a plain password, and it checks every length the server sends. Array columns arrived in October, and 0.9.25, on 13 December, fixed wire compression on Firebird 3 and later.',
   src: ['go'],
 });
+
+page('gocompare', 'Go: fbx or firebirdsql?', 'Two plaques side by side, fbx with a gold official seal and firebirdsql with a teal community seal, both wired to the Firebird database. Below, a table compares them row by row: who keeps them, when they began, latest version, the Go API, Firebird 6 support, scrollable cursors, and GitHub stars.',
+  'Go now has two pure wire drivers. firebirdsql, by Hajime Nakagami, has been around since 2013 and is the one most Go programs use; it is a database/sql driver and speaks protocols 10 to 19, so it works from Firebird 2.5 to 5, including scrollable cursors. fbx is the newcomer under the Firebird project: it adds its own connection API and a pool beside database/sql, and already handles Firebird 6 schema names and Unix domain sockets, while scrollable cursors and two-phase commit are still on its plan. Both do batches, arrays, events and services. The two projects feed each other: in September firebirdsql ported features from fbx. For an existing program, firebirdsql is the proven choice; for new code that wants a richer API or Firebird 6, fbx is worth a try, and it is still before 1.0.',
+  ['fbx', 'go'], () => {
+    const rows = [['Kept by', 'the Firebird project', 'Hajime Nakagami'], ['Began', '0.1 in December 2025', '2013'], ['Latest', '0.8.0 · 30 November', '0.9.25 · 13 December'], ['Go API', 'own API and a pool', 'database/sql'], ['Firebird 6', 'schemas, sockets', 'not announced'], ['Scrollable cursors', 'planned', 'yes, protocol 18'], ['Batches, arrays', 'yes', 'yes'], ['Events, services', 'yes', 'yes'], ['GitHub stars', '6', '269']];
+    const plaque = (x, t, sub, off) => [shadow(x + 100, 168, 100, 5) + R(x, 84, 200, 80, '#fbf4e3', 4) + R(x, 84, 10, 80, '#4a9aa8', 2) + seal(x + 186, 82, off), T(x + 24, 122, t, 28) + T(x + 24, 148, sub, 17, { c: '#6b5a50' })];
+    const [a1, t1] = plaque(30, 'fbx', 'official, since October', 1), [a2, t2] = plaque(392, 'firebirdsql', 'community, since 2013', 0), [va, vt] = versus(22, 56, 586, 500, ['', 'fbx', 'firebirdsql'], rows, 49);
+    return P(X, 92, W, 236, '#e3e6ea', () => [wash(315, 130, 290, 80, '#c9d3dc') + p('M-10 196H640V250H-10Z', '#b3bfc9') + line('M230 124H270M392 124H352', 5.5, '#4a3a34') + at(266, 70, 1, db(92, 116, '#c9502c', 'Firebird', 18, '#fff')) + a1 + a2, cap(12, 12, 'Two pure Go drivers, one wire protocol') + t1 + t2]) +
+      P(X, 340, W, 586, '#f4efe2', () => [wash(315, 300, 290, 220, '#e6dcc0', .5) + va, cap(12, 12, 'Side by side') + vt]);
+  });
 
 page('protocol', 'The wire protocol', 'A ladder of Firebird wire protocol versions, from 10 at the bottom to 20 at the top, each step labelled with the Firebird version and what it added. Markers show how far the pure drivers climb: Go and Rust to 19, Node.js to 20. Below, a note on what a login sends.',
   'Drivers written in pure Go, Rust or JavaScript need no client library, so they must speak each protocol version themselves. Protocol 13 came with Firebird 3: SRP login, wire encryption and compression. Protocol 16 came with Firebird 4 and added batches. Protocol 18, in Firebird 5, added scrollable cursors, and 19, in Firebird 5.0.3, sends small BLOBs inline with the rows. Protocol 20 belongs to Firebird 6. This year the Go and Rust drivers reached 19, and node-firebird reached 20. With SRP the driver sends a proof and never the password; Legacy_Auth sends a weak hash, which is why the drivers now let you refuse it.',
@@ -228,6 +286,14 @@ page('protocol', 'The wire protocol', 'A ladder of Firebird wire protocol versio
       P(X, 666, W, 260, '#f4efe2', () => [
         wash(315, 130, 290, 90, '#e6dcc0', .5) + shadow(315, 242, 280, 6) + R(22, 56, 586, 184, '#fffdf4', 2) + at(42, 92, .74, check('#4f8a5f')) + at(42, 138, .74, check('#4f8a5f')) + line('M46 180l14 14M60 180l-14 14', 4, '#b5413a'),
         cap(12, 12, 'What a login puts on the wire') + T(72, 102, 'Srp256 and Srp: a proof, never the password', 21) + T(72, 148, 'Wire encryption: ChaCha64, ChaCha or the older Arc4', 21) + T(72, 194, 'Legacy_Auth: a weak hash. The drivers can now refuse it.', 21)]);
+  });
+
+page('matrix', 'Native or wire, by language', 'A table of thirteen languages with two columns: drivers that call the fbclient library, and drivers that speak the wire protocol themselves. Java, .NET, Python, Node.js and Rust have both; Go, Elixir and Lisp have only wire drivers; the rest are native.',
+  'Every driver takes one of two roads. A native driver calls fbclient, the official client library, and follows the engine with little effort. A pure wire driver speaks the network protocol itself, needs nothing installed, and has to learn each protocol version on its own. Java, .NET, Python, Node.js and Rust offer both roads. Go, Elixir and Common Lisp have only wire drivers. PHP, ODBC, Perl, C++, Ruby, Delphi and Pascal go through the client library.',
+  ['drv'], () => {
+    const rows = [['Java', 'Jaybird, optional', 'Jaybird, the default'], ['.NET', 'embedded only', 'FirebirdClient'], ['Python', 'firebird-driver', 'pyfirebirdsql'], ['PHP, Laravel', 'php-firebird, PDO', '–'], ['ODBC', 'Firebird ODBC', '–'], ['Go', '–', 'fbx, firebirdsql'], ['Node.js', 'driver-native', 'node-firebird, driver-wire'], ['Rust', 'rsfbclient native', 'rsfbclient pure Rust'], ['Perl', 'DBD::Firebird', '–'], ['C++', 'fb-cpp', '–'], ['Ruby', 'fb', '–'], ['Delphi, Pascal', 'FIBPlus, IBX, SQLdb', '–'], ['Elixir, Lisp', '–', 'firebirdex, cl-firebird']];
+    const [va, vt] = versus(22, 56, 586, 754, ['Language', 'Through fbclient', 'Pure wire protocol'], rows, 53, [21, 19]);
+    return P(X, 92, W, 834, '#e6ebe0', () => [wash(315, 420, 290, 330, '#c8d8c0') + va, cap(12, 12, 'Two roads to the server') + vt]);
   });
 
 page('wire', 'Python, Elixir, Lisp',
@@ -245,16 +311,26 @@ page('wire', 'Python, Elixir, Lisp',
       P(X, 744, W, 182, '#e3e6ea', () => [wash(315, 100, 290, 50, '#c9d3dc') + a, cap(12, 12, 'Releases in 2026') + t]);
   });
 
+driver('wasm', 'The browser: firebird-wasm', {
+  lang: 'Browser', name: 'firebird-wasm (Electric Firebird)', latest: '1.0.0-rc.1 · 14 December 2026', color: '#7a5aa8', wing: 'up',
+  changes: ['The Firebird engine itself, compiled to WebAssembly', 'No driver and no server: the database is in the tab', 'Runs in browsers, web workers, edge runtimes, Node.js', 'First release 0.1.0 on 9 August', 'Data in memory, IndexedDB or the browser file system', 'Sync between databases; a PostgreSQL wire server', 'About 2,200 npm downloads in the last month'],
+  rel: [['8-9', '0.1'], ['8-10'], ['8-12'], ['10-10', '0.4'], ['10-17'], ['10-18'], ['10-19'], ['10-24'], ['10-25'], ['10-26'], ['10-27'], ['11-2'], ['11-6', '0.20'], ['11-7'], ['11-10'], ['12-7'], ['12-14', '1.0 rc 1']],
+  relcap: 'Twenty-four releases since August',
+  alt: 'The Firebird database connected to a plaque reading Browser, firebird-wasm, with a teal community seal. A list of seven points. A year line with a few releases in August and many from October to December, ending with 1.0 release candidate 1.',
+  text: 'The last entry is not a driver at all. Electric Firebird, published on npm as firebird-wasm, is the Firebird engine compiled to WebAssembly, so a web page, a web worker, an edge runtime or Node.js can open a database with no server and no client library. It first appeared as 0.1.0 on 9 August and reached 1.0.0-rc.1 on 14 December, after twenty-four releases. Data can live in memory, in IndexedDB or in the browser’s private file system; databases can be kept in sync, and it can answer PostgreSQL clients over their wire protocol. It is a community project, not part of the Firebird release plan.',
+  src: ['efb', 'efbdemo', 'npmwasm'],
+});
+
 page('glance', 'The year at a glance',
-  'A table of sixteen drivers with their latest version and release month. The first five, Java, .NET, Python, PHP and ODBC, carry a gold mark as official drivers.',
-  'Sixteen drivers, one table. The five official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.',
+  'A table of seventeen drivers with their latest version and release month. The first six, Java, .NET, Python, PHP, ODBC and Go with fbx, carry a gold mark as official drivers.',
+  'Seventeen drivers, one table. The six official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.',
   ['drv'], () => {
-    const rows = [['Java', 'Jaybird', '6.0.7', 'October', 1], ['.NET', 'EF Core provider', '14.0', 'November', 1], ['Python', 'firebird-driver', '2.1.2', 'October', 1], ['PHP', 'php-firebird', '6.1.1', 'December', 1], ['ODBC', 'Firebird ODBC', '3.5.0-rc1', 'April', 1],
+    const rows = [['Java', 'Jaybird', '6.0.7', 'October', 1], ['.NET', 'EF Core provider', '14.0', 'November', 1], ['Python', 'firebird-driver', '2.1.2', 'October', 1], ['PHP', 'php-firebird', '6.1.1', 'December', 1], ['ODBC', 'Firebird ODBC', '3.5.0-rc1', 'April', 1], ['Go', 'fbx', '0.8.0', 'November', 1],
       ['Node.js', 'node-firebird', '2.28.0', 'December'], ['Rust', 'rsfbclient', '0.30.0', 'November'], ['Perl', 'DBD::Firebird', '1.73', 'December'], ['Go', 'firebirdsql', '0.9.25', 'December'], ['C++', 'fb-cpp', '1.0.2', 'October'], ['Laravel', 'laravel-firebird', '4.0.0-rc.1', 'September'], ['Delphi', 'FIBPlus', '8.0.1', 'December'], ['Pascal', 'IBX for Lazarus', '2.7.14', 'October'], ['Ruby', 'fb gem', '0.10.0', '2025'], ['Elixir', 'firebirdex', '0.3.16', 'September'], ['Lisp', 'cl-firebird', '1.0.0', 'July']];
     return P(X, 92, W, 834, '#efe4cf', () => [
-      wash(315, 420, 290, 330, '#e6cf9f') + shadow(315, 812, 280, 6) + R(22, 56, 586, 754, '#fffdf4', 2) + line('M40 104H590', 2, '#8a7a60') + rows.map((r, i) => line(`M40 ${150 + i * 42}H590`, 1.2, '#cfc3a8') + el(52, 128 + i * 42, 7, 7, r[4] ? GOLD : TEAL)).join(''),
+      wash(315, 420, 290, 330, '#e6cf9f') + shadow(315, 812, 280, 6) + R(22, 56, 586, 754, '#fffdf4', 2) + line('M40 104H590', 2, '#8a7a60') + rows.map((r, i) => line(`M40 ${146 + i * 40}H590`, 1.2, '#cfc3a8') + el(52, 125 + i * 40, 7, 7, r[4] ? GOLD : TEAL)).join(''),
       cap(12, 12, 'Latest versions on 18 December 2026') + [['Language', 72], ['Driver', 190], ['Latest', 400], ['Released', 498]].map(([h, x]) => T(x, 94, h, 19, { c: '#8a4a2a' })).join('') +
-      rows.map((r, i) => T(72, 135 + i * 42, r[0], 22) + T(190, 135 + i * 42, r[1], 21, { c: '#4a3a34' }) + T(400, 135 + i * 42, r[2], 21) + T(498, 135 + i * 42, r[3], 20, { c: '#6b5a50' })).join('') + T(52, 799, 'gold: official · teal: community', 17, { c: '#6b5a50' })]);
+      rows.map((r, i) => T(72, 132 + i * 40, r[0], 22) + T(190, 132 + i * 40, r[1], 21, { c: '#4a3a34' }) + T(400, 132 + i * 40, r[2], 21) + T(498, 132 + i * 40, r[3], 20, { c: '#6b5a50' })).join('') + T(52, 803, 'gold: official · teal: community', 17, { c: '#6b5a50' })]);
   });
 
 // page frame: paper, title, number
