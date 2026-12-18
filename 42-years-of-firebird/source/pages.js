@@ -17,6 +17,11 @@ const SRC = {
   rn25: ['Firebird 2.5 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/2_5/rlsnotes25.html'],
   fb3: ['Firebird 3.0 is released (firebirdsql.org)', 'https://firebirdsql.org/en/news/firebird-3-0-is-released/'],
   rn3: ['Firebird 3.0 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/3_0/rlsnotes30.html'],
+  repo: ['The Firebird source repository (GitHub)', 'https://github.com/FirebirdSQL/firebird'],
+  org: ['The FirebirdSQL organisation (GitHub)', 'https://github.com/FirebirdSQL'],
+  issues: ['Firebird issue tracker (GitHub)', 'https://github.com/FirebirdSQL/firebird/issues'],
+  pulls: ['Merged pull requests (GitHub)', 'https://github.com/FirebirdSQL/firebird/pulls?q=is%3Apr+is%3Amerged'],
+  j2g: ['jira-to-github-issues, the migration tool (GitHub)', 'https://github.com/FirebirdSQL/jira-to-github-issues'],
   fb4: ['Firebird 4.0 is released (firebirdsql.org)', 'https://firebirdsql.org/en/news/firebird-4-0-is-released/'],
   rn5: ['Firebird 5.0 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/5_0/rlsnotes50.html'],
   gh: ['Firebird releases (GitHub)', 'https://github.com/FirebirdSQL/firebird/releases'],
@@ -50,7 +55,7 @@ const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt
 /* ---------- cover ---------- */
 page('cover', '42 Years of Firebird',
   'Cover: a red and gold phoenix stands on a hill at sunrise, wings raised, beside a cracked eggshell; a winding path leads back to a small house in the woods.',
-  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About twelve minutes to read.', [],
+  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About thirteen minutes to read.', [],
   () => {
     const rays = Array.from({ length: 13 }, (_, i) => { const a = Math.PI + i * Math.PI / 12; return `<path d="M350 640L${350 + Math.cos(a - .05) * 620} ${640 + Math.sin(a - .05) * 620}L${350 + Math.cos(a + .05) * 620} ${640 + Math.sin(a + .05) * 620}Z" fill="#ffd27a" opacity=".38"/>`; }).join('');
     return `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 560, 420, 260, '#ffc46b', .75) + rays + el(350, 640, 178, 178, '#ffd15c', '') +
@@ -359,6 +364,31 @@ page('still-rising', 'Still rising',
   P(X, 698, W, 228, '#d8ecf0', () => [
     wash(330, 100, 300, 70, '#fff3c9') + p('M-10 206C200 192 420 196 640 208V240H-10Z', '#9cc08a') + [[24, { style: 'curly', hair: '#222', skin: '#8d5b3c', shirt: '#e0a83c' }], [112, { style: 'long', hair: '#b5522c', shirt: '#4f7d6a' }], [200, { style: 'bald', hair: '#777', shirt: '#7a6a9a', glasses: 1 }], [400, { style: 'bob', hair: '#222', skin: '#e3b088', shirt: '#e0561c' }], [488, { style: 'short', hair: '#d0a050', shirt: '#4a6fa5', beard: 1 }]].map(([x, o]) => at(x, 92, .74, person(o))).join('') + at(290, 80, .52, bird({ wing: 'up', eye: 'shut' })) + at(562, 112, .6, jim({})),
     cap(12, 12, 'Same idea. Same gds. Many more hands.')]));
+
+page('github', 'A new nest on GitHub',
+  'A time line with five milestones: the repository created on 16 March 2016, continuous integration in December 2019, the issue tracker moved in April 2021, a QA workflow in December 2023, and Docker images in April 2024. Below, four large numbers: 60,278 commits, 1,490 stars, 993 merged pull requests and 125 contributors.',
+  'The source code has lived in several places: CVS and then Subversion on SourceForge, and since 16 March 2016 a Git repository on GitHub. Builds on every change arrived in December 2019. In April 2021 the issue tracker moved over from JIRA, and the old reports kept their history: issue 1036, asking for constants, was first filed in 2003. A QA workflow followed in December 2023 and a repository for Docker images in April 2024. On 18 December 2026 the repository counts 60,278 commits, 1,490 stars, 993 merged pull requests and 125 contributors.',
+  ['repo', 'org', 'issues', 'j2g'], () => {
+    const ms = [['16 March 2016', 'The firebird repository is created on GitHub', '#f26a2e'], ['December 2019', 'CI: every change is built automatically', '#4f7d6a'], ['April 2021', 'The tracker moves from JIRA, history included', '#4a6fa5'], ['December 2023', 'A QA workflow runs the test suite', '#7a6a9a'], ['April 2024', 'firebird-docker: Docker images for Firebird', '#c9962c']];
+    const nums = [['60,278', 'commits'], ['1,490', 'stars'], ['993', 'merged pull requests'], ['125', 'contributors']];
+    return P(X, 92, W, 500, '#e9f1ec', () => [
+      wash(330, 250, 300, 200, '#bcd9cf') + line('M70 78V470', 5, '#4a3a34') + ms.map(([, , c], i) => `<circle cx="70" cy="${104 + i * 84}" r="13" fill="${c}" stroke="#2a211c" stroke-width="2.4"/>` + shadow(350, 140 + i * 84, 250, 5) + R(104, 74 + i * 84, 500, 62, '#fffdf4', 3) + R(104, 74 + i * 84, 9, 62, c, 2)).join(''),
+      cap(12, 12, 'From SourceForge to GitHub, step by step.') + ms.map(([d, t], i) => T(126, 100 + i * 84, d, 23, { c: '#8a4a2a' }) + T(126, 126 + i * 84, t, 20)).join('')]) +
+      P(X, 604, W, 322, '#fdf0d8', () => [
+        wash(330, 170, 300, 110, '#ffd98a') + nums.map((_, i) => shadow(96 + (i % 2) * 250 + 100, 66 + Math.floor(i / 2) * 124 + 104, 104, 5) + R(26 + (i % 2) * 250, 66 + Math.floor(i / 2) * 124, 232, 104, '#fffdf4', 4)).join('') + at(550, 160, .42, bird({ wing: 'up' })),
+        cap(12, 12, 'The repository on 18 December 2026.') + nums.map(([n, l], i) => T(142 + (i % 2) * 250, 118 + Math.floor(i / 2) * 124, n, 40, A) + T(142 + (i % 2) * 250, 150 + Math.floor(i / 2) * 124, l, 19, { ...A, c: '#6b5a50' })).join('')]);
+  });
+
+page('pull-requests', 'Big features, one pull request at a time',
+  'A list of eleven large features with the number and date of the pull request that merged each one, from replication in January 2019 to tablespaces in October 2026.',
+  'Since the move, large features arrive as pull requests that anyone can read. Replication was merged in January 2019 and the INT128 type that September, both for Firebird 4. The profiler and SKIP LOCKED came in 2022, for Firebird 5. Inline BLOBs, the UNLIST function and SQL schemas were merged in 2025. In 2026 came the shared metadata cache, package constants, a CMake build and, in October, tablespaces. The busiest discussion was on the profiler, with 63 comments.',
+  ['pulls', 'repo', 'gh'], () => {
+    const rows = [['#182', 'January 2019', 'Replication support', '4'], ['#220', 'September 2019', 'INT128, a new data type', '4'], ['#7086', 'August 2022', 'PSQL and SQL profiler', '5'], ['#7350', 'October 2022', 'SKIP LOCKED', '5'], ['#8318', 'February 2025', 'Small BLOBs sent inline', '5.0.3'], ['#8418', 'March 2025', 'UNLIST function', '6'], ['#8445', 'June 2025', 'SQL schemas', '6'], ['#8819', 'February 2026', 'Shared metadata cache', '6'], ['#8916', 'May 2026', 'Package constants', '6'], ['#9111', 'October 2026', 'CMake and Clang build', '6'], ['#8314', 'October 2026', 'Tablespaces', '6']];
+    const col = v => v === '4' ? '#8fc0d0' : v[0] === '5' ? '#f26a2e' : '#7a6a9a';
+    return P(X, 92, W, 834, '#f4efe2', () => [
+      wash(330, 420, 300, 330, '#e6dcc0', .6) + shadow(315, 800, 280, 7) + R(22, 62, 586, 736, '#fffdf4', 3) + rows.map((r, i) => line(`M40 ${130 + i * 62}H590`, 1.2, '#cfc3a8') + `<circle cx="566" cy="${104 + i * 62}" r="19" fill="${col(r[3])}" stroke="#2a211c" stroke-width="2"/>`).join(''),
+      cap(12, 12, 'Merged pull requests, with the version each one is for.') + rows.map(([n, d, t, v], i) => T(42, 100 + i * 62, t, 23) + T(42, 122 + i * 62, n + ' · ' + d, 17, { c: '#8a4a2a' }) + T(566, 110 + i * 62, v, v.length > 1 ? 13 : 19, { ...A, c: '#fff' })).join('') + T(42, 782, 'The circle shows the Firebird version.', 17, { c: '#6b5a50' })]);
+  });
 
 /* ---------- 16 ---------- */
 page('roadmap', 'What comes next: Firebird 6',
