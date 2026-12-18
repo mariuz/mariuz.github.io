@@ -1,0 +1,8 @@
+{
+  "name": "sql-lab",
+  "private": true,
+  "type": "module",
+  "description": "Builds the two engine bundles of mariuz.github.io/sql-lab",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.3", "esbuild": "^0.25.0", "firebird-wasm": "0.30.1" }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL lab: Firebird and PostgreSQL side by side in your browser</title>
+<meta name="description" content="Runs Firebird (firebird-wasm) and PostgreSQL (PGlite) inside this browser tab, checks both against statements written in standard SQL, and times a small transaction workload.">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main>
+<nav><a href="../firebird-vs-postgresql/">The book: Firebird vs PostgreSQL vs the SQL standard</a><a href="replicate.html">Replication page</a><a href="../">mariuz.github.io</a></nav>
+<h1>SQL lab</h1>
+<p class="lead">Firebird and PostgreSQL, both running inside this browser tab. The page sends the same standard SQL to each and shows what comes back. Nothing leaves your computer except the download of the two engines.</p>
+
+<div class="engines">
+  <div id="eng-firebird">Firebird: waiting</div>
+  <div id="eng-postgres">PostgreSQL: waiting</div>
+</div>
+<p class="note">Firebird here is <a href="https://github.com/mariuz/electric-firebird">firebird-wasm</a>, a community build of the Firebird 6 development branch, so it has features that the released Firebird 5 does not. PostgreSQL is <a href="https://github.com/electric-sql/pglite">PGlite</a>, which contains the released PostgreSQL. Both are loaded from the jsDelivr CDN, about 10 MB each before compression.</p>
+
+<h2>Standard SQL checks</h2>
+<p><span id="count"></span> small checks. Each is one statement written the way the ISO SQL standard (SQL:2016 and SQL:2023) writes it, run unchanged on both databases. “Works” means the statement was accepted and, where a result is expected, the result was right. “Refused” means the database gave an error; open the message to read it. These checks were written for this page. They are not an official conformance suite, and they cover only a small part of the standard.</p>
+<div class="row"><button id="run-checks">Run the checks</button></div>
+<div id="summary"></div>
+<table>
+<thead><tr><th>Feature</th><th>Check</th><th class="firebird">Firebird</th><th class="postgres">PostgreSQL</th></tr></thead>
+<tbody id="checks"></tbody>
+</table>
+
+<h2>A small speed test</h2>
+<p>A bank in the style of TPC-B, with one branch, ten tellers and a table of accounts. The test loads the accounts, then runs transactions of five statements each (change an account, read it back, change a teller, change the branch, write a history row), then reads accounts by primary key, then scans the whole table. Both databases get the same statements in the same order, in memory.</p>
+<p class="note">Read the numbers with care. This is one browser tab, one connection and a database in memory, so it says nothing about a server under many users. The two builds are also wired differently: PGlite runs on the page’s own thread, while firebird-wasm runs in a Web Worker and every statement is a message to it and back. Much of what is measured is that plumbing, not the engines.</p>
+<div class="row"><label>Size <select id="size"><option value="small">small: 1,000 accounts, 200 transactions</option><option value="medium" selected>medium: 5,000 accounts, 1,000 transactions</option><option value="large">large: 20,000 accounts, 3,000 transactions</option></select></label><button id="run-bench">Run the speed test</button><span id="bench-status" class="dim"></span></div>
+<div id="bench"></div>
+
+<p class="dim" style="margin-top:40px">The source of this page is in <a href="https://github.com/mariuz/mariuz.github.io/tree/master/sql-lab">the sql-lab folder</a>: the checks are in tests.js. firebird-wasm and PGlite are both under the Apache 2.0 licence.</p>
+</main>
+<script type="module" src="lab.js"></script>
+</body>
+</html>

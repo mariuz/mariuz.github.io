@@ -1,0 +1,48 @@
+@font-face{font-family:"Crimson Text";src:url(../firebird-vs-postgresql/fonts/CrimsonText.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya SC";src:url(../firebird-vs-postgresql/fonts/AlegreyaSC.woff2) format("woff2");font-display:swap}
+:root{--ink:#2f2622;--mut:#6b5a50;--paper:#fffdf6;--line:#d8c9a8;--fb:#c9502c;--pg:#3a6f9a;--yes:#4f8a5f;--no:#a8503f;--part:#c9962c}
+*{box-sizing:border-box}
+body{margin:0;background:#f6ecd4;color:var(--ink);font:19px/1.45 "Crimson Text",Georgia,serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+h1{font:700 40px/1.1 "Alegreya SC",Georgia,serif;color:#8a2a1c;margin:0 0 6px}
+h2{font:700 28px/1.2 "Alegreya SC",Georgia,serif;color:#8a2a1c;margin:44px 0 8px}
+p{margin:8px 0}
+a{color:#8a2a1c}
+.lead{font-size:21px;max-width:60em}
+.dim{color:var(--mut);font-size:16px}
+.bad{color:var(--no)}
+nav{font-size:17px;margin-bottom:18px}
+nav a{margin-right:16px}
+button,select,input{font:inherit;font-size:17px}
+button{background:#8a2a1c;color:#fff;border:0;border-radius:4px;padding:7px 16px;cursor:pointer}
+button.small{padding:2px 10px;font-size:15px;background:#6b5a50}
+button:disabled{background:#b9ab98;cursor:default}
+input,select{border:1px solid var(--line);border-radius:4px;padding:4px 8px;background:#fff}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line)}
+th,td{border-top:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+thead th{background:#ecdcb4;font-weight:600;position:sticky;top:0}
+thead th.firebird,h3.firebird{color:var(--fb)}
+thead th.postgres,h3.postgres{color:var(--pg)}
+tr.area th{background:#f3e6c6;font:700 19px "Alegreya SC",Georgia,serif;color:var(--mut)}
+td.code{font-size:16px;color:var(--mut);white-space:nowrap}
+td p{margin:2px 0 4px;font-size:17px}
+td.res{width:24%}
+details summary{cursor:pointer;color:var(--mut);font-size:15px}
+pre{margin:4px 0;font:13px/1.4 Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:#f7f0de;padding:6px 8px;border-radius:3px}
+.mark{display:inline-block;padding:1px 10px;border-radius:10px;color:#fff;font-size:16px}
+.mark.yes{background:var(--yes)}.mark.no{background:var(--no)}.mark.diff{background:var(--part)}.mark.broken{background:#8a8278}
+.engines{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.engines>div,.panel{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:10px 14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+table.plain{width:auto;min-width:60%}
+table.bench td{width:36%}
+.bar{height:10px;border-radius:2px;margin:4px 0}
+.bar.firebird{background:var(--fb)}.bar.postgres{background:var(--pg)}
+.note{border-left:4px solid var(--part);background:var(--paper);padding:8px 14px;margin:14px 0;font-size:17.5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+h3{font:700 22px "Alegreya SC",Georgia,serif;margin:4px 0 8px}
+.panel table{font-size:17px}
+.panel input[type=text]{width:100%}
+.panel input[type=number]{width:5em}
+.log{font:13px/1.45 Consolas,Menlo,monospace;background:#f7f0de;padding:8px;border-radius:3px;min-height:3em;max-height:14em;overflow:auto;white-space:pre-wrap}
+@media(max-width:760px){.engines,.cols{grid-template-columns:1fr}td.res{width:auto}}
