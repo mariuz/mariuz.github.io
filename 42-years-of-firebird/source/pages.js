@@ -22,6 +22,12 @@ const SRC = {
   issues: ['Firebird issue tracker (GitHub)', 'https://github.com/FirebirdSQL/firebird/issues'],
   pulls: ['Merged pull requests (GitHub)', 'https://github.com/FirebirdSQL/firebird/pulls?q=is%3Apr+is%3Amerged'],
   j2g: ['jira-to-github-issues, the migration tool (GitHub)', 'https://github.com/FirebirdSQL/jira-to-github-issues'],
+  mJay: ['Jaybird releases and tags (GitHub)', 'https://github.com/FirebirdSQL/jaybird/tags'],
+  mNet: ['Firebird .NET provider releases (GitHub)', 'https://github.com/FirebirdSQL/NETProvider/releases'],
+  mOdbc: ['Firebird ODBC driver releases (GitHub)', 'https://github.com/FirebirdSQL/firebird-odbc-driver/releases'],
+  mPhp: ['php-firebird releases (GitHub)', 'https://github.com/FirebirdSQL/php-firebird/releases'],
+  mFdb: ['FDB release history (PyPI)', 'https://pypi.org/project/fdb/#history'],
+  mPy: ['firebird-driver release history (PyPI)', 'https://pypi.org/project/firebird-driver/#history'],
   fb4: ['Firebird 4.0 is released (firebirdsql.org)', 'https://firebirdsql.org/en/news/firebird-4-0-is-released/'],
   rn5: ['Firebird 5.0 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/5_0/rlsnotes50.html'],
   gh: ['Firebird releases (GitHub)', 'https://github.com/FirebirdSQL/firebird/releases'],
@@ -55,7 +61,7 @@ const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt
 /* ---------- cover ---------- */
 page('cover', '42 Years of Firebird',
   'Cover: a red and gold phoenix stands on a hill at sunrise, wings raised, beside a cracked eggshell; a winding path leads back to a small house in the woods.',
-  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About thirteen minutes to read.', [],
+  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About fourteen minutes to read.', [],
   () => {
     const rays = Array.from({ length: 13 }, (_, i) => { const a = Math.PI + i * Math.PI / 12; return `<path d="M350 640L${350 + Math.cos(a - .05) * 620} ${640 + Math.sin(a - .05) * 620}L${350 + Math.cos(a + .05) * 620} ${640 + Math.sin(a + .05) * 620}Z" fill="#ffd27a" opacity=".38"/>`; }).join('');
     return `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 560, 420, 260, '#ffc46b', .75) + rays + el(350, 640, 178, 178, '#ffd15c', '') +
@@ -458,6 +464,32 @@ page('drivers', 'Drivers: speaking your language',
   });
 
 /* ---------- kubernetes ---------- */
+// a dated list on a vertical line: lane() is the art, laneT() the words
+const lane = (rows, y0, step, c) => line(`M44 ${y0 - 8}V${y0 + (rows.length - 1) * step + 2}`, 4, '#4a3a34') + rows.map((_, i) => `<circle cx="44" cy="${y0 - 6 + i * step}" r="8" fill="${c}" stroke="#2a211c" stroke-width="2"/>`).join('');
+const laneT = (rows, y0, step) => rows.map(([d, t], i) => T(66, y0 + i * step, d, 19, { c: '#8a4a2a' }) + T(236, y0 + i * step, t, 19)).join('');
+
+page('driver-milestones', 'Driver milestones: Java and .NET',
+  'Two dated lists. Jaybird, the Java driver: version 1.0 in April 2003, 2.0 in 2005, the move to GitHub in 2015, then 3, 4, 5 and 6. The .NET provider: version 3.0 in 2012, 5.0 in 2016, the move to GitHub in 2017, then 6, 8, 10 and the Entity Framework Core provider 14 in November 2026.',
+  'The drivers have histories of their own. Jaybird, the Java driver, tagged version 1.0 in April 2003 and 2.0 in November 2005. Its repository moved to GitHub in April 2015, a year before the engine, and versions 3, 4, 5 and 6 followed between 2017 and 2024. The .NET provider reached 3.0 in October 2012 and 5.0 in May 2016, moved to GitHub in August 2017, and has released a new major version every year or two since; its Entity Framework Core provider reached 14.0 in November 2026.',
+  ['mJay', 'mNet', 'gh'], () => {
+    const jay = [['April 2003', 'Jaybird 1.0'], ['August 2004', 'Jaybird 1.5'], ['November 2005', 'Jaybird 2.0'], ['April 2015', 'The repository moves to GitHub'], ['May 2017', 'Jaybird 3.0'], ['March 2020', 'Jaybird 4.0'], ['January 2023', 'Jaybird 5.0'], ['December 2024', 'Jaybird 6.0'], ['October 2026', 'Jaybird 6.0.7, the current release']];
+    const net = [['October 2012', '.NET provider 3.0'], ['November 2013', '.NET provider 4.0'], ['May 2016', '.NET provider 5.0'], ['August 2017', 'The repository moves to GitHub'], ['June 2018', '.NET provider 6.0'], ['April 2021', '.NET provider 8.0'], ['November 2023', '.NET provider 10.0'], ['February 2026', 'EF Core provider 13.0'], ['November 2026', 'EF Core provider 14.0']];
+    return P(X, 92, W, 411, '#f3e3c0', () => [wash(330, 220, 300, 160, '#f5c98a', .6) + lane(jay, 84, 38, '#c9502c') + at(512, 250, .5, bird({ wing: 'hold' })), cap(12, 12, 'Jaybird, the Java driver') + laneT(jay, 84, 38)]) +
+      P(X, 515, W, 411, '#e3e6f0', () => [wash(330, 220, 300, 160, '#c3cbe6', .6) + lane(net, 84, 38, '#4a6fa5'), cap(12, 12, 'The .NET provider') + laneT(net, 84, 38)]);
+  });
+
+page('driver-milestones-2', 'Driver milestones: ODBC, PHP, Python',
+  'Three dated lists. The ODBC driver: 1.1 in 2003, 1.2 in 2004, GitHub in 2017, 3.0 in 2024 and a 3.5 release candidate in 2026. The PHP driver: a repository of its own in 2019, 1.1 in 2021, 3.0 in 2022, 5.0.2 in 2025 and 6.1.1 in 2026. Python: FDB on PyPI in 2011, FDB 2.0 in 2018, the new firebird-driver in 2020, its 1.0 that October, 2.0 in 2025 and 2.1 in 2026.',
+  'The ODBC driver tagged 1.1 in October 2003 and 1.2 in August 2004; its 3.0.0 release came in September 2024 and a 3.5.0 release candidate in April 2026. The PHP driver got a repository of its own in October 2019, outside the PHP source tree, and went from 1.1.0 in January 2021 to 6.1.1 in December 2026. Python has had two drivers: FDB, on PyPI since December 2011, and firebird-driver, built on the new Firebird API, which appeared in May 2020 and reached 1.0 that October and 2.0 in April 2025.',
+  ['mOdbc', 'mPhp', 'mFdb', 'mPy'], () => {
+    const odbc = [['October 2003', 'ODBC driver 1.1'], ['August 2004', 'ODBC driver 1.2'], ['October 2017', 'The repository moves to GitHub'], ['September 2024', 'ODBC driver 3.0.0'], ['July 2025', 'ODBC driver 3.0.1'], ['April 2026', '3.5.0 release candidate 1']];
+    const php = [['October 2019', 'A repository of its own on GitHub'], ['January 2021', 'php-firebird 1.1.0'], ['September 2022', 'php-firebird 3.0.0'], ['April 2025', 'php-firebird 5.0.2'], ['December 2026', 'php-firebird 6.1.1']];
+    const py = [['December 2011', 'FDB 0.7 appears on PyPI'], ['March 2013', 'FDB 1.0'], ['April 2018', 'FDB 2.0'], ['May 2020', 'firebird-driver, on the new API'], ['October 2020', 'firebird-driver 1.0'], ['April 2025', 'firebird-driver 2.0'], ['October 2026', 'firebird-driver 2.1']];
+    return P(X, 92, W, 270, '#e9f1ec', () => [wash(330, 150, 300, 100, '#bcd9cf', .6) + lane(odbc, 78, 34, '#4f7d6a'), cap(12, 12, 'ODBC') + laneT(odbc, 78, 34)]) +
+      P(X, 374, W, 246, '#ece6f2', () => [wash(330, 130, 300, 90, '#cfc3e6', .6) + lane(php, 78, 34, '#7a6a9a'), cap(12, 12, 'PHP') + laneT(php, 78, 34)]) +
+      P(X, 632, W, 294, '#fdf0d8', () => [wash(330, 160, 300, 110, '#ffd98a', .6) + lane(py, 76, 32, '#c9962c'), cap(12, 12, 'Python') + laneT(py, 76, 32)]);
+  });
+
 page('kubernetes', 'Firebird in the cluster',
   'A shipping container labelled firebirdsql/firebird, the official image. Then a diagram of a Kubernetes cluster: you write an Instance, the Kubebird operator reads it and creates a pod running Firebird, a Service that your app connects to, a Secret with the SYSDBA password, and three volumes: primary, shadow and backup. Last, an upgrade from 4.0 to 5.0 passes through a gbak backup.',
   'The Firebird project publishes an official container image, firebirdsql/firebird. Kubebird, a community operator by Enrico Bianchi (0.5.0, November 2026), runs it on Kubernetes. You describe an Instance, and the operator creates a single-pod StatefulSet, a Service, volumes for data, shadow files and backups, and a Secret holding the SYSDBA password. It can take scheduled backups, and it moves to a newer major version by backing up and restoring. Each Instance is one server, not a cluster of them.',
