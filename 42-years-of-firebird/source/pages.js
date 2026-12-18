@@ -28,19 +28,29 @@ const SRC = {
   go: ['firebirdsql for Go (GitHub)', 'https://github.com/nakagami/firebirdsql'],
   rust: ['rsfbclient for Rust (GitHub)', 'https://github.com/fernandobatels/rsfbclient'],
   lisp: ['cl-firebird for Common Lisp (GitHub)', 'https://github.com/mariuz/cl-firebird'],
+  rn4: ['Firebird 4.0 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/4_0/rlsnotes40.html'],
+  docker: ['Firebird Docker images (firebirdsql.org)', 'https://firebirdsql.org/en/docker/'],
+  kube: ['Kubebird, a Kubernetes operator for Firebird (GitHub)', 'https://github.com/henryx/kubebird'],
+  efb: ['Electric Firebird, firebird-wasm (GitHub)', 'https://github.com/mariuz/electric-firebird'],
+  efbdemo: ['Electric Firebird SQL console, in your browser', 'https://mariuz.github.io/electric-firebird/'],
   doom: ['Firebird DOOM, source and how it works (GitHub)', 'https://github.com/mariuz/firebird-doom'],
   play: ['Play Firebird DOOM in the browser', 'https://mariuz.github.io/firebird-doom/'],
 };
 
 // brown speckles around a point, for eggshell
 const specks = (c, x, y) => c + [[-24, -4, 3], [-10, 8, 2], [4, -6, 2.6], [16, 6, 3.2], [26, -8, 2], [-2, 14, 1.8], [-18, 10, 1.8], [10, 14, 2]].map(([a, b, q]) => `<ellipse cx="${x + a}" cy="${y + b}" rx="${q}" ry="${q * .8}" fill="#a8542a" opacity=".7"/>`).join('');
+// a labelled plaque with a coloured edge: tag() is the art, tagT() the words
+const tag = (x, y, w, c) => shadow(x + w / 2, y + 62, w / 2, 5) + R(x, y, w, 60, '#fbf4e3', 4) + R(x, y, 9, 60, c, 2);
+const tagT = (x, y, a, b, size = 22, sub = 17) => T(x + 20, y + 26, a, size) + T(x + 20, y + 48, b, sub, { c: '#6b5a50' });
+const tags = (list, w, size, sub) => [list.map(([x, y, , , c]) => tag(x, y, w, c)).join(''), list.map(([x, y, a, b]) => tagT(x, y, a, b, size, sub)).join('')];
+const dashed = (d, c = '#4a3a34', w = 2.4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="9 7" stroke-linecap="round"/>`;
 const pages = [];
 const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt, text, src: src.map(k => SRC[k]), art: art() });
 
 /* ---------- cover ---------- */
 page('cover', '42 Years of Firebird',
   'Cover: a red and gold phoenix stands on a hill at sunrise, wings raised, beside a cracked eggshell; a winding path leads back to a small house in the woods.',
-  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About ten minutes to read.', [],
+  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About twelve minutes to read.', [],
   () => {
     const rays = Array.from({ length: 13 }, (_, i) => { const a = Math.PI + i * Math.PI / 12; return `<path d="M350 640L${350 + Math.cos(a - .05) * 620} ${640 + Math.sin(a - .05) * 620}L${350 + Math.cos(a + .05) * 620} ${640 + Math.sin(a + .05) * 620}Z" fill="#ffd27a" opacity=".38"/>`; }).join('');
     return `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 560, 420, 260, '#ffc46b', .75) + rays + el(350, 640, 178, 178, '#ffd15c', '') +
@@ -369,6 +379,35 @@ page('roadmap', 'What comes next: Firebird 6',
     wash(330, 70, 320, 60, '#f2b878', .7) + p('M-10 150C60 110 120 92 180 122C230 92 300 78 360 118C420 84 500 76 560 112C600 100 620 104 640 112V250H-10Z', '#c9b0a0', '') + p('M-10 184C120 174 260 186 400 180C520 174 600 182 640 178V250H-10Z', '#b59a92', '') + p('M-10 250V216C60 196 120 206 190 232L200 250Z', '#6a5a5a', '') + at(34, 92, .52, bird({ wing: 'down', eye: 'up' })),
     cap(12, 12, 'Further out, still being planned') + [['replication from', 'several sources', 250, 112], ['sharper optimizer', 'statistics', 410, 146], ['Firebird inside', 'iOS apps', 550, 112]].map(([a, b, x, y]) => T(x, y, a, 21, A) + T(x, y + 23, b, 21, A)).join('')]));
 
+/* ---------- more from the roadmap ---------- */
+page('more', 'More on the way',
+  'Nine plaques name small features already finished for Firebird 6, among them DROP IF EXISTS, underscores in numbers and UNLIST. Four more are written and waiting to be merged: a job scheduler, TRUNCATE, CSV external tables and parallel statistics. Three are still being built.',
+  'Beyond the headline features, the roadmap lists dozens of smaller ones. Finished already: DROP IF EXISTS, underscores in numeric literals, UNLIST, GREATEST and LEAST, an EXPLAIN statement, ANY_VALUE, a FORMAT clause for CAST, SET AUTOTERM in isql and a higher record size limit. Written and waiting to be merged: a job scheduler, TRUNCATE, CSV support for external tables and parallel statistics collection. Still in progress: hash and merge joins for outer joins, referential integrity without an index, and tracing of failed connection attempts.',
+  ['road'], () => {
+    const g = '#5f8a6a', o = '#c98a3a', b = '#6a7a9a';
+    const done = [['DROP … IF EXISTS', 'no error if it is gone'], ['1_000_000', 'underscores in numbers'], ['UNLIST(\'a,b,c\')', 'a list becomes rows'], ['GREATEST, LEAST', 'largest or smallest value'], ['EXPLAIN', 'the plan, as a statement'], ['ANY_VALUE', 'any one value per group'], ['CAST … FORMAT', 'dates to text, your way'], ['SET AUTOTERM', 'easier scripts in isql'], ['Longer records', 'the size limit is raised']].map(([a, t], i) => [22 + (i % 3) * 200, 62 + (i / 3 | 0) * 80, a, t, g]);
+    const pend = [['Job scheduler', 'run tasks on a timetable'], ['TRUNCATE', 'empty a table at once'], ['CSV external tables', 'read CSV files as tables'], ['Parallel gstat', 'faster statistics']].map(([a, t], i) => [22 + (i % 2) * 232, 62 + (i / 2 | 0) * 80, a, t, o]);
+    const prog = [['Hash and merge joins', 'for outer joins too'], ['Keys with no index', 'referential integrity'], ['Trace failed logins', 'see who could not connect']].map(([a, t], i) => [22 + (i % 2) * 232, 62 + (i / 2 | 0) * 80, a, t, b]);
+    return P(X, 92, W, 316, '#e6ebe0', () => { const [a, t] = tags(done, 186, 19, 15); return [wash(315, 170, 290, 110, '#c8d8c0') + a, cap(12, 12, 'Small things, already finished for Firebird 6') + t]; }) +
+      P(X, 420, W, 247, '#f3e3c0', () => { const [a, t] = tags(pend, 218); return [wash(315, 130, 290, 80, '#f5c98a', .6) + a + shadow(554, 226, 44, 5) + at(504, 96, .6, bird({ wing: 'hold' })), cap(12, 12, 'Written, waiting to be merged') + t]; }) +
+      P(X, 679, W, 247, '#e3e6ea', () => { const [a, t] = tags(prog, 218, 21); return [wash(315, 130, 290, 80, '#c9d3dc') + a + shadow(548, 226, 44, 5) + at(600, 96, .6, bird({ wing: 'down' }), 1), cap(12, 12, 'Still being built') + t]; });
+  });
+
+/* ---------- replication ---------- */
+page('replication', 'Replication: the road ahead',
+  'First a primary database sends changes to two replicas, as Firebird has done since version 4. Then the planned next step: three source databases feed one replica. Last, two databases joined by dashed arrows and a question mark: multi-master replication, which is not on the roadmap yet.',
+  'Firebird 4 built replication into the engine: a primary sends its changes to one or more replicas, synchronously or asynchronously, and a replica can be read-only or read-write. The roadmap lists multi-source replication, where one replica takes changes from several sources, as being planned, with no release promised. Multi-master replication, where every server accepts writes and conflicts are settled automatically, is not on the roadmap today. Multi-source is the nearest item to it.',
+  ['rn4', 'road'], () =>
+  P(X, 92, W, 250, '#d8ecf0', () => [
+    wash(330, 140, 280, 80, '#fff3c9') + p('M-10 226H640V260H-10Z', '#a9cdd6') + at(70, 84, 1, db(120, 136, '#c9502c', 'primary', 23, '#fff')) + at(450, 66, 1, db(92, 70, '#e0a04c', 'replica', 19)) + at(450, 150, 1, db(92, 70, '#e0a04c', 'replica', 19)) + arrow(204, 140, 438, 104, '#1d7474', 6) + arrow(204, 164, 438, 190, '#1d7474', 6),
+    cap(12, 12, 'Since Firebird 4: a primary, and replicas that follow it.')]) +
+  P(X, 354, W, 274, '#e6ebe0', () => [
+    wash(320, 150, 290, 90, '#c8d8c0') + p('M-10 246H640V280H-10Z', '#b9cfae') + [58, 122, 186].map((y, i) => at(48, y, 1, db(96, 60, ['#c9502c', '#b5602c', '#c9703c'][i], 'source', 18, '#fff')) + arrow(156, y + 28, 378, 136 + i * 14, '#1d7474', 5)).join('') + at(392, 78, 1, db(124, 150, '#e0a04c', 'replica', 23)) + shadow(574, 250, 40, 5) + at(620, 136, .52, bird({ wing: 'down' }), 1),
+    cap(12, 12, 'Planned: one replica fed by several sources.')]) +
+  P(X, 640, W, 286, '#f0d9b8', () => [
+    wash(320, 160, 290, 90, '#f2b878', .6) + p('M-10 252H640V300H-10Z', '#d9b88a') + at(60, 100, 1, db(112, 136, '#c9502c', 'writes', 22, '#fff')) + at(318, 100, 1, db(112, 136, '#c9502c', 'writes', 22, '#fff')) + dashed('M184 150H306M184 190H306', '#4a3a34', 3.4) + line('M296 142l10 8l-10 8M194 182l-10 8l10 8', 4.4) + shadow(530, 254, 46, 5) + at(478, 116, .64, bird({ wing: 'hold', eye: 'up' })),
+    cap(12, 12, 'Every server taking writes? Not on the roadmap yet.') + T(245, 136, '?', 40, { ...A, c: '#8a4a2a' }) + say(530, 96, 'One step at a time.', 150, 528, 128)]));
+
 /* ---------- 17 ---------- */
 page('drivers', 'Drivers: speaking your language',
   'A Firebird server at the centre with cables to five plaques: Java, .NET, Python, PHP and ODBC. Below, four more plaques for community drivers: Node.js, Go, Rust and Common Lisp. Finally a developer works at a computer with the phoenix alongside.',
@@ -386,6 +425,47 @@ page('drivers', 'Drivers: speaking your language',
       P(X, 622, W, 304, '#f3e0cc', () => [
         wash(320, 150, 280, 100, '#eac49c') + R(40, 74, 110, 110, '#c5dbe2') + line('M95 74v110M40 129h110', 3) + desk(236) + at(196, 102, .95, person({ style: 'long', hair: '#3a2a24', skin: '#d9a67c', shirt: '#4f6f7a', arm: 'type' })) + at(330, 100, .95, crt('SELECT *\nFROM\nprojects', { size: 19 })) + at(328, 242, .9, kbd()) + at(612, 92, .62, bird({ wing: 'down' }), 1),
         cap(12, 12, 'Same server, whichever language you write in.')]);
+  });
+
+/* ---------- kubernetes ---------- */
+page('kubernetes', 'Firebird in the cluster',
+  'A shipping container labelled firebirdsql/firebird, the official image. Then a diagram of a Kubernetes cluster: you write an Instance, the Kubebird operator reads it and creates a pod running Firebird, a Service that your app connects to, a Secret with the SYSDBA password, and three volumes: primary, shadow and backup. Last, an upgrade from 4.0 to 5.0 passes through a gbak backup.',
+  'The Firebird project publishes an official container image, firebirdsql/firebird. Kubebird, a community operator by Enrico Bianchi (0.5.0, November 2026), runs it on Kubernetes. You describe an Instance, and the operator creates a single-pod StatefulSet, a Service, volumes for data, shadow files and backups, and a Secret holding the SYSDBA password. It can take scheduled backups, and it moves to a newer major version by backing up and restoring. Each Instance is one server, not a cluster of them.',
+  ['docker', 'kube'], () =>
+  P(X, 92, W, 180, '#e9dcc4', () => [
+    wash(320, 110, 280, 50, '#e6cf9f') + p('M-10 148H640V190H-10Z', '#b9a888') + shadow(300, 150, 150, 7) + R(160, 62, 280, 88, '#4a7a9a', 3) + line(Array.from({ length: 13 }, (_, i) => `M${180 + i * 20} 70V142`).join(''), 2.6, '#35607c') + R(184, 86, 232, 40, '#fbf4e3', 3) + shadow(520, 150, 38, 5) + at(478, 46, .5, bird({ wing: 'down' })),
+    cap(12, 12, 'The project publishes an official container image.') + T(300, 113, 'firebirdsql/firebird', 21, A)]) +
+  P(X, 284, W, 440, '#e3e9ee', () => [
+    wash(380, 240, 240, 150, '#f4f7fa', .7) + `<rect x="150" y="58" width="466" height="370" rx="10" fill="#fff" fill-opacity=".4" stroke="#4a6a8a" stroke-width="2" stroke-dasharray="9 7"/>` +
+    shadow(74, 186, 58, 5) + R(16, 92, 116, 92, '#fffdf4', 2) + arrow(136, 128, 308, 128, '#4a3a34', 4) +
+    shadow(400, 166, 90, 5) + R(314, 96, 172, 66, '#d9e3f0', 4) + at(342, 129, .5, gear('#8a9aac')) + arrow(400, 166, 400, 202, '#4a3a34', 4) +
+    shadow(400, 334, 108, 6) + R(296, 206, 208, 126, '#fdf6e4', 4) + at(356, 240, 1, db(88, 80, '#c9502c', 'Firebird', 17, '#fff')) +
+    shadow(74, 294, 56, 5) + R(20, 238, 108, 54, '#fbf4e3', 4) + arrow(130, 265, 170, 265, '#1d7474', 4) + shadow(220, 294, 48, 5) + R(174, 238, 92, 54, '#d9e3f0', 4) + arrow(268, 265, 292, 265, '#1d7474', 4) +
+    line('M504 265H522', 4.4) + shadow(564, 294, 44, 5) + R(524, 238, 80, 54, '#f3dfa0', 4) + at(588, 222, .34, lock()) +
+    line('M340 332V352M400 332V352M460 332V352', 4.4) + [312, 372, 432].map(x => at(x, 352, 1, db(56, 38, '#9aa8b4'))).join(''),
+    cap(12, 12, 'Kubebird, a community operator, runs it on Kubernetes.') + T(604, 80, 'Kubernetes cluster', 18, { a: 'end', c: '#4a6a8a' }) +
+    ['kind: Instance', 'version: …', 'databases: …'].map((l, i) => T(26, 116 + i * 24, l, 16)).join('') + T(74, 208, 'you write this', 17, { ...A, c: '#6b5a50' }) +
+    T(368, 126, 'Kubebird', 22) + T(368, 148, 'operator', 18, { c: '#5a5a66' }) + T(400, 226, 'StatefulSet, one pod', 16, { ...A, c: '#6b5a50' }) +
+    T(74, 272, 'your app', 20, A) + T(220, 272, 'Service', 20, A) + T(558, 272, 'Secret', 19, A) + T(564, 312, 'SYSDBA', 15, { ...A, c: '#6b5a50' }) + T(564, 328, 'password', 15, { ...A, c: '#6b5a50' }) +
+    ['primary', 'shadow', 'backup'].map((l, i) => T(340 + i * 60, 414, l, 15, { ...A, c: '#4a3a34' })).join('') + T(296, 380, 'volumes', 16, { a: 'end', c: '#6b5a50' })]) +
+  P(X, 736, W, 190, '#efe4cf', () => [
+    wash(320, 110, 280, 50, '#e6cf9f') + p('M-10 160H640V200H-10Z', '#d4bf96') + at(70, 70, 1, db(86, 86, '#b5602c', '4.0', 24, '#fff')) + arrow(172, 114, 240, 114, '#4a3a34', 5) + shadow(304, 152, 44, 5) + R(260, 76, 88, 74, '#fffdf4', 2) + arrow(366, 114, 434, 114, '#4a3a34', 5) + at(450, 70, 1, db(86, 86, '#c9502c', '5.0', 24, '#fff')),
+    cap(12, 12, 'Upgrading: back up on the old version, restore on the new.') + T(304, 110, 'gbak', 21, A) + T(304, 132, 'backup', 17, { ...A, c: '#6b5a50' })]));
+
+/* ---------- wasm ---------- */
+page('wasm', 'Firebird in a browser tab',
+  'A browser window with a Firebird database running inside it, marked WASM; the phoenix says no server is needed. Then three places the data can live: memory, IndexedDB and OPFS, above the command npm install firebird-wasm. Last, two browser windows keep their databases in sync.',
+  'Electric Firebird, published on npm as firebird-wasm, compiles the Firebird engine to WebAssembly, so it runs inside a browser tab, a web worker or Node.js with no server. Its TypeScript API is modelled on PGlite. Data lives in memory, in IndexedDB or in the browser’s private file system; queries can be watched for changes, and two databases can be kept in sync. It is a community project, not an official Firebird release, and version 1.0.0-rc.1 came out in December 2026. The next page shows it at play.',
+  ['efb', 'efbdemo'], () => {
+    const st = [[22, 66, 'memory', 'for quick tests', '#8a7a9a'], [222, 66, 'IndexedDB', 'survives a reload', '#5f8a6a'], [422, 66, 'OPFS', 'a private file system', '#4a7a9a']];
+    const win = (x, y) => shadow(x + 100, y + 152, 96, 6) + at(x, y, 1, browser(200, 150)) + at(x + 62, y + 50, 1, db(76, 80, '#c9502c', 'Firebird', 16, '#fff'));
+    return P(X, 92, W, 312, '#e9e2f0', () => [
+      wash(300, 170, 280, 110, '#d5c9e6') + p('M-10 276H640V320H-10Z', '#c4b6d6') + shadow(270, 278, 170, 7) + at(100, 64, 1, browser(340, 212)) + at(214, 114, 1, db(112, 132, '#c9502c', 'Firebird', 22, '#fff')) + R(352, 112, 70, 30, '#5a4a8a', 4) + shadow(536, 278, 46, 5) + at(484, 138, .64, bird({ wing: 'up' })),
+      cap(12, 12, 'Electric Firebird: the real engine, compiled to WebAssembly.') + T(387, 134, 'WASM', 18, { ...A, c: '#fff' }) + say(536, 100, 'No server needed.', 130, 530, 142)]) +
+      P(X, 416, W, 238, '#e3e6ea', () => { const [a, t] = tags(st, 186); return [wash(315, 130, 290, 80, '#c9d3dc') + a + shadow(315, 208, 290, 5) + R(22, 152, 586, 54, '#12323a', 5), cap(12, 12, 'The database is kept by the browser itself.') + t + T(42, 187, '$ npm install firebird-wasm', 23, { c: '#8ff0b0' })]; }) +
+      P(X, 666, W, 260, '#f3e0cc', () => [
+        wash(320, 150, 280, 80, '#eac49c') + p('M-10 226H640V270H-10Z', '#dcc09a') + win(50, 70) + win(380, 70) + arrow(262, 128, 368, 128, '#1d7474', 5) + arrow(368, 166, 262, 166, '#1d7474', 5),
+        cap(12, 12, 'Two copies can stay in sync, tab to tab.')]);
   });
 
 /* ---------- 18 ---------- */

@@ -26,7 +26,7 @@ This rewrites `../index.html` and `../fonts/*.woff2`. To write somewhere else, u
 | `social.js` | The link preview card |
 | `fonts/` | Crimson Text and Alegreya SC, used to measure and set the lettering |
 
-The build warns when a caption or bubble runs out of its panel or overlaps another. It does not check words against drawings, so look at the result: `preview/sheet0.html` to `sheet9.html` show each spread at full size.
+The build warns when a caption or bubble runs out of its panel or overlaps another. It does not check words against drawings, so look at the result: `preview/sheet0.html` to `sheet11.html` show each spread at full size.
 
 ## Fonts
 
