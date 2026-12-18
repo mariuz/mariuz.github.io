@@ -49,7 +49,7 @@ The preview sheets in `preview/` belong to whichever book was built last.
 ## A third book: Firebird 3 to 6
 
 `engine.js` draws [Firebird 3 to 6](https://mariuz.github.io/firebird-3-to-6/): the major changes in Firebird 3, 4 and 5,
-what is merged for Firebird 6, the roadmap, and threads from the firebird-devel list. It is written to `../../firebird-3-to-6/`.
+what is merged for Firebird 6, the roadmap, and the 2026 threads of the firebird-devel list. It is written to `../../firebird-3-to-6/`.
 
 ```
 npm run build:engine

@@ -5,7 +5,7 @@ const X = 35, W = 630, A = { a: 'middle' }, MUT = '#6b5a50', CODE = '#5a2a1a';
 const meta = {
   dir: 'firebird-3-to-6', title: 'Firebird 3 to 6: What Changed, What Is Merged, What Is Next', short: 'Firebird 3 to 6',
   h1: 'Firebird 3 to 6: what changed, what is merged, what is next',
-  desc: 'An illustrated tour of the Firebird database engine: the major changes in Firebird 3, 4 and 5, what is already merged for Firebird 6, what the roadmap still plans, and the discussions on the firebird-devel list in late 2026.',
+  desc: 'An illustrated tour of the Firebird database engine: the major changes in Firebird 3, 4 and 5, what is already merged for Firebird 6, what the roadmap still plans, and the discussions on the firebird-devel list during 2026.',
   social: [0, 5, 13], last: 0,
 };
 const FB = 'https://github.com/FirebirdSQL/firebird/', GG = 'https://groups.google.com/g/firebird-devel/c/', RN = 'https://firebirdsql.org/file/documentation/release_notes/html/en/';
@@ -44,6 +44,35 @@ const SRC = {
   tMon: ['Thread: monitoring tables for local temporary tables', GG + 'YQsXdM2uzeI'],
   tAdv: ['Thread: Fields in security advisories', GG + 'Nhg1wFvJLqk'],
   tOss: ['Thread: OSS Scanner, an opt-in vulnerability scanner', GG + 'i0RNK6XXArs'],
+  tLtt: ['Thread: Created Local Temporary Tables', GG + 'rXR42z0blV4'],
+  tDltt: ['Thread: Declared Local Temporary Tables', GG + 'IOffGQQfP9Q'],
+  tBlr: ['Thread: BLR versions', GG + '5WIx9g8nW8g'],
+  tVar: ['Thread: Introducing a default VARCHAR length', GG + '4ewVpoWqA4I'],
+  p8909: ['Pull request #8909: VARCHAR and VARBINARY without explicit length', FB + 'pull/8909'],
+  tUnl: ['Thread: UNLIST default data-type', GG + '4SBYJNwFEmE'],
+  tId: ['Thread: Allowed characters in regular identifiers', GG + 'jY9LCY2w3T0'],
+  i8998: ['Issue #8998: remove support for braces in regular identifiers', FB + 'issues/8998'],
+  tCmake: ['Thread: CMake files, built and run on Windows, Linux and macOS', GG + 'IjVpqdGQtF4'],
+  p9111: ['Pull request #9111: build with CMake and Clang', FB + 'pull/9111'],
+  tRhel: ['Thread: RHEL 10 prevents starting services from non-standard folders', GG + '-7DmsSesg3E'],
+  p9084: ['Pull request #9084: adjust SELinux context for fbguard', FB + 'pull/9084'],
+  tWix: ['Thread: Port Windows installer to WIX?', GG + 'bqO7fIgrpyY'],
+  tRel6: ['Thread: Publish Firebird 6 in GitHub Releases?', GG + '0teNSTJVn-g'],
+  tAgg: ['Thread: Custom Aggregate Functions (PSQL)', GG + 'ahe2tQVbBhI'],
+  agg: ['README.custom_aggregate_functions.md in master (GitHub)', FB + 'blob/master/doc/sql.extensions/README.custom_aggregate_functions.md'],
+  tFold: ['Thread: Constant folding', GG + 'ph-We_fNhrI'],
+  tEq: ['Thread: Constants and equivalence', GG + '7YJRojt4ALw'],
+  tFetch: ['Thread: Add trace_fetch events', GG + 'U8ODf4xIEe0'],
+  tTabs: ['Thread: tables affected by a transaction in a trace plugin', GG + 'Azr-YhZ4jEQ'],
+  tRemote: ['Thread: RemoteAccess parameter', GG + 'ZHwqYUDlwd0'],
+  i9056: ['Issue #9056: RemoteAccess option and EXECUTE STATEMENT ON EXTERNAL', FB + 'issues/9056'],
+  tReset: ['Thread: Problem with ALTER SESSION RESET on Firebird 6', GG + 'sVgnL_-yZNA'],
+  tStl: ['Thread: STL usage and exception', GG + 'UvVgQL6DLts'],
+  tLinux: ['Thread: Firebird affected by this Linux 7.0 change?', GG + 'SUWgaxXUdH8'],
+  tFields: ['Thread: Getting list of fields for a table in v6', GG + 'gaiEoBz_1ds'],
+  tTz: ['Thread: Comparison of TIME WITH TIME ZONE values', GG + 'Iqr3xMclthY'],
+  tGc: ['Thread: Schema search paths in garbage collection attachment', GG + 'ITvSPc8TTmw'],
+  tNul: ['Thread: embedded NUL characters between tokens', GG + 'CwtnQBW3HPQ'],
   book1: ['42 Years of Firebird, the illustrated history', 'https://mariuz.github.io/42-years-of-firebird/'],
   book2: ['Firebird Drivers 2026', 'https://mariuz.github.io/firebird-drivers-2026/'],
 };
@@ -105,7 +134,7 @@ const month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 /* ---------- cover ---------- */
 page('cover', 'Firebird 3 to 6',
   'Cover: four database cylinders in a rising row, numbered 3, 4, 5 and 6, with the years 2016, 2021 and 2024 under the first three and the word alpha under the fourth. The phoenix stands on the tallest one.',
-  'The major changes in Firebird 3, 4 and 5, what is already merged for Firebird 6, what is still planned, and what the developers discussed on their mailing list in late 2026. About ten minutes to read.', [],
+  'The major changes in Firebird 3, 4 and 5, what is already merged for Firebird 6, what is still planned, and what the developers discussed on their mailing list during 2026. About fifteen minutes to read.', [],
   () => {
     const V = [['3', '2016', '#4a7a9a', 190], ['4', '2021', '#5f8a6a', 270], ['5', '2024', '#c9962c', 350], ['6', 'alpha', C.fb, 430]];
     const x = i => 72 + i * 148;
@@ -380,10 +409,100 @@ sheet('todo', 'Firebird 6: still to do',
     }],
   ]);
 
-/* ---------- the developers' list ---------- */
+/* ---------- the developers' list, January to August ---------- */
+sheet('list-temp', 'On the list: temporary tables',
+  'Three drawings. First, three plaques for three kinds of temporary table: one tied to a connection, one to a package and one to a routine, each with the month it was merged. Second, a note on how long the rows of a declared table live. Third, a note on BLR versions.',
+  'The year opened with temporary tables. On 6 January 2026 Adriano dos Santos Fernandes posted the design for created local temporary tables: the definition lives only in the memory of one connection, so such a table can be made even in a read-only database. The thread, 21 messages long, also argued over which internal relation numbers these tables should get, without settling it there. In February he asked how declared tables inside routines should behave. Dmitry Yemanov found it odd that rows might survive from one call to the next; Vlad Khorsun proposed a split, and it was accepted: inside a routine the table acts like a local variable, at package level it keeps its rows. All three kinds were merged during 2026. A third thread, started by Dmitry Yemanov on 31 December 2025, asked whether lifting the limit of 256 contexts in a query needs a new version of BLR, the compiled form of a statement; no decision was recorded.',
+  ['tLtt', 'tDltt', 'tBlr', 'ltt'], [
+    [330, s => {
+      s.cap('Three homes for a temporary table').meta('Created Local Temporary Tables · from 6 January 2026 · 21 messages');
+      [['A connection', 'created local temporary table', 'merged January 2026', '#4a7a9a'], ['A package', 'packaged temporary table', 'merged May 2026', '#5f8a6a'], ['A routine', 'declared local temporary table', 'merged July 2026', '#6a5a9a']].forEach(([t, u, m, c], i) => { const x = 20 + i * 200; s.box(x, 94, 190, 86, c, t, u, { size: 21 }).t(x + 95, 204, m, 16, { ...A, c: '#1f5a5a' }); });
+      s.para(24, 244, 'A created table is defined only in the connection’s memory, so it works in a read-only database. Left open in the thread: which relation numbers such tables get.', 580, 18);
+    }],
+    [270, s => s.cap('Declared tables: how long do the rows live?').meta('Started 23 February 2026 by Adriano dos Santos Fernandes · 8 messages').para(24, 108, 'By the standard, rows kept with PRESERVE ROWS would survive from one call of a routine to the next. Dmitry Yemanov found that odd. Vlad Khorsun proposed a split: inside a routine the table acts like a local variable; at package level it keeps its rows. Adriano agreed.', 580, 19).pill(606, 226, 'agreed, later merged', C.merged)],
+    [210, s => s.cap('BLR versions').meta('Started 31 December 2025 by Dmitry Yemanov · 16 messages, to 6 January 2026').para(24, 106, 'To allow more than 256 contexts in one query, does the compiled form of a statement need a new version? One plan: a version 6 used only by queries that need it.', 580, 18).pill(606, 168, 'no decision', C.plan)],
+  ]);
+
+sheet('list-sql', 'On the list: SQL details',
+  'Three drawings. First, a column declared as VARCHAR with no length becomes VARCHAR(255). Second, a note about the type UNLIST returns. Third, a table name written inside braces, with a note that braces in names are to be deprecated.',
+  'Mark Rotteveel, who maintains the Java driver and much of the documentation, started three threads about details of SQL. On 14 February 2026 he proposed that VARCHAR without a length should mean VARCHAR(255), as the SQL standard allows; 255 won over 1024 because it stays indexable with UTF8 and uses less memory, and the change was merged on 18 February. A day earlier he had shown that UNLIST returned CHAR(32) where the documentation said VARCHAR(32), and failed on longer items; the list agreed to make it variable-length, but not to derive the type from the input. On 12 March he found that unquoted names may contain braces, against the documented grammar, and have done so since Firebird 1.5. He proposed deprecating that in Firebird 6 and removing it in 7; nobody objected, and issue #8998 is open.',
+  ['tVar', 'p8909', 'tUnl', 'tId', 'i8998'], [
+    [290, s => {
+      s.cap('A default length for VARCHAR').meta('Started 14 February 2026 by Mark Rotteveel · 14 messages');
+      s.tag(60, 98, 200, 'name VARCHAR', '#fffdf4', { tc: CODE, size: 20, h: 40 }).arr(270, 118, 340, 118).tag(350, 98, 230, 'name VARCHAR(255)', '#fffdf4', { tc: CODE, size: 20, h: 40 });
+      s.para(24, 184, 'The SQL standard lets you leave the length out. 255 was chosen over 1024: it can still be indexed with UTF8, and it costs less memory.', 580, 19).pill(606, 244, 'merged 18 February 2026', C.merged);
+    }],
+    [250, s => s.cap('What UNLIST returns').meta('Started 13 February 2026 by Mark Rotteveel · 7 messages').para(24, 108, 'The documentation said VARCHAR(32); the function returned CHAR(32) and failed on longer items. Agreed: make it variable-length. Not adopted: working the type out from the input, which Dmitry Yemanov thought too costly.', 580, 19).pill(606, 206, 'partly agreed', C.review)],
+    [270, s => {
+      s.cap('Braces in names').meta('Started 12 March 2026 by Mark Rotteveel · 8 messages');
+      s.tag(150, 94, 330, 'create table {orders} (id int)', '#fffdf4', { tc: CODE, size: 20, h: 40 });
+      s.para(24, 174, 'Unquoted names may contain { and }, against the documented grammar, and have since Firebird 1.5. Proposal: deprecate it in Firebird 6, remove it in 7. Nobody objected.', 580, 19).pill(606, 228, 'issue #8998 open', C.review);
+    }],
+  ]);
+
+sheet('list-build', 'On the list: builds and installers',
+  'Three drawings. First, a plaque reading CMake and Clang with arrows to three labels: Windows, Linux and macOS. Second, a note on a service that would not start on RHEL 10. Third, two plaques about a WiX installer and about Firebird 6 pre-releases.',
+  'Four threads were about building and shipping Firebird. Sergey Khalyutin announced reworked CMake files on 13 February 2026 that build the server with CMake and Clang on Windows, Linux and macOS; the complete pull request, #9111, was merged on 21 October 2026. In July he reported that on RHEL 10, with SELinux enforcing, systemd would not start fbguard from /opt. After 18 messages the cause was pinned to the file’s SELinux context, and the installer was changed in pull request #9084, merged on 2 August. A thread begun in November 2025 by F. D. Castel proposed a WiX-based installer for Windows, later narrowed to adding MSI packages beside the existing one; others saw no clear gain, and nothing was decided. On 17 February he asked for a Firebird 6 pre-release on GitHub; the answer was to use the snapshot builds until alpha 1 is ready.',
+  ['tCmake', 'p9111', 'tRhel', 'p9084', 'tWix', 'tRel6'], [
+    [250, s => {
+      s.cap('One CMake build for three systems').meta('Started 13 February 2026 by Sergey Khalyutin · 2 messages');
+      s.box(24, 98, 190, 60, '#4a7a9a', 'CMake + Clang', '', { size: 21 });
+      ['Windows', 'Linux', 'macOS'].forEach((t, i) => s.arr(218, 128, 268, 104 + i * 26, '#4a3a34', 2.6).tag(274, 92 + i * 26, 110, t, ['#6a5a9a', '#5f8a6a', '#8a5a40'][i], { h: 22, size: 16 }));
+      s.para(400, 108, 'The complete pull request, #9111, was merged on 21 October 2026.', 206, 18).pill(606, 204, 'merged', C.merged);
+    }],
+    [260, s => s.cap('RHEL 10: the service would not start').meta('Started 5 July 2026 by Sergey Khalyutin · 18 messages').para(24, 108, 'With SELinux enforcing, systemd refused to start fbguard from /opt. The cause was the SELinux context of the file. The installer now sets it: pull request #9084, merged on 2 August 2026.', 580, 19).pill(606, 212, 'fixed', C.ship)],
+    [300, s => s.cap('Installers and early builds').box(20, 62, 590, 104, '#8a5a40', 'A WiX installer for Windows?', 'November 2025 to February 2026, F. D. Castel: add MSI packages beside the present installer. Others saw no clear gain over Inno Setup. No decision.', { size: 20, ss: 17 }).box(20, 178, 590, 104, '#4a7a9a', 'Firebird 6 on GitHub Releases?', '17 February 2026, F. D. Castel. Mark Rotteveel: use the snapshot builds for now; alpha 1 waits for unfinished work and its release notes.', { size: 20, ss: 17 })],
+  ]);
+
+sheet('list-agg', 'On the list: aggregates and constants',
+  'Three drawings. First, four plaques in a row for the sections of a custom aggregate function: on start, on accumulate, on group and on finish, joined by arrows. Second, a note on two open questions about package constants. Third, a note on two questions about trace plugins.',
+  'On 29 April 2026 Adriano dos Santos Fernandes proposed aggregate functions written in PSQL: your own SUM or LIST, usable with GROUP BY, FILTER and OVER. The first draft had sections named START, STEP and FINISH. Over 33 messages the list argued about names, about packages and about sliding window frames, and on 7 May the sections became ON START, ON ACCUMULATE, ON GROUP and ON FINISH. That is the form merged on 10 June 2026. Package constants, merged in May, raised two questions at the end of that month: why a constant defined as 1 + 2 is stored as an addition and not as 3, and whether a constant should be replaced by its value when a query is compiled, so that it can match a computed index. Neither was decided. Two questions from Maxim Kryukov about trace plugins were answered: an event for every fetch was judged too noisy and withdrawn, and the tables a transaction changed can be found by adding up per-statement counters.',
+  ['tAgg', 'agg', 'tFold', 'tEq', 'tFetch', 'tTabs'], [
+    [360, s => {
+      s.cap('Aggregate functions written in PSQL').meta('Started 29 April 2026 by Adriano dos Santos Fernandes · 33 messages');
+      [['START', 'optional', C.plan], ['ACCUMULATE', 'for each row', C.fb], ['GROUP', 'gives the result', '#5f8a6a'], ['FINISH', 'optional', C.plan]].forEach(([t, u, c], i) => { const x = 14 + i * 153; s.box(x, 102, 130, 66, c, t, u, { size: 15, ss: 16 }); if (i) s.arr(x - 21, 135, x - 3, 135, '#4a3a34', 3); });
+      s.t(315, 206, 'CREATE AGGREGATE FUNCTION, with four ON … DO sections', 18, { ...A, c: CODE, max: 600 });
+      s.para(24, 246, 'The first draft said START, STEP and FINISH. The list argued over names, packages and sliding window frames; on 7 May the sections became the four above.', 580, 19).pill(606, 316, 'merged 10 June 2026', C.merged);
+    }],
+    [230, s => s.cap('Package constants: two open questions').meta('27 to 29 May 2026 · both started by Adriano dos Santos Fernandes').para(24, 106, 'Why is a constant defined as 1 + 2 stored as an addition, not as 3? The original form is needed to track dependencies, said Artyom Abakumov. And should a constant be swapped for its value at compile time, so that it can match a computed index?', 580, 18).pill(606, 190, 'open', C.review)],
+    [220, s => s.cap('Trace plugins: two questions').meta('May and June 2026 · both started by Maxim Kryukov').para(24, 106, 'An event for every fetch? It would flood the log and still not show what the client sees, said Vlad Khorsun; the idea was withdrawn. Which tables did a transaction change? Add up the counters from each statement’s event.', 580, 18).pill(606, 180, 'answered', C.ship)],
+  ]);
+
+sheet('list-remote', 'On the list: local or remote?',
+  'Three drawings. First, four kinds of connection lead to a database, each with a verdict: embedded is local, XNET shared memory is local, TCP from the same machine is disputed, TCP from another machine is remote. Second, three plaques with three developers’ positions. Third, a note that the issue is still open.',
+  'The longest thread of 2026, 39 messages in three days from 27 June, asked a simple-looking question: what is a remote connection? The setting RemoteAccess = false keeps remote clients out of a database, typically the security database. A fix for issue #9056 had tightened the check, and Alex Peshkoff wanted it discussed before it went to the stable branches. Vlad Khorsun objected that the fix now blocked XNET, the shared-memory protocol on Windows, which never leaves the machine; he would treat any connection from the same host as local. Mark Rotteveel agreed about XNET but wanted TCP from localhost to stay remote, because of SSH tunnels. Alex Peshkoff conceded the XNET point and summed up that the list had no common idea of where local ends. Issue #9056 is still open.',
+  ['tRemote', 'i9056'], [
+    [380, s => {
+      s.cap('What counts as a remote connection?').meta('RemoteAccess parameter · started 27 June 2026 by Alex Peshkoff · 39 messages');
+      [['Embedded: the engine in your program', 'local', C.ship], ['XNET: shared memory on Windows', 'local', C.ship], ['TCP from the same machine', 'disputed', C.review], ['TCP from another machine', 'remote', C.red]].forEach(([t, v, c], i) => { const y = 96 + i * 52; s.box(16, y, 318, 42, c, t, '', { size: 17 }).arr(338, y + 21, 368, y + 21, '#4a3a34', 3).tag(374, y + 5, 100, v, c, { h: 32, size: 17 }); });
+      s.a(at(504, 130, 1, db(100, 116, C.fb, 'database', 18, '#fff')));
+      s.para(24, 330, 'RemoteAccess = false keeps remote clients out of a database, such as the security database.', 580, 18);
+    }],
+    [272, s => s.cap('Three positions').box(20, 62, 590, 62, '#4a7a9a', 'Vlad Khorsun', 'Any connection from the same host is local, TCP included.', { size: 20, ss: 17 }).box(20, 132, 590, 62, '#5f8a6a', 'Mark Rotteveel', 'XNET is local; TCP from localhost is remote, because of SSH tunnels.', { size: 20, ss: 17 }).box(20, 202, 590, 62, '#8a5a40', 'Alex Peshkoff', 'Blocking XNET may have been a mistake; no shared idea of where local ends.', { size: 20, ss: 17 })],
+    [158, s => s.cap('Where it stands').para(24, 84, 'A fix is in master; its move to the stable branches waited for this talk. Issue #9056 is still open.', 420, 19).pill(606, 108, 'open', C.review)],
+  ]);
+
+sheet('list-short', 'On the list: short answers',
+  'A table of seven shorter threads from March to August 2026, each with a one-line outcome: a confirmed bug in ALTER SESSION RESET, an open question on standard-library exceptions, Linux 7.0 not affecting Firebird, how to list a table’s fields in Firebird 6, time comparison working as the standard says, no change for the garbage collector’s search path, and a planned error for NUL characters in SQL text.',
+  'Seven shorter threads, each with its outcome. Several come from Firebird 6 testing: schemas and the shared metadata cache changed things that drivers and tools relied on, such as how to find a table by name. Others are checks against the outside world: a scheduler change in Linux 7.0 that hurt another database turned out not to matter for Firebird, and a surprising comparison of TIME WITH TIME ZONE values turned out to be what the SQL standard prescribes.',
+  ['tReset', 'tStl', 'tLinux', 'tFields', 'tTz', 'tGc', 'tNul'], [
+    [834, s => {
+      const rows = [['ALTER SESSION RESET fails on Firebird 6', '20 March, Mark Rotteveel. The metadata cache’s own transaction was counted as open. Alex Peshkoff confirmed the bug and took it.', 'bug confirmed', C.review],
+        ['Exceptions from the standard library', '31 March, Dimitry Sibiryakov. Old code catches only Firebird’s own exceptions, so others slip through. Several remedies, none chosen.', 'open', C.review],
+        ['Does the Linux 7.0 scheduler change hurt?', '30 April, Attila Molnár. Firebird hardly uses spinlocks on Linux, said Alex Peshkoff.', 'not affected', C.ship],
+        ['Listing a table’s fields in Firebird 6', '25 July, Dimitry Sibiryakov. Resolve the name through the search path first; Mark Rotteveel posted the query Jaybird uses.', 'answered', C.ship],
+        ['Comparing TIME WITH TIME ZONE values', '12 August, Pavel Zotov. They are compared as UTC times, which surprises around midnight. It is what the SQL standard says.', 'as designed', C.plan],
+        ['The garbage collector’s search path', '12 August, Artyom Abakumov. It has none; system queries must name the SYSTEM schema themselves, and they do.', 'no change', C.plan],
+        ['A NUL character inside SQL text', '27 August, Alexey Mochalov. Today the rest of the statement is silently dropped. It will become a syntax error.', 'fix planned', C.prog]];
+      s.cap('Seven threads, March to August 2026').a(shadow(315, 814, 280, 6) + R(20, 58, 590, 754, '#fffdf4', 2) + rows.map((_, i) => i ? line(`M38 ${66 + i * 106}H592`, 1.2, '#cfc3a8') : '').join(''));
+      rows.forEach(([t, d, st, c], i) => { const y = 100 + i * 106; s.t(40, y, t, 21, { max: 400 }).pill(594, y - 20, st, c).para(40, y + 28, d, 550, 17, { c: MUT }); });
+    }, 1],
+  ]);
+
+/* ---------- the developers' list, autumn ---------- */
 sheet('list-tls', 'On the list: TLS for the wire',
   'Three drawings. First, two designs: in design A a TLS tunnel with a padlock runs between the remote layers of client and server; in design B a dashed line stands for a login plugin with a new encryption interface. Second, three plaques with what three developers answered. Third, the current state: a pull request that is open.',
-  'The longest thread of late 2026 on firebird-devel began on 3 December, when David Keith proposed standard TLS for the wire protocol, reopening an idea turned down in 2013. His reason: rules such as FIPS 140-3 ask for certified, standard cryptography. He offered two designs. Design A puts TLS inside the remote layer, with new settings. Design B is a login plugin plus a new, framed wire-encryption interface. Mark Rotteveel and Alex Peshkoff both leaned to A, with conditions about the OpenSSL licence and about loading the libraries at run time. Adriano dos Santos Fernandes argued for making the remote layer itself a plugin. A pull request for design A, #9442, was opened on 10 December 2026 and is still open. The thread had 21 messages by 11 December; this book could not read its last messages, and saw no decision.',
+  'The longest thread of the autumn on firebird-devel began on 3 December, when David Keith proposed standard TLS for the wire protocol, reopening an idea turned down in 2013. His reason: rules such as FIPS 140-3 ask for certified, standard cryptography. He offered two designs. Design A puts TLS inside the remote layer, with new settings. Design B is a login plugin plus a new, framed wire-encryption interface. Mark Rotteveel and Alex Peshkoff both leaned to A, with conditions about the OpenSSL licence and about loading the libraries at run time. Adriano dos Santos Fernandes argued for making the remote layer itself a plugin. Jim Starkey noted that an SRP login needs one round trip where TLS needs three; others answered that connection pools exist for that. Dimitry Sibiryakov held that a wire-encryption plugin with an approved cipher would do. On 11 December David Keith announced pull request #9442 for design A: a setting named Tls, disabled by default, with OpenSSL 3 loaded at run time. No reply followed in the thread’s 21 messages, and nothing was decided.',
   ['tTls', 'p9442'], [
     [330, s => {
       s.cap('Proposal: TLS for the wire protocol').meta('Started 3 December 2026 by David Keith · 21 messages by 11 December');
@@ -396,12 +515,12 @@ sheet('list-tls', 'On the list: TLS for the wire',
       s.cap('What three developers answered');
       s.box(20, 62, 590, 62, '#4a7a9a', 'Mark Rotteveel', 'Prefers design A; raises the OpenSSL licence; for Firebird 6 or a 5.5.', { size: 20, ss: 17 }).box(20, 134, 590, 62, '#5f8a6a', 'Alex Peshkoff', 'Accepts A if the TLS libraries are loaded at run time, not linked in.', { size: 20, ss: 17 }).box(20, 206, 590, 62, '#8a5a40', 'Adriano dos Santos Fernandes', 'Would rather make the whole remote layer a plugin.', { size: 20, ss: 17 });
     }],
-    [200, s => s.cap('Where it stands').para(24, 84, 'A pull request for design A, #9442, was opened on 10 December 2026. It is not merged. No decision was visible on the list by 11 December.', 440, 19).pill(606, 150, 'open pull request', C.review).bird(606, 28, .44, 'down', 1)],
+    [200, s => s.cap('Where it stands').para(24, 84, 'Pull request #9442 for design A was announced on 11 December 2026: a setting named Tls, off by default. No reply followed. It is not merged.', 440, 19).pill(606, 150, 'open pull request', C.review).bird(606, 28, .44, 'down', 1)],
   ]);
 
 sheet('list-gbak', 'On the list: gbak and a 5.5',
   'Three drawings. First, two routes from gbak to the records: the normal one through the API and compiled statements, and a fast one that goes straight to the records. Second, two branch lines, master and 5.0, with dashed arrows carrying features down to a dashed circle marked 5.5 with a question mark. Third, a note on the next point releases.',
-  'On 22 August 2026 Adriano dos Santos Fernandes described a gbak mode that runs inside the Services Manager and moves records through the engine’s inner layer, skipping the per-record statement machinery. In his test on one table of 10 million rows without indexes, backup took 64 percent less time and restore 37 percent less. Others asked for baselines and pointed out that the overhead he bypassed affects every application. The work was merged on 28 September 2026 as the optional FAST_PATH mode. On 21 November F. D. Castel proposed a Firebird 5.5 carrying ten finished 6.0 features; Mark Rotteveel replied that they were not important enough for that, and nothing was decided. On 2 November Dmitry Yemanov said the next point releases, 3.0.15, 4.0.8 and 5.0.5, might come earlier than the roadmap says, as one batch, because security advisories are pending.',
+  'On 22 August 2026 Adriano dos Santos Fernandes described a gbak mode that runs inside the Services Manager and moves records through the engine’s inner layer, skipping the per-record statement machinery. In his test on one table of 10 million rows without indexes, backup took 64 percent less time and restore 37 percent less. Others asked for baselines and pointed out that the overhead he bypassed affects every application. The work was merged on 28 September 2026 as the optional FAST_PATH mode; asked on 21 November, its author said he does not intend to backport it to Firebird 5. On 21 November F. D. Castel proposed a Firebird 5.5 carrying ten finished 6.0 features; Mark Rotteveel replied that they were not important enough for that, and nothing was decided. On 2 November Dmitry Yemanov said the next point releases, 3.0.15, 4.0.8 and 5.0.5, might come earlier than the roadmap says, as one batch, because security advisories are pending.',
   ['tGbak', 'p9155', 'fast', 't55', 't3015', 'rel'], [
     [300, s => {
       s.cap('A faster path for gbak').meta('Started 22 August 2026 by Adriano dos Santos Fernandes · 9 messages');
@@ -434,8 +553,8 @@ sheet('list-engine', 'On the list: snapshots and schemas',
   ]);
 
 sheet('list-security', 'On the list: security',
-  'Three drawings. First, a security advisory form with the fields Affected and Patched, and arrows to four branch labels: 3.0, 4.0, 5.0 and master. Second, a note about an opt-in vulnerability scanner. Third, a note on which threads this book read, with the phoenix beside it.',
-  'Security shaped the end of the year. From 9 to 11 December 2026 Alex Peshkoff and Dmitry Yemanov discussed how draft security advisories should be filled in: which versions are affected, and which are patched. They agreed that fixes already merged should be carried to the stable branches and listed; for fixes not merged yet, the question stayed open. On 13 October Marius Popa pointed the list to an opt-in vulnerability scanning service for open-source projects. Firebird has not been scanned, because maintainers must sign up; Mark Rotteveel answered that it could be useful if the core developers agree, and that one of them should make the request. A note on coverage: these four pages draw on the 23 most recent threads, from 15 October to 11 December 2026. Earlier threads of the year were not read.',
+  'Three drawings. First, a security advisory form with the fields Affected and Patched, and arrows to four branch labels: 3.0, 4.0, 5.0 and master. Second, a note about an opt-in vulnerability scanner. Third, a note on how many threads this book read, with the phoenix beside it.',
+  'Security shaped the end of the year. From 9 to 11 December 2026 Alex Peshkoff and Dmitry Yemanov discussed how draft security advisories should be filled in: which versions are affected, and which are patched. They agreed that fixes already merged should be carried to the stable branches and listed; for fixes not merged yet, the question stayed open. On 13 October Marius Popa pointed the list to an opt-in vulnerability scanning service for open-source projects. Firebird has not been scanned, because maintainers must sign up; Mark Rotteveel answered that it could be useful if the core developers agree, and that one of them should make the request. A note on coverage: the list had 141 threads active in 2026, up to 11 December. The ten list pages of this book retell 51 of them, the design discussions. Most of the others are bug reports from testing Firebird 6 snapshots, usually answered with a fix within days.',
   ['tAdv', 'tOss', 't3015', 'list'], [
     [290, s => {
       s.cap('Fields in security advisories').meta('Started 9 December 2026 by Alex Peshkoff · 4 messages');
@@ -446,7 +565,7 @@ sheet('list-security', 'On the list: security',
       s.pill(606, 250, 'partly agreed', C.review);
     }],
     [240, s => s.cap('An opt-in vulnerability scanner').meta('Started 13 October 2026 by Marius Popa · 5 messages').para(24, 108, 'A pointer to a scanning service that open-source projects can sign up for. Firebird has not been scanned: the maintainers must opt in. The reply: useful if the core developers agree, and one of them should send the request.', 580, 19).pill(606, 196, 'open', C.review)],
-    [280, s => s.cap('What this book read').para(24, 84, 'The 23 most recent threads on firebird-devel, from 15 October to 11 December 2026. Earlier threads were not read. Long threads were only partly readable, so a last word may be missing.', 400, 19).bird(456, 64, .7, 'hold')],
+    [280, s => s.cap('What this book read').para(24, 84, 'The list had 141 threads active in 2026, up to 11 December. This book retells 51: the design discussions. Most of the rest are bug reports from testing Firebird 6 snapshots, usually fixed within days.', 400, 19).bird(456, 64, .7, 'hold')],
   ]);
 
 sheet('glance', 'At a glance',
