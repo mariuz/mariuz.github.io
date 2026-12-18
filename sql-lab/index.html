@@ -23,10 +23,17 @@
 <p><span id="count"></span> small checks. Each is one statement written the way the ISO SQL standard (SQL:2016 and SQL:2023) writes it, run unchanged on both databases. “Works” means the statement was accepted and, where a result is expected, the result was right. “Refused” means the database gave an error; open the message to read it. These checks were written for this page. They are not an official conformance suite, and they cover only a small part of the standard.</p>
 <div class="row"><button id="run-checks">Run the checks</button></div>
 <div id="summary"></div>
+<div id="chart"></div>
 <table>
 <thead><tr><th>Feature</th><th>Check</th><th class="firebird">Firebird</th><th class="postgres">PostgreSQL</th></tr></thead>
 <tbody id="checks"></tbody>
 </table>
+
+<h2>Try your own SQL</h2>
+<p>One statement, sent as it is to both databases. The tables of the checks are there to query: <code>one</code> (a single row), <code>nums</code> (n, grp) and <code>gaps</code> (i, v), and whatever the checks or you have created since. Ctrl+Enter runs it.</p>
+<textarea id="sql" spellcheck="false">SELECT grp, COUNT(*) AS how_many, SUM(n) AS total FROM nums GROUP BY grp ORDER BY grp</textarea>
+<div class="row"><button id="run-sql">Run on both</button><select id="samples"></select></div>
+<div class="outs"><div><h3 class="firebird">Firebird</h3><div id="out-firebird" class="dim">no query yet</div></div><div><h3 class="postgres">PostgreSQL</h3><div id="out-postgres" class="dim">no query yet</div></div></div>
 
 <h2>A small speed test</h2>
 <p>A bank in the style of TPC-B, with one branch, ten tellers and a table of accounts. The test loads the accounts, then runs transactions of five statements each (change an account, read it back, change a teller, change the branch, write a history row), then reads accounts by primary key, then scans the whole table. Both databases get the same statements in the same order, in memory.</p>
@@ -34,7 +41,7 @@
 <div class="row"><label>Size <select id="size"><option value="small">small: 1,000 accounts, 200 transactions</option><option value="medium" selected>medium: 5,000 accounts, 1,000 transactions</option><option value="large">large: 20,000 accounts, 3,000 transactions</option></select></label><button id="run-bench">Run the speed test</button><span id="bench-status" class="dim"></span></div>
 <div id="bench"></div>
 
-<p class="dim" style="margin-top:40px">The source of this page is in <a href="https://github.com/mariuz/mariuz.github.io/tree/master/sql-lab">the sql-lab folder</a>: the checks are in tests.js. firebird-wasm and PGlite are both under the Apache 2.0 licence.</p>
+<p class="dim" style="margin-top:40px">The source of this page is in <a href="https://github.com/mariuz/mariuz.github.io/tree/master/sql-lab">the sql-lab folder</a>: the checks are in tests.js and tests-more.js. firebird-wasm and PGlite are both under the Apache 2.0 licence.</p>
 </main>
 <script type="module" src="lab.js"></script>
 </body>

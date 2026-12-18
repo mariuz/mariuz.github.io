@@ -2,7 +2,10 @@
 //   run(sql, params)  -> { rows: [ {lowercase column: value} ], columns: [...] }
 //   tx(fn)            -> runs fn(run) in one transaction
 // SQL is written with ? for parameters; for PostgreSQL they become $1, $2 ...
+import { createPublication, createSubscription } from 'firebird-wasm/replication';
 import { openDatabase } from 'firebird-wasm/browser';
+
+export { createPublication, createSubscription };
 
 export const FB_VERSION = __FB_VERSION__, PG_VERSION = __PG_VERSION__;
 const PG_URL = `https://cdn.jsdelivr.net/npm/@electric-sql/pglite@${PG_VERSION}/dist/index.js`;
@@ -16,7 +19,7 @@ export async function openFirebird(name = 'lab') {
   const wrap = h => async (sql, params) => { const r = await h.query(sql, params || []); return { rows: lower(r.rows || []) }; };
   const run = wrap(db);
   const v = await run("SELECT rdb$get_context('SYSTEM', 'ENGINE_VERSION') AS v FROM rdb$database");
-  return { kind: 'firebird', label: 'Firebird', version: String(v.rows[0].v).trim(), pkg: 'firebird-wasm ' + FB_VERSION, run,
+  return { kind: 'firebird', label: 'Firebird', version: String(v.rows[0].v).trim(), pkg: 'firebird-wasm ' + FB_VERSION, run, direct: run,
     tx: fn => db.transaction(t => fn(wrap(t))), close: () => db.close(), raw: db };
 }
 
@@ -26,6 +29,6 @@ export async function openPostgres() {
   const wrap = h => async (sql, params) => { const r = await h.query(dollar(sql), params || []); return { rows: lower(r.rows || []) }; };
   const run = wrap(db);
   const v = await run('SHOW server_version');
-  return { kind: 'postgres', label: 'PostgreSQL', version: String(v.rows[0].server_version), pkg: 'PGlite ' + PG_VERSION, run,
+  return { kind: 'postgres', label: 'PostgreSQL', version: String(v.rows[0].server_version), pkg: 'PGlite ' + PG_VERSION, run, direct: async sql => ({ rows: (await db.query(sql)).rows || [] }),
     tx: fn => db.transaction(t => fn(wrap(t))), close: () => db.close(), raw: db };
 }

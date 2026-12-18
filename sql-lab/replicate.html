@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL lab: replicating between Firebird and PostgreSQL in your browser</title>
-<meta name="description" content="A table in Firebird (firebird-wasm) and the same table in PostgreSQL (PGlite), both in this browser tab, kept in step by copying logged changes in either direction.">
+<meta name="description" content="A table in Firebird (firebird-wasm) and the same table in PostgreSQL (PGlite), both in this browser tab, kept in step with the publication and subscription feature of firebird-wasm.">
 <link rel="stylesheet" href="lab.css">
 <style>body.busy button{opacity:.6}</style>
 </head>
@@ -13,16 +13,17 @@
 <nav><a href="./">SQL lab: checks and speed test</a><a href="../firebird-vs-postgresql/">The book</a><a href="../">mariuz.github.io</a></nav>
 <h1>Replication, one way or both</h1>
 <p class="lead">The same table in Firebird and in PostgreSQL, both running in this browser tab. Change rows on either side, then copy the changes across.</p>
-<p>How it works: in each database a trigger writes every insert, update and delete on <code>notes</code> into a table <code>changes</code>. A copy button reads those change rows from one database, applies them to the other with the standard’s <code>MERGE</code> (or a <code>DELETE</code>), and clears them. The triggers are written in each database’s own language; the statements that move the data are the same for both.</p>
-<p class="note">This is a demonstration of change capture with triggers, written for this page. It is not the replication built into Firebird or PostgreSQL, and not the sync feature of either WebAssembly project. If the same row is changed on both sides before copying, the side copied last wins.</p>
+<p>How it works. The Firebird side uses the replication feature of firebird-wasm: a <em>publication</em> on the table <code>notes</code>, which installs change-capture triggers and keeps a journal with a sequence number (LSN) for every change, and a <em>subscription</em>, which pulls changes from a source, applies them and remembers how far it got. PGlite has no replication that runs inside a browser, so on the PostgreSQL side this page adds the same two parts by hand: a trigger that writes a journal table, and a watermark. Firebird subscribes to that journal as if PostgreSQL were another Firebird; PostgreSQL applies Firebird’s journal with the standard’s <code>MERGE</code>.</p>
+<p class="note">Changes are not copied back to where they came from: Firebird’s triggers stay quiet while its subscription applies, and PostgreSQL’s trigger does the same. If the same row is changed on both sides before a sync, the change that arrives last wins. This page is a demonstration, not a tested replication setup.</p>
 
 <div class="row">
-  <button id="copy-firebird">Copy Firebird → PostgreSQL</button>
-  <button id="copy-postgres">Copy PostgreSQL → Firebird</button>
-  <button id="copy-both">Copy both ways</button>
-  <label><input type="checkbox" id="auto"> copy after every change</label>
+  <button id="copy-firebird">Sync Firebird → PostgreSQL</button>
+  <button id="copy-postgres">Sync PostgreSQL → Firebird</button>
+  <button id="copy-both">Sync both ways</button>
+  <label><input type="checkbox" id="auto"> continuous sync, once a second</label>
   <span id="state"></span>
 </div>
+<p class="dim" id="marks"></p>
 
 <div class="cols">
   <div class="panel">
@@ -30,20 +31,20 @@
     <p id="eng-firebird" class="dim">waiting</p>
     <table><thead><tr><th>id</th><th>title</th><th>qty</th><th></th></tr></thead><tbody id="rows-firebird"></tbody></table>
     <div class="row"><input type="text" id="title-firebird" placeholder="a new note" style="width:12em"><input type="number" id="qty-firebird" value="1"><button id="add-firebird">Add in Firebird</button></div>
-    <p class="dim">Changes waiting to be copied</p><div class="log" id="pending-firebird"></div>
+    <p class="dim">Journal entries PostgreSQL has not taken yet</p><div class="log" id="pending-firebird"></div>
   </div>
   <div class="panel">
     <h3 class="postgres">PostgreSQL</h3>
     <p id="eng-postgres" class="dim">waiting</p>
     <table><thead><tr><th>id</th><th>title</th><th>qty</th><th></th></tr></thead><tbody id="rows-postgres"></tbody></table>
     <div class="row"><input type="text" id="title-postgres" placeholder="a new note" style="width:12em"><input type="number" id="qty-postgres" value="1"><button id="add-postgres">Add in PostgreSQL</button></div>
-    <p class="dim">Changes waiting to be copied</p><div class="log" id="pending-postgres"></div>
+    <p class="dim">Journal entries Firebird has not taken yet</p><div class="log" id="pending-postgres"></div>
   </div>
 </div>
 
 <h2>What happened</h2>
 <div class="log" id="log"></div>
-<div class="row"><button id="many">Write 200 rows in Firebird and copy them</button></div>
+<div class="row"><button id="many">Write 200 rows in Firebird and sync them</button></div>
 <p class="dim">New rows get odd ids in Firebird and even ids in PostgreSQL, so rows created on both sides at once never collide. The source is in <a href="https://github.com/mariuz/mariuz.github.io/tree/master/sql-lab">the sql-lab folder</a>: replicate.js.</p>
 </main>
 <script type="module" src="replicate.js"></script>

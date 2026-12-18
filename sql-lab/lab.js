@@ -1,7 +1,13 @@
 // The page logic of the SQL lab: opens both engines, runs the checks of tests.js on each, and runs
 // a small transaction benchmark. Everything happens in this browser tab; nothing is sent anywhere.
 import { openFirebird, openPostgres } from './engines.js';
-import { tests, common } from './tests.js';
+import { tests as first, common } from './tests.js';
+import { more } from './tests-more.js';
+import { chart, setupQuery } from './extras.js';
+
+// All checks, grouped by area in this order.
+const AREAS = ['Core SQL', 'Data types', 'Tables and schemas', 'Queries', 'Grouping and aggregates', 'Changing data', 'Stored code', 'SQL/JSON', 'Newest parts'];
+const tests = AREAS.flatMap(a => [...first, ...more].filter(t => t.area === a));
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -12,7 +18,7 @@ async function engine(kind) {
   if (!engines[kind]) {
     const cell = $('eng-' + kind); cell.textContent = 'loading…';
     const t = performance.now();
-    engines[kind] = OPEN[kind]().then(e => { cell.innerHTML = `<strong>${esc(e.label)} ${esc(e.version)}</strong><br><span class="dim">${esc(e.pkg)} · ready in ${Math.round(performance.now() - t)} ms</span>`; return e; },
+    engines[kind] = OPEN[kind]().then(async e => { for (const s of common) await e.run(s); cell.innerHTML = `<strong>${esc(e.label)} ${esc(e.version)}</strong><br><span class="dim">${esc(e.pkg)} · ready in ${Math.round(performance.now() - t)} ms</span>`; return e; },
       x => { cell.innerHTML = `<span class="bad">could not start: ${esc(x.message || x)}</span>`; delete engines[kind]; throw x; });
   }
   return engines[kind];
@@ -39,7 +45,8 @@ async function check(e, t) {
   try {
     if (t.tx) await e.tx(async run => { for (const s of t.sql) rows = (await run(s)).rows; });
     else rows = (await e.run(t.sql)).rows;
-  } catch (x) { return done('no', short(x)); }
+  } catch (x) { return t.mustFail ? done('yes', 'refused, as it should be: ' + short(x)) : done('no', short(x)); }
+  if (t.mustFail) return done('diff', 'the statement was accepted, but the rule should have refused it');
   if (!t.expect) return done('yes', 'accepted');
   return matches(rows, t.expect) ? done('yes', show(rows)) : done('diff', 'returned\n' + show(rows) + '\nexpected\n' + t.expect.map(r => r.map(v => v === null ? 'NULL' : v).join(' | ')).join('\n'));
 }
@@ -66,15 +73,15 @@ async function runChecks() {
     let e; try { e = await engine(kind); } catch { continue; }
     // A fresh database for each run, so the checks can create their tables again.
     await e.close(); delete engines[kind]; e = await engine(kind);
-    for (const s of common) await e.run(s);
-    tally[kind] = { yes: 0, no: 0, diff: 0, broken: 0, label: `${e.label} ${e.version}` };
+    tally[kind] = { yes: 0, no: 0, diff: 0, broken: 0, label: `${e.label} ${e.version}`, areas: Object.fromEntries(AREAS.map(a => [a, { yes: 0, no: 0, diff: 0, broken: 0 }])) };
     for (let i = 0; i < tests.length; i++) {
       $(`r-${kind}-${i}`).innerHTML = '<span class="dim">running…</span>';
-      const r = await check(e, tests[i]); tally[kind][r.status]++; cell(kind, i, r);
+      const r = await check(e, tests[i]); tally[kind][r.status]++; tally[kind].areas[tests[i].area][r.status]++; cell(kind, i, r);
     }
   }
   $('summary').innerHTML = '<table class="plain"><tr><th></th><th>works</th><th>refused</th><th>different result</th><th>could not prepare</th></tr>' +
     Object.values(tally).map(t => `<tr><th>${esc(t.label)}</th><td>${t.yes}</td><td>${t.no}</td><td>${t.diff}</td><td>${t.broken}</td></tr>`).join('') + `</table><p class="dim">${tests.length} checks. A count is not a score: the checks are not equally important, and a refused statement often has a non-standard equivalent.</p>`;
+  chart(tally, KINDS, AREAS);
   $('run-checks').disabled = false;
 }
 
@@ -128,6 +135,7 @@ async function runBench() {
   $('run-bench').disabled = false;
 }
 
+setupQuery(KINDS, engine, short);
 drawChecks();
 $('run-checks').onclick = runChecks;
 $('run-bench').onclick = runBench;
