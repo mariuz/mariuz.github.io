@@ -28,6 +28,11 @@ const SRC = {
   mPhp: ['php-firebird releases (GitHub)', 'https://github.com/FirebirdSQL/php-firebird/releases'],
   mFdb: ['FDB release history (PyPI)', 'https://pypi.org/project/fdb/#history'],
   mPy: ['firebird-driver release history (PyPI)', 'https://pypi.org/project/firebird-driver/#history'],
+  mGo: ['firebirdsql for Go, tags (GitHub)', 'https://github.com/nakagami/firebirdsql/tags'],
+  mFbx: ['fbx, the Go driver of the Firebird project (GitHub)', 'https://github.com/FirebirdSQL/fbx'],
+  mNode: ['node-firebird versions (npm)', 'https://www.npmjs.com/package/node-firebird?activeTab=versions'],
+  mNodeN: ['node-firebird-drivers (GitHub)', 'https://github.com/asfernandes/node-firebird-drivers'],
+  mRust: ['rsfbclient versions (crates.io)', 'https://crates.io/crates/rsfbclient/versions'],
   fb4: ['Firebird 4.0 is released (firebirdsql.org)', 'https://firebirdsql.org/en/news/firebird-4-0-is-released/'],
   rn5: ['Firebird 5.0 release notes', 'https://www.firebirdsql.org/file/documentation/release_notes/html/en/5_0/rlsnotes50.html'],
   gh: ['Firebird releases (GitHub)', 'https://github.com/FirebirdSQL/firebird/releases'],
@@ -61,7 +66,7 @@ const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt
 /* ---------- cover ---------- */
 page('cover', '42 Years of Firebird',
   'Cover: a red and gold phoenix stands on a hill at sunrise, wings raised, beside a cracked eggshell; a winding path leads back to a small house in the woods.',
-  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About fourteen minutes to read.', [],
+  'An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About fifteen minutes to read.', [],
   () => {
     const rays = Array.from({ length: 13 }, (_, i) => { const a = Math.PI + i * Math.PI / 12; return `<path d="M350 640L${350 + Math.cos(a - .05) * 620} ${640 + Math.sin(a - .05) * 620}L${350 + Math.cos(a + .05) * 620} ${640 + Math.sin(a + .05) * 620}Z" fill="#ffd27a" opacity=".38"/>`; }).join('');
     return `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 560, 420, 260, '#ffc46b', .75) + rays + el(350, 640, 178, 178, '#ffd15c', '') +
@@ -488,6 +493,31 @@ page('driver-milestones-2', 'Driver milestones: ODBC, PHP, Python',
     return P(X, 92, W, 270, '#e9f1ec', () => [wash(330, 150, 300, 100, '#bcd9cf', .6) + lane(odbc, 78, 34, '#4f7d6a'), cap(12, 12, 'ODBC') + laneT(odbc, 78, 34)]) +
       P(X, 374, W, 246, '#ece6f2', () => [wash(330, 130, 300, 90, '#cfc3e6', .6) + lane(php, 78, 34, '#7a6a9a'), cap(12, 12, 'PHP') + laneT(php, 78, 34)]) +
       P(X, 632, W, 294, '#fdf0d8', () => [wash(330, 160, 300, 110, '#ffd98a', .6) + lane(py, 76, 32, '#c9962c'), cap(12, 12, 'Python') + laneT(py, 76, 32)]);
+  });
+
+page('driver-milestones-3', 'Driver milestones: Go, Node.js, Rust',
+  'Three dated lists. Go: the firebirdsql repository in 2013, its 0.9.0 tag in 2020, fbx 0.1 in December 2025 and fbx joining the Firebird project in October 2026. Node.js: node-firebird on npm in 2012, the native driver family from 2017, node-firebird 1.0 in 2021 and 2.0 in 2026, and a pure wire driver in May 2026. Rust: rsfbclient from April 2020 to version 0.30.0 in November 2026.',
+  'The younger languages got their drivers from the community. For Go, firebirdsql began in August 2013 and tagged 0.9.0 in July 2020; a second driver, fbx, tagged 0.1 in December 2025 and joined the Firebird project in October 2026. For Node.js, node-firebird appeared on npm in May 2012 and reached 1.0 in November 2021 and 2.0 in February 2026; the node-firebird-drivers family began in March 2017, reached 1.0 in August 2019 and gained a pure wire driver in May 2026. For Rust, rsfbclient began in April 2020, published 0.1.0 that July, and reached 0.30.0 in November 2026.',
+  ['mGo', 'mFbx', 'mNode', 'mNodeN', 'mRust'], () => {
+    const go = [['August 2013', 'firebirdsql: the repository begins'], ['July 2020', 'firebirdsql 0.9.0, its first tag'], ['December 2025', 'fbx 0.1, a second Go driver'], ['October 2026', 'fbx joins the Firebird project'], ['November 2026', 'fbx 0.8.0'], ['December 2026', 'firebirdsql 0.9.25']];
+    const node = [['May 2012', 'node-firebird 0.0.1 on npm'], ['March 2017', 'node-firebird-driver-native, first alpha'], ['August 2019', 'node-firebird-driver-native 1.0'], ['November 2021', 'node-firebird 1.0'], ['December 2022', 'node-firebird-driver-native 3.0'], ['February 2026', 'node-firebird 2.0'], ['May 2026', 'node-firebird-driver-wire, first beta'], ['December 2026', 'node-firebird 2.28']];
+    const rust = [['April 2020', 'rsfbclient: the repository begins'], ['June 2020', 'rsfbclient 0.0.1 on crates.io'], ['July 2020', 'rsfbclient 0.1.0'], ['January 2024', 'rsfbclient 0.24.0'], ['July 2026', 'rsfbclient 0.27.0'], ['November 2026', 'rsfbclient 0.30.0']];
+    return P(X, 92, W, 258, '#dfeef0', () => [wash(330, 140, 300, 100, '#b7dbe0', .6) + lane(go, 76, 32, '#4a9aa8'), cap(12, 12, 'Go') + laneT(go, 76, 32)]) +
+      P(X, 362, W, 306, '#e6efe0', () => [wash(330, 160, 300, 120, '#c3dcb4', .6) + lane(node, 76, 30, '#5f8a4a'), cap(12, 12, 'Node.js') + laneT(node, 76, 30)]) +
+      P(X, 680, W, 246, '#f3e3d8', () => [wash(330, 130, 300, 90, '#e6c3ac', .6) + lane(rust, 76, 30, '#b5602c'), cap(12, 12, 'Rust') + laneT(rust, 76, 30)]);
+  });
+
+page('on-github', 'Arriving on GitHub',
+  'A chart from 2012 to 2026 with one row for each of twelve repositories and a dot in the year it was created on GitHub: node-firebird in 2012, firebirdsql for Go in 2013, Jaybird in 2015, the Firebird engine in 2016, the .NET provider, ODBC driver and FDB in 2017, node-firebird-drivers in 2018, the PHP driver in 2019, rsfbclient and firebird-driver in 2020, and fbx in the Firebird organisation in 2026.',
+  'Put side by side, the repositories show how the project gathered on GitHub. Two community drivers were there first: node-firebird in 2012 and firebirdsql for Go in 2013. Jaybird came in 2015, the engine itself in March 2016, and the .NET provider, the ODBC driver and FDB for Python in 2017. The PHP driver followed in 2019, the Rust driver and the new Python driver in 2020. The newest arrival is fbx, the Go driver, in the Firebird organisation since October 2026.',
+  ['org', 'repo', 'mJay', 'mNode'], () => {
+    const rows = [['node-firebird', 2012.37, '#5f8a4a'], ['firebirdsql (Go)', 2013.65, '#4a9aa8'], ['Jaybird', 2015.31, '#c9502c'], ['Firebird engine', 2016.2, '#f26a2e'], ['.NET provider', 2017.65, '#4a6fa5'], ['ODBC driver', 2017.8, '#4f7d6a'], ['FDB (Python)', 2017.77, '#c9962c'], ['node-firebird-drivers', 2018.44, '#3f7a5a'], ['PHP driver', 2019.83, '#7a6a9a'], ['rsfbclient (Rust)', 2020.33, '#b5602c'], ['firebird-driver (Python)', 2020.33, '#c9962c'], ['fbx (Go)', 2026.8, '#4a9aa8']];
+    const x = y => 236 + (y - 2012) * 23.2, yy = i => 112 + i * 54;
+    const years = [2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026];
+    return P(X, 92, W, 834, '#f4efe2', () => [
+      wash(330, 420, 300, 330, '#e6dcc0', .6) + shadow(315, 800, 280, 7) + R(22, 62, 586, 736, '#fffdf4', 3) + years.map(y => line(`M${x(y)} 84V744`, 1, '#d8ccb0')).join('') +
+        rows.map(([, y, c], i) => line(`M40 ${yy(i) + 22}H590`, 1.2, '#cfc3a8') + line(`M${x(y)} ${yy(i)}H${x(2026.96)}`, 7, c) + `<circle cx="${x(y)}" cy="${yy(i)}" r="10" fill="${c}" stroke="#2a211c" stroke-width="2.2"/>`).join(''),
+      cap(12, 12, 'The year each repository was created on GitHub.') + rows.map(([n], i) => T(40, yy(i) + 6, n, 18)).join('') + years.map(y => T(x(y), 774, String(y), 16, { ...A, c: '#6b5a50' })).join('')]);
   });
 
 page('kubernetes', 'Firebird in the cluster',
