@@ -7,7 +7,7 @@ const meta = {
   dir: 'firebird-drivers-2026', title: 'Firebird Drivers 2026: What Changed This Year', short: 'Firebird Drivers 2026',
   h1: 'Firebird Drivers 2026: what changed this year',
   desc: 'An illustrated tour of the Firebird database drivers in 2026: the official Java, .NET, Python, PHP and ODBC drivers, and community drivers for Node.js, Rust, Perl, Go, C++, Laravel, Ruby, Delphi and Pascal, with what changed in each.',
-  social: [0, 2, 7],
+  social: [0, 2, 7],  // cover, Java, Node.js
 };
 const GH = (r, t) => [t, `https://github.com/${r}/releases`];
 const SRC = {
@@ -73,7 +73,7 @@ const driver = (slug, ttl, o) => page(slug, ttl, o.alt, o.text, o.src, () => {
 /* ---------- cover ---------- */
 page('cover', 'Firebird Drivers 2026',
   'Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The phoenix stands on top.',
-  'What changed in the Firebird drivers during 2026: the five official ones, and the community drivers around them. About seven minutes to read.', [],
+  'What changed in the Firebird drivers during 2026: the five official ones, and the community drivers around them. About eight minutes to read.', [],
   () => {
     const L = [['Java', '#b5602c'], ['.NET', '#6a5a9a'], ['Python', '#4a7a9a'], ['PHP', '#7a7aa8'], ['ODBC', '#5f8a6a'], ['Node.js', '#5f8a4a'], ['Rust', '#8a5a40'], ['Perl', '#4a6a8a'], ['Go', '#4a9aa8'], ['C++', '#3f5f8a'], ['Laravel', '#b5413a'], ['Ruby', '#a83a3a'], ['Delphi', '#c0452c']];
     const pos = L.map((_, i) => i < 5 ? [94 + i * 128, 742] : i < 10 ? [94 + (i - 5) * 128, 826] : [222 + (i - 10) * 128, 910]);
@@ -151,11 +151,11 @@ driver('nodejs', 'Node.js: node-firebird', {
 });
 
 driver('rust', 'Rust: rsfbclient', {
-  lang: 'Rust', name: 'rsfbclient', latest: '0.30.0 · 30 November 2026', color: '#8a5a40', wing: 'hold',
-  changes: ['The pure-Rust client fetches rows in batches', 'Works with wire encryption switched off', 'TCP_NODELAY for quicker round trips', 'Prefers Srp256 when logging in', 'Pipelined BLOB reads and inline BLOBs', 'Diesel updated to 2.3', 'Fixed: long SQL statements were cut short'],
+  lang: 'Rust', name: 'rsfbclient, native or pure Rust', latest: '0.30.0 · 30 November 2026', color: '#8a5a40', wing: 'hold',
+  changes: ['Pure-Rust client: several rows per round trip', 'Protocol 19 inline BLOBs; pipelined reads, 64 KiB segments', 'Prefers Srp256; fixed Srp hashes with leading zeroes', 'Works with WireCrypt=Disabled; ARC4 survives retries', 'TCP_NODELAY, and events in the pure-Rust client', 'INT128, DECFLOAT, time zones and ARRAY slices', 'Diesel 2.3; long SQL is no longer cut short'],
   rel: [['7-3', '0.27'], ['8-23', '0.28'], ['9-30', '0.29'], ['11-30', '0.30']],
-  alt: 'The Firebird database connected to a plaque reading Rust, rsfbclient, with a teal community seal. A list of seven changes. A year line with four releases from July to November.',
-  text: 'rsfbclient made four releases in the second half of 2026, most of them about speed over the network. The pure-Rust client now fetches several rows per round trip, turns on TCP_NODELAY, reads BLOBs in a pipeline and uses the inline BLOBs of protocol 19. It also works with wire encryption disabled and prefers Srp256. Version 0.30.0, on 30 November, updated Diesel to 2.3 and fixed long SQL statements being cut short.',
+  alt: 'The Firebird database connected to a plaque reading Rust, rsfbclient, with a teal community seal. A list of seven changes, most about the wire protocol. A year line with four releases from July to November.',
+  text: 'rsfbclient has two backends: one uses the official client library, the other is pure Rust and speaks the wire protocol itself. Most of 2026 went into the second. Version 0.27 fetches several rows per round trip. Version 0.28 works with WireCrypt=Disabled, turns on TCP_NODELAY and adds events. Version 0.29 prefers Srp256 and adds INT128. Version 0.30.0, on 30 November, reads BLOBs in a pipeline with 64 KiB segments, uses the inline BLOBs of protocol 19, fixes Srp login for hashes with leading zeroes, keeps the ARC4 cipher state across retries, reads DECFLOAT, time zones and ARRAY slices, updates Diesel to 2.3 and stops cutting long SQL statements short.',
   src: ['rust'],
 });
 
@@ -206,18 +206,42 @@ driver('pascal', 'Delphi and Pascal', {
   src: ['fib', 'ibx', 'fbintf', 'fpc', 'zeos'],
 });
 
-page('wire', 'Go, Python, Elixir, Lisp',
-  'The Firebird database with four cables that plug straight into it, with no client library between. Four plaques: Go firebirdsql 0.9.25, Python pyfirebirdsql 1.5.1, Elixir firebirdex 0.3.16 and Common Lisp cl-firebird 1.0.0. A year line shows their releases from July to December.',
-  'Some drivers need no Firebird client library: they speak the server’s wire protocol themselves. firebirdsql for Go moved from 0.9.20 in September to 0.9.25 on 13 December. pyfirebirdsql, for Python, released 1.5.0 in October and 1.5.1 in November. firebirdex, for Elixir, reached 0.3.16 in September. cl-firebird, for Common Lisp, had its 1.0.0 on 31 July.',
-  ['go', 'pyfb', 'ex', 'lisp'], () => {
-    const L = [['Go', 'firebirdsql 0.9.25 · 13 December', '#4a9aa8'], ['Python', 'pyfirebirdsql 1.5.1 · 9 November', '#4a7a9a'], ['Elixir', 'firebirdex 0.3.16 · 4 September', '#6a4a8a'], ['Common Lisp', 'cl-firebird 1.0.0 · 31 July', '#8a4a5a']];
-    const [a, t] = timeline([['7-31', 'Lisp 1.0.0'], ['9-1'], ['9-4', 'Elixir 0.3.16'], ['10-25', 'Python 1.5.0'], ['11-9'], ['12-13', 'Go 0.9.25']]);
+driver('go', 'Go: firebirdsql', {
+  lang: 'Go', name: 'firebirdsql, pure Go', latest: '0.9.25 · 13 December 2026', color: '#4a9aa8', flip: 1, wing: 'up',
+  changes: ['Now speaks wire protocols 10 to 19: Firebird 2.5 to 5', 'Protocol 16: batch inserts through PrepareBatch', 'Protocol 18: scrollable cursors', 'Protocol 19: inline BLOBs, with a client cache', 'wire_crypt=required; choose ChaCha64, ChaCha or Arc4', 'A plugin list blocks downgrade to Legacy_Auth', 'Array columns; wire compression fixed for Firebird 3+'],
+  rel: [['5-17', '0.9.19'], ['9-1', '0.9.20'], ['9-17'], ['10-6', '0.9.22'], ['10-22'], ['11-28', '0.9.24'], ['12-13', '0.9.25']],
+  alt: 'The Firebird database connected to a plaque reading Go, firebirdsql, with a teal community seal. A list of seven changes about the wire protocol. A year line with seven releases from May to December.',
+  text: 'firebirdsql for Go is written in pure Go and speaks the Firebird wire protocol itself. Version 0.9.20, on 1 September, added protocols 16, 18 and 19: batch inserts, scrollable cursors and inline BLOBs with a client-side cache. The year also hardened the connection. wire_crypt gained a required mode that refuses any unencrypted handshake, the cipher can be chosen from ChaCha64, ChaCha and Arc4, and a list of allowed login plugins blocks a forced downgrade to Legacy_Auth. The driver never sends a plain password, and it checks every length the server sends. Array columns arrived in October, and 0.9.25, on 13 December, fixed wire compression on Firebird 3 and later.',
+  src: ['go'],
+});
+
+page('protocol', 'The wire protocol', 'A ladder of Firebird wire protocol versions, from 10 at the bottom to 20 at the top, each step labelled with the Firebird version and what it added. Markers show how far the pure drivers climb: Go and Rust to 19, Node.js to 20. Below, a note on what a login sends.',
+  'Drivers written in pure Go, Rust or JavaScript need no client library, so they must speak each protocol version themselves. Protocol 13 came with Firebird 3: SRP login, wire encryption and compression. Protocol 16 came with Firebird 4 and added batches. Protocol 18, in Firebird 5, added scrollable cursors, and 19, in Firebird 5.0.3, sends small BLOBs inline with the rows. Protocol 20 belongs to Firebird 6. This year the Go and Rust drivers reached 19, and node-firebird reached 20. With SRP the driver sends a proof and never the password; Legacy_Auth sends a weak hash, which is why the drivers now let you refuse it.',
+  ['go', 'rust', 'node'], () => {
+    const steps = [['20', 'Firebird 6', 'the Firebird 6 protocol'], ['19', 'Firebird 5.0.3', 'inline BLOBs'], ['18', 'Firebird 5', 'scrollable cursors'], ['16', 'Firebird 4', 'batches'], ['13', 'Firebird 3', 'SRP login, encryption, compression'], ['10', 'Firebird 2.5', 'legacy login, no encryption']];
+    const y = i => 96 + i * 76, reach = [['Node.js', 0, '#5f8a4a'], ['Go', 1, '#4a9aa8'], ['Rust', 1, '#8a5a40']];
+    return P(X, 92, W, 562, '#e6ebe0', () => [
+      wash(315, 280, 290, 220, '#c8d8c0') + line(`M70 ${y(0) - 30}V${y(5) + 34}M150 ${y(0) - 30}V${y(5) + 34}`, 7, '#7a5a3a') + steps.map((_, i) => line(`M70 ${y(i)}H150`, 6, '#9a7a4a') + line(`M150 ${y(i)}H436`, 1.4, '#9aa890')).join('') +
+      reach.map(([, i, c], k) => R(448, y(i) - 22 + (k === 2 ? 46 : 0), 166, 38, '#fbf4e3', 4) + R(448, y(i) - 22 + (k === 2 ? 46 : 0), 9, 38, c, 2)).join('') + shadow(530, 500, 40, 5) + at(474, 396, .6, bird({ wing: 'up' })),
+      cap(12, 12, 'Each Firebird version adds a step.') + steps.map(([n, v, t], i) => T(110, y(i) - 10, n, 27, A) + T(170, y(i) - 12, v, 22) + T(170, y(i) + 20, t, 17, { c: '#4a3a34' })).join('') +
+      reach.map(([n, i], k) => T(468, y(i) + 4 + (k === 2 ? 46 : 0), n + ' reaches ' + steps[i][0], 18)).join('')]) +
+      P(X, 666, W, 260, '#f4efe2', () => [
+        wash(315, 130, 290, 90, '#e6dcc0', .5) + shadow(315, 242, 280, 6) + R(22, 56, 586, 184, '#fffdf4', 2) + at(42, 92, .74, check('#4f8a5f')) + at(42, 138, .74, check('#4f8a5f')) + line('M46 180l14 14M60 180l-14 14', 4, '#b5413a'),
+        cap(12, 12, 'What a login puts on the wire') + T(72, 102, 'Srp256 and Srp: a proof, never the password', 21) + T(72, 148, 'Wire encryption: ChaCha64, ChaCha or the older Arc4', 21) + T(72, 194, 'Legacy_Auth: a weak hash. The drivers can now refuse it.', 21)]);
+  });
+
+page('wire', 'Python, Elixir, Lisp',
+  'The Firebird database with three cables that plug straight into it, with no client library between. Three plaques: Python pyfirebirdsql 1.5.1, Elixir firebirdex 0.3.16 and Common Lisp cl-firebird 1.0.0. A year line shows their releases from July to November.',
+  'Three more drivers speak the wire protocol themselves, all smaller than the Go and Rust ones. pyfirebirdsql, for Python, released 1.5.0 in October and 1.5.1 in November. firebirdex, for Elixir, reached 0.3.16 in September. cl-firebird, for Common Lisp, had its 1.0.0 on 31 July.',
+  ['pyfb', 'ex', 'lisp'], () => {
+    const L = [['Python', 'pyfirebirdsql 1.5.1 · 9 November', '#4a7a9a'], ['Elixir', 'firebirdex 0.3.16 · 4 September', '#6a4a8a'], ['Common Lisp', 'cl-firebird 1.0.0 · 31 July', '#8a4a5a']];
+    const [a, t] = timeline([['7-31', 'Lisp 1.0.0'], ['9-4', 'Elixir 0.3.16'], ['10-25', 'Python 1.5.0'], ['11-9', '1.5.1']]);
     return P(X, 92, W, 236, '#e3e6ea', () => [
-      wash(315, 130, 290, 80, '#c9d3dc') + p('M-10 196H640V250H-10Z', '#b3bfc9') + [70, 104, 138, 172].map((y, i) => line(`M312 ${100 + i * 22}C400 ${100 + i * 22} 380 ${y - 8} 470 ${y - 8}`, 5, '#4a3a34') + R(470, y - 18, 96, 20, L[i][2], 3)).join('') + at(200, 64, 1, db(118, 132, '#c9502c', 'Firebird', 21, '#fff')) + shadow(96, 198, 40, 5) + at(46, 96, .56, bird({ wing: 'down' })),
+      wash(315, 130, 290, 80, '#c9d3dc') + p('M-10 196H640V250H-10Z', '#b3bfc9') + [84, 124, 164].map((y, i) => line(`M312 ${110 + i * 22}C400 ${100 + i * 22} 380 ${y - 8} 470 ${y - 8}`, 5, '#4a3a34') + R(470, y - 18, 96, 20, L[i][2], 3)).join('') + at(200, 64, 1, db(118, 132, '#c9502c', 'Firebird', 21, '#fff')) + shadow(96, 198, 40, 5) + at(46, 96, .56, bird({ wing: 'down' })),
       cap(12, 12, 'No client library: they speak the wire protocol themselves.')]) +
       P(X, 340, W, 392, '#f4efe2', () => [
-        wash(315, 200, 290, 130, '#e6dcc0', .5) + L.map(([, , c], i) => shadow(315, 126 + i * 80, 270, 5) + R(40, 62 + i * 80, 550, 62, '#fbf4e3', 4) + R(40, 62 + i * 80, 11, 62, c, 2) + seal(548, 93 + i * 80, 0)).join(''),
-        cap(12, 12, 'Latest versions') + L.map(([l, v], i) => T(66, 90 + i * 80, l, 27) + T(66, 114 + i * 80, v, 19, { c: '#6b5a50' })).join('')]) +
+        wash(315, 200, 290, 130, '#e6dcc0', .5) + L.map(([, , c], i) => shadow(315, 126 + i * 100, 270, 5) + R(40, 62 + i * 100, 550, 62, '#fbf4e3', 4) + R(40, 62 + i * 100, 11, 62, c, 2) + seal(548, 93 + i * 100, 0)).join(''),
+        cap(12, 12, 'Latest versions') + L.map(([l, v], i) => T(66, 90 + i * 100, l, 27) + T(66, 114 + i * 100, v, 19, { c: '#6b5a50' })).join('')]) +
       P(X, 744, W, 182, '#e3e6ea', () => [wash(315, 100, 290, 50, '#c9d3dc') + a, cap(12, 12, 'Releases in 2026') + t]);
   });
 
