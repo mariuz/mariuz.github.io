@@ -6,7 +6,7 @@ const X = 35, W = 630, A = { a: 'middle' };
 const meta = {
   dir: 'firebird-drivers-2026', title: 'Firebird Drivers 2026: What Changed This Year', short: 'Firebird Drivers 2026',
   h1: 'Firebird Drivers 2026: what changed this year',
-  desc: 'An illustrated tour of the Firebird database drivers in 2026: the official Java, .NET, Python, PHP and ODBC drivers, and community drivers for Node.js, Rust, Perl, Go, C++ and Laravel, with what changed in each.',
+  desc: 'An illustrated tour of the Firebird database drivers in 2026: the official Java, .NET, Python, PHP and ODBC drivers, and community drivers for Node.js, Rust, Perl, Go, C++, Laravel, Ruby, Delphi and Pascal, with what changed in each.',
   social: [0, 2, 7],
 };
 const GH = (r, t) => [t, `https://github.com/${r}/releases`];
@@ -24,7 +24,17 @@ const SRC = {
   perl: GH('mariuz/perl-dbd-firebird', 'DBD::Firebird releases (GitHub)'),
   cpp: ['fb-cpp (GitHub)', 'https://github.com/asfernandes/fb-cpp'],
   cppdoc: ['fb-cpp documentation', 'https://asfernandes.github.io/fb-cpp'],
-  lara: GH('MrSpockDe/laravel-firebird', 'laravel-firebird releases (GitHub)'),
+  larao: GH('harrygulliford/laravel-firebird', 'laravel-firebird, the original (GitHub)'),
+  lara5: ['laravel-firebird5 (GitHub)', 'https://github.com/vkrapotkin/laravel-firebird5'],
+  rubyfb: ['fb, the Firebird extension for Ruby (GitHub)', 'https://github.com/rowland/fb'],
+  rubygem: ['fb on RubyGems', 'https://rubygems.org/gems/fb'],
+  rubyar: ['ActiveRecord Firebird adapter for Rails 7 (GitHub)', 'https://github.com/intelitechub/rubygem_firebird_active_record'],
+  fib: GH('madorin/fibplus', 'FIBPlus releases (GitHub)'),
+  ibx: GH('MWASoftware/ibx4lazarus', 'IBX for Lazarus releases (GitHub)'),
+  fbintf: GH('MWASoftware/fbintf', 'fbintf releases (GitHub)'),
+  fpc: ['Free Pascal 3.2.4 new features (wiki)', 'https://wiki.freepascal.org/FPC_New_Features_3.2.4'],
+  zeos: ['ZeosLib mirror (GitHub)', 'https://github.com/marsupilami79/zeoslib'],
+  lara: GH('MrSpockDe/laravel-firebird', 'laravel-firebird, the continuation (GitHub)'),
   laraann: ['Laravel Firebird driver v4.0.0-rc.1 announcement (firebird-general)', 'https://groups.google.com/g/firebird-general/c/IYHryqT2e3s'],
   go: ['firebirdsql for Go (GitHub)', 'https://github.com/nakagami/firebirdsql'],
   pyfb: ['pyfirebirdsql (GitHub)', 'https://github.com/nakagami/pyfirebirdsql'],
@@ -62,11 +72,11 @@ const driver = (slug, ttl, o) => page(slug, ttl, o.alt, o.text, o.src, () => {
 
 /* ---------- cover ---------- */
 page('cover', 'Firebird Drivers 2026',
-  'Cover: a Firebird database in the middle, with cables running out to eleven plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++ and Laravel. The phoenix stands on top.',
-  'What changed in the Firebird drivers during 2026: the five official ones, and the community drivers around them. About six minutes to read.', [],
+  'Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The phoenix stands on top.',
+  'What changed in the Firebird drivers during 2026: the five official ones, and the community drivers around them. About seven minutes to read.', [],
   () => {
-    const L = [['Java', '#b5602c'], ['.NET', '#6a5a9a'], ['Python', '#4a7a9a'], ['PHP', '#7a7aa8'], ['ODBC', '#5f8a6a'], ['Node.js', '#5f8a4a'], ['Rust', '#8a5a40'], ['Perl', '#4a6a8a'], ['Go', '#4a9aa8'], ['C++', '#3f5f8a'], ['Laravel', '#b5413a']];
-    const pos = L.map((_, i) => i < 4 ? [116 + i * 156, 742] : i < 8 ? [116 + (i - 4) * 156, 826] : [194 + (i - 8) * 156, 910]);
+    const L = [['Java', '#b5602c'], ['.NET', '#6a5a9a'], ['Python', '#4a7a9a'], ['PHP', '#7a7aa8'], ['ODBC', '#5f8a6a'], ['Node.js', '#5f8a4a'], ['Rust', '#8a5a40'], ['Perl', '#4a6a8a'], ['Go', '#4a9aa8'], ['C++', '#3f5f8a'], ['Laravel', '#b5413a'], ['Ruby', '#a83a3a'], ['Delphi', '#c0452c']];
+    const pos = L.map((_, i) => i < 5 ? [94 + i * 128, 742] : i < 10 ? [94 + (i - 5) * 128, 826] : [222 + (i - 10) * 128, 910]);
     return `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 520, 420, 300, '#ffc46b', .6) + el(350, 500, 230, 230, '#ffe09a', '') +
       pos.map(([x, y]) => line(`M350 640C350 ${y - 30} ${x} ${y - 90} ${x} ${y - 20}`, 5, '#4a3a34')).join('') +
       at(270, 478, 1, db(160, 180, '#c9502c')) + at(260, 304, .92, bird({ wing: 'up' })) +
@@ -168,13 +178,32 @@ driver('cpp', 'C++: fb-cpp', {
   src: ['cpp', 'cppdoc'],
 });
 
-driver('laravel', 'Laravel: laravel-firebird', {
-  lang: 'Laravel', name: 'mrspockde/laravel-firebird', latest: '4.0.0-rc.1 · 27 September 2026', color: '#b5413a', flip: 1, wing: 'hold',
-  changes: ['Continues the driver begun by Harry Gulliford', 'Laravel 12 and 13', 'Firebird 4 and 5, through PDO Firebird', 'PHP 8.2 to 8.5', 'Eloquent, Schema Builder and migrations', 'Still a release candidate: testers are welcome'],
-  rel: [['9-19', 'beta 1'], ['9-27', 'rc 1']],
-  alt: 'The Firebird database connected to a plaque reading Laravel, laravel-firebird, with a teal community seal. A list of six points. A year line with a beta and a release candidate in September.',
-  text: 'A Laravel driver for Firebird came back in 2026 as mrspockde/laravel-firebird, an independent continuation of the package first written by Harry Gulliford. Version 4.0.0-rc.1, on 27 September, supports Laravel 12 and 13 with Firebird 4 and 5 on PHP 8.2 to 8.5, with Eloquent, the Schema Builder and migrations. It is a release candidate, does not cover every Schema Builder operation, and its author asks for testers.',
-  src: ['lara', 'laraann'],
+driver('laravel', 'Laravel: two drivers', {
+  lang: 'Laravel', name: 'harrygulliford and mrspockde', latest: 'beta 1 · 8 August · rc 1 · 27 September', color: '#b5413a', flip: 1, wing: 'hold',
+  changes: ['Original (harrygulliford): 4.0 beta 1, on 8 August', 'Continuation (mrspockde): 4.0 rc 1, on 27 September', 'Both: Laravel 12 and 13, Firebird 4 and 5, PHP 8.2+', 'Original adds insertGetId, lateral joins, better unions', 'Continuation: wider migration and schema test coverage', 'The original has about 17,000 installs a month', 'Also new: vkrapotkin/laravel-firebird5, for Laravel 13'],
+  rel: [['3-29', 'beta 0'], ['8-8', 'beta 1'], ['9-19'], ['9-27', 'rc 1']],
+  alt: 'The Firebird database connected to a plaque reading Laravel, with a teal community seal. A list of seven points comparing two packages. A year line with betas of the original driver in March and August, and a beta and a release candidate of the continuation in September.',
+  text: 'Laravel has two Firebird drivers moving toward version 4.0. The original, harrygulliford/laravel-firebird, tagged 4.0.0 beta 0 in March and beta 1 on 8 August, adding insertGetId through RETURNING, lateral joins and better unions. It is by far the more used: about 17,000 installs a month on Packagist. An independent continuation, mrspockde/laravel-firebird, started in September and reached 4.0.0-rc.1 on 27 September, with wider test coverage of migrations and the Schema Builder; it has few users so far and asks for testers. Both target Laravel 12 and 13 with Firebird 4 and 5. A third package, vkrapotkin/laravel-firebird5, targets Laravel 13 only.',
+  src: ['larao', 'lara', 'laraann', 'lara5'],
+});
+
+driver('ruby', 'Ruby: the fb gem', {
+  lang: 'Ruby', name: 'fb, the Firebird extension', latest: '0.10.0 · 3 September 2025', color: '#a83a3a', wing: 'down',
+  changes: ['No new release of the fb gem in 2026', 'The latest is still 0.10.0, from September 2025', 'A Rails 7 ActiveRecord adapter is being worked on', 'Adapter: encoding fixes in exec_query, April and May', 'Adapter: index columns in the right order, December', 'The adapter has no gem release yet'],
+  rel: [['4-27', 'adapter work'], ['5-7'], ['5-13'], ['5-28'], ['12-2', 'adapter fix']],
+  relcap: 'No releases: adapter commits in 2026',
+  alt: 'The Firebird database connected to a plaque reading Ruby, fb, with a teal community seal. A list of six points. A year line with no releases, only dots for adapter commits in April, May and December.',
+  text: 'Ruby was the quiet one. The fb gem, the Firebird extension for Ruby, had no release in 2026: the latest is still 0.10.0 from 3 September 2025. The activity was in a Rails 7 ActiveRecord adapter kept by intelitechub, which received encoding fixes in April and May and an index fix in December, but has no published gem release.',
+  src: ['rubyfb', 'rubygem', 'rubyar'],
+});
+
+driver('pascal', 'Delphi and Pascal', {
+  lang: 'Delphi · Pascal', name: 'FIBPlus, IBX, Free Pascal SQLdb', latest: 'FIBPlus 8.0.1 · 1 December 2026', color: '#c0452c', flip: 1, wing: 'up',
+  changes: ['FIBPlus is back as a community project: 7.9.0, 1 October', 'FIBPlus: Firebird 3, 4 and 5 types, 63-character names', 'FIBPlus 8.0: error messages in eight more languages', 'IBX for Lazarus 2.7.14 builds with Free Pascal 3.2.4', 'fbintf 1.4.11 fixes a crash on program exit', 'Free Pascal 3.2.4: INT128 and DECFLOAT(16) in SQLdb', 'Free Pascal 3.2.4: BLOB access fixed for Firebird 4'],
+  rel: [['4-14'], ['5-6', 'IBX 2.7.9'], ['5-31'], ['6-2'], ['10-1', 'FIBPlus 7.9'], ['10-9'], ['10-25'], ['10-31'], ['11-1'], ['11-7', 'FPC 3.2.4'], ['12-1', 'FIBPlus 8.0.1']],
+  alt: 'The Firebird database connected to a plaque reading Delphi and Pascal, with a teal community seal. A list of seven changes. A year line with IBX releases from May to October, FIBPlus releases from October to December, and Free Pascal 3.2.4 in November.',
+  text: 'Delphi and Pascal had a strong autumn. FIBPlus, the Delphi and C++Builder component set, came back as a community project: 7.9.0 on 1 October added the Firebird 3, 4 and 5 data types, 63-character names and database encryption keys, and 8.0 followed in November with translated error messages. IBX for Lazarus had four releases, ending with 2.7.14 on 25 October, which builds with the new compiler; its companion API, fbintf, reached 1.4.11. Free Pascal 3.2.4, tagged on 7 November, carries the base driver, SQLdb’s IBConnection: it now reads INT128 and DECFLOAT(16), fixes BLOB access on Firebird 4 and loads newer client libraries. ZeosLib kept receiving fixes without a tagged release.',
+  src: ['fib', 'ibx', 'fbintf', 'fpc', 'zeos'],
 });
 
 page('wire', 'Go, Python, Elixir, Lisp',
@@ -193,15 +222,15 @@ page('wire', 'Go, Python, Elixir, Lisp',
   });
 
 page('glance', 'The year at a glance',
-  'A table of thirteen drivers with their latest version and release month. The first five, Java, .NET, Python, PHP and ODBC, carry a gold mark as official drivers.',
-  'Thirteen drivers, one table. The five official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.',
+  'A table of sixteen drivers with their latest version and release month. The first five, Java, .NET, Python, PHP and ODBC, carry a gold mark as official drivers.',
+  'Sixteen drivers, one table. The five official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.',
   ['drv'], () => {
     const rows = [['Java', 'Jaybird', '6.0.7', 'October', 1], ['.NET', 'EF Core provider', '14.0', 'November', 1], ['Python', 'firebird-driver', '2.1.2', 'October', 1], ['PHP', 'php-firebird', '6.1.1', 'December', 1], ['ODBC', 'Firebird ODBC', '3.5.0-rc1', 'April', 1],
-      ['Node.js', 'node-firebird', '2.28.0', 'December'], ['Rust', 'rsfbclient', '0.30.0', 'November'], ['Perl', 'DBD::Firebird', '1.73', 'December'], ['Go', 'firebirdsql', '0.9.25', 'December'], ['C++', 'fb-cpp', '1.0.2', 'October'], ['Laravel', 'laravel-firebird', '4.0.0-rc.1', 'September'], ['Elixir', 'firebirdex', '0.3.16', 'September'], ['Lisp', 'cl-firebird', '1.0.0', 'July']];
+      ['Node.js', 'node-firebird', '2.28.0', 'December'], ['Rust', 'rsfbclient', '0.30.0', 'November'], ['Perl', 'DBD::Firebird', '1.73', 'December'], ['Go', 'firebirdsql', '0.9.25', 'December'], ['C++', 'fb-cpp', '1.0.2', 'October'], ['Laravel', 'laravel-firebird', '4.0.0-rc.1', 'September'], ['Delphi', 'FIBPlus', '8.0.1', 'December'], ['Pascal', 'IBX for Lazarus', '2.7.14', 'October'], ['Ruby', 'fb gem', '0.10.0', '2025'], ['Elixir', 'firebirdex', '0.3.16', 'September'], ['Lisp', 'cl-firebird', '1.0.0', 'July']];
     return P(X, 92, W, 834, '#efe4cf', () => [
-      wash(315, 420, 290, 330, '#e6cf9f') + shadow(315, 812, 280, 6) + R(22, 56, 586, 754, '#fffdf4', 2) + line('M40 104H590', 2, '#8a7a60') + rows.map((r, i) => line(`M40 ${156 + i * 50}H590`, 1.2, '#cfc3a8') + el(52, 132 + i * 50, 7, 7, r[4] ? GOLD : TEAL)).join(''),
+      wash(315, 420, 290, 330, '#e6cf9f') + shadow(315, 812, 280, 6) + R(22, 56, 586, 754, '#fffdf4', 2) + line('M40 104H590', 2, '#8a7a60') + rows.map((r, i) => line(`M40 ${150 + i * 42}H590`, 1.2, '#cfc3a8') + el(52, 128 + i * 42, 7, 7, r[4] ? GOLD : TEAL)).join(''),
       cap(12, 12, 'Latest versions on 18 December 2026') + [['Language', 72], ['Driver', 190], ['Latest', 400], ['Released', 498]].map(([h, x]) => T(x, 94, h, 19, { c: '#8a4a2a' })).join('') +
-      rows.map((r, i) => T(72, 139 + i * 50, r[0], 23) + T(190, 139 + i * 50, r[1], 21, { c: '#4a3a34' }) + T(400, 139 + i * 50, r[2], 21) + T(498, 139 + i * 50, r[3], 20, { c: '#6b5a50' })).join('') + T(52, 792, 'gold: official · teal: community', 17, { c: '#6b5a50' })]);
+      rows.map((r, i) => T(72, 135 + i * 42, r[0], 22) + T(190, 135 + i * 42, r[1], 21, { c: '#4a3a34' }) + T(400, 135 + i * 42, r[2], 21) + T(498, 135 + i * 42, r[3], 20, { c: '#6b5a50' })).join('') + T(52, 799, 'gold: official · teal: community', 17, { c: '#6b5a50' })]);
   });
 
 // page frame: paper, title, number
