@@ -74,13 +74,28 @@ The pages are in `standard-pages.js`, `standard-pages2.js` and `standard-pages3.
 A comparison table is one `grid()` call: a row is the feature, the note on the standard, and a mark and a few words for each database.
 The marks are `yes`, `part`, `no`, `ext` (its own way, outside the standard) and `six` (merged for Firebird 6).
 
+## A fifth book: Firebird in Rust
+
+`rust.js` draws [Firebird in Rust](https://mariuz.github.io/firebird-in-rust/): the [fire-crab](https://github.com/mariuz/fire-crab) conversion of the
+Firebird engine from C++ to Rust, its dated milestones, its status counted at one commit, how each engine is called from inside the other,
+how other databases have gone to Rust, and what is measured and what is only planned for QA, speed, OLTP-EMUL and TPC. It is written to `../../firebird-in-rust/`.
+
+```
+npm run build:rust
+npm run social:rust
+```
+
+The pages are in `rust-pages.js`, `rust-pages2.js` and `rust-pages3.js`, the source links in `rust-sources.js`, and the crab and the
+scene helpers (`grid`, `tl` for dated lists, `bars` for bar charts, `list`, `dots`) in `rust-kit.js`.
+Every number in the book was read at one commit of fire-crab, named on the second page; to refresh the book, change the commit in `rust-sources.js` and re-check each page against it.
+
 ## Translations
 
 Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, French, German, Dutch, Czech, Polish, Hungarian, Russian, Simplified Chinese, Japanese, Korean and Turkish.
 A translated edition is written next to the English one, in a folder named after the language: `../it/`, `../../firebird-3-to-6/ro/` and so on.
 The language menu at the top of each book lists the languages that have a file.
 
-The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine` or `standard`.
+The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard` or `rust`.
 Each file is a JSON map from the English string to its translation. A string that is missing from the file stays in English.
 **The translations were made by machine and have not been reviewed by native speakers.** To correct one, edit the value in the JSON file and rebuild.
 

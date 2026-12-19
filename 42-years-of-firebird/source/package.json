@@ -11,6 +11,8 @@
     "social:engine": "node social.js ../../firebird-3-to-6/social.png",
     "build:standard": "node build.js standard",
     "social:standard": "node social.js ../../firebird-vs-postgresql/social.png",
+    "build:rust": "node build.js rust",
+    "social:rust": "node social.js ../../firebird-in-rust/social.png",
     "i18n:collect": "node i18n.js collect",
     "i18n:build": "node i18n.js build"
   },
