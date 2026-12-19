@@ -38,8 +38,8 @@ function tr(t) {
   I18N.missing.add(t); return t;
 }
 // Letters the two fonts do not have. Cyrillic: Crimson Text has none, the browser falls back to Alegreya SC, so measure with it.
-// Chinese and Japanese: neither font has them, the browser uses a font of the reader's system; those characters are one em wide.
-const CYR = /[\u0400-\u04FF\u2116]+/g, WIDE = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/g, ODD = /[\u0400-\u04FF\u2116\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/;
+// Chinese, Japanese and Korean: neither font has them, the browser uses a font of the reader's system; those characters are one em wide.
+const CYR = /[\u0400-\u04FF\u2116]+/g, WIDE = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u1100-\u11FF\uAC00-\uD7A3]/g, ODD = /[\u0400-\u04FF\u2116\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u1100-\u11FF\uAC00-\uD7A3]/;
 const rawWidth = (t, size, f) => {
   if (!ODD.test(t)) return f.getAdvanceWidth(t, size);
   const wide = (t.match(WIDE) || []).length; t = t.replace(WIDE, '');
@@ -47,13 +47,13 @@ const rawWidth = (t, size, f) => {
   return wide * size + brush.getAdvanceWidth((t.match(CYR) || []).join(''), size) + hand.getAdvanceWidth(t.replace(CYR, ''), size);
 };
 // where a line may break: at a space, and between Chinese or Japanese characters (but not before closing or after opening punctuation)
-const W1 = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/;
+const W1 = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u1100-\u11FF\uAC00-\uD7A3]/, BRK = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/; // Korean is as wide, but breaks at its spaces only
 const pieces = w => {
-  if (!W1.test(w)) return [w];
+  if (!BRK.test(w)) return [w];
   const out = []; let cur = '';
   for (const c of w) {
-    const wide = W1.test(c), shut = /[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\uFF09\u300D\u300F\u3011\u30FC\u3005]/.test(c), open = /[\uFF08\u300C\u300E\u3010]$/.test(cur);
-    if (cur && !shut && !open && (wide || W1.test(cur.slice(-1)))) { out.push(cur); cur = c; } else cur += c;
+    const wide = BRK.test(c), shut = /[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\uFF09\u300D\u300F\u3011\u30FC\u3005]/.test(c), open = /[\uFF08\u300C\u300E\u3010]$/.test(cur);
+    if (cur && !shut && !open && (wide || BRK.test(cur.slice(-1)))) { out.push(cur); cur = c; } else cur += c;
   }
   if (cur) out.push(cur);
   return out;
@@ -89,7 +89,7 @@ function wrap0(t, size, max) {
 const note = (x, y, w, h, t) => { if (ctx) ctx.boxes.push({ x, y, w, h, t }); };
 const T = (x, y, t, size = 22, o = {}) => {
   t = String(t);
-  if (o.f === 'brush' && W1.test(tr(t))) size = +(size * .78).toFixed(2); // a Chinese or Japanese title fills the whole em: draw it smaller
+  if (o.f === 'brush' && W1.test(tr(t))) size = +(size * .78).toFixed(2); // a Chinese, Japanese or Korean title fills the whole em: draw it smaller
   if (I18N.fit.has(t)) size = +(size * I18N.fit.get(t)).toFixed(2);
   else if (!I18N.done.has(t)) {
     const tt = tr(t);

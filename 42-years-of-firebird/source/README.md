@@ -76,7 +76,7 @@ The marks are `yes`, `part`, `no`, `ext` (its own way, outside the standard) and
 
 ## Translations
 
-Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, French, German, Dutch, Czech, Polish, Hungarian, Russian, Simplified Chinese and Japanese.
+Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, French, German, Dutch, Czech, Polish, Hungarian, Russian, Simplified Chinese, Japanese, Korean and Turkish.
 A translated edition is written next to the English one, in a folder named after the language: `../it/`, `../../firebird-3-to-6/ro/` and so on.
 The language menu at the top of each book lists the languages that have a file.
 
@@ -94,4 +94,4 @@ The build prints the English strings a language file does not cover, so after an
 A translation keeps the line count of the English text. When it is longer, its letters are drawn smaller until it fits, so keep translations close to the English length.
 To add a language, add `i18n/<book>/<code>.json` for each book and the language's name to `LANGS` in `build.js`.
 Crimson Text has no Cyrillic letters, so the Russian edition draws them in Alegreya SC, which has only capitals and small capitals.
-Neither font has Chinese or Japanese characters: those editions use a font of the reader's own system, and the build counts each such character as one em wide.
+Neither font has Chinese, Japanese or Korean characters: those editions use a font of the reader's own system, and the build counts each such character as one em wide. Korean lines break at spaces only.

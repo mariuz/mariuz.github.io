@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const arg = process.argv[2], isBook = arg && fs.existsSync(path.join(__dirname, arg + '.js'));
 // Which language: BOOK_LANG=it node build.js drivers. The words come from i18n/<book>/<lang>.json, a map of English -> translation.
 const K = require('./kit.js'), tr = K.tr, key = isBook ? arg : 'history', LANG = process.env.BOOK_LANG || 'en';
-const LANGS = { en: 'English', it: 'Italiano', ro: 'Română', 'pt-br': 'Português (Brasil)', es: 'Español', fr: 'Français', de: 'Deutsch', nl: 'Nederlands', cs: 'Čeština', pl: 'Polski', hu: 'Magyar', ru: 'Русский', 'zh-cn': '简体中文', ja: '日本語' };
+const LANGS = { en: 'English', it: 'Italiano', ro: 'Română', 'pt-br': 'Português (Brasil)', es: 'Español', fr: 'Français', de: 'Deutsch', nl: 'Nederlands', cs: 'Čeština', pl: 'Polski', hu: 'Magyar', ru: 'Русский', 'zh-cn': '简体中文', ja: '日本語', ko: '한국어', tr: 'Türkçe' };
 const i18n = path.join(__dirname, 'i18n', key), have = Object.keys(LANGS).filter(l => l === 'en' || fs.existsSync(path.join(i18n, l + '.json')));
 if (LANG !== 'en') K.setLang(JSON.parse(fs.readFileSync(path.join(i18n, LANG + '.json'), 'utf8')));
 const { pages, warnings, meta = {} } = require(isBook ? `./${arg}.js` : './pages.js');
