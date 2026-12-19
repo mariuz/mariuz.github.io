@@ -46,10 +46,6 @@ const upper = o => o && Object.fromEntries(Object.entries(typeof o === 'string' 
 //   postgres  PostgreSQL's row is kept        firebird  Firebird's row is kept
 //   last      the change made later is kept (each journal records the time of every change)
 const winner = (fbTime, pgTime) => { const rule = $('rule').value; return rule === 'last' ? (fbTime > pgTime ? 'firebird' : 'postgres') : rule; };
-// firebird-wasm 1.0.2 stamps its journal with the local wall-clock time read as if it were UTC, so its
-// times are ahead of or behind the real ones by the time-zone offset. It is measured once at the start
-// and PostgreSQL's times are moved by the same amount, so the two journals can be compared.
-let fbOffset = 0;
 // After each pull: Firebird's journal was at fbLsn and it had taken PostgreSQL's journal up to pgMark.
 // From this, how far Firebird had read PostgreSQL's journal when it wrote its own entry number lsn.
 const pulls = [{ fbLsn: 0, pgMark: 0 }];
@@ -69,7 +65,7 @@ const pgSource = {
   async fetchChangesSince(since, opt = {}) {
     const rows = (await db.postgres.run('SELECT lsn, op, id, after_row, before_row, at_ms, seen_fb FROM repl_journal WHERE lsn > ? ORDER BY lsn FETCH FIRST ' + (opt.limit || 500) + ' ROWS ONLY', [since])).rows;
     return rows.map(r => ({ lsn: Number(r.lsn), txid: 'pg-' + r.lsn, origin: 'postgres', publication: 'pg_notes', table: 'NOTES', operation: r.op,
-      key: { ID: r.id }, after: upper(r.after_row), before: upper(r.before_row), timestamp: Number(r.at_ms) + fbOffset, seenFb: Number(r.seen_fb) }));
+      key: { ID: r.id }, after: upper(r.after_row), before: upper(r.before_row), timestamp: Number(r.at_ms), seenFb: Number(r.seen_fb) }));
   },
 };
 // What Firebird's subscription pulls from: the same journal with the conflicts already decided. A
@@ -115,7 +111,7 @@ async function toPostgres(quiet) {
     for (const e of entries) {
       const rival = (await run('SELECT at_ms FROM repl_journal WHERE id = ? AND lsn > ? ORDER BY lsn DESC FETCH FIRST 1 ROW ONLY', [Number(e.key.ID), seenPg(e.lsn)])).rows[0];
       if (rival) {
-        const w = winner(Number(e.timestamp), Number(rival.at_ms) + fbOffset); kept[w]++;
+        const w = winner(Number(e.timestamp), Number(rival.at_ms)); kept[w]++;
         if (w === 'postgres') { dropped++; continue; }
       }
       if (e.operation === 'DELETE') await run('DELETE FROM notes WHERE id = ?', [Number(e.key.ID)]);
@@ -176,7 +172,6 @@ async function start() {
   sub = await createSubscription(db.firebird.raw, { name: 'from_postgres', nodeId: 'firebird', publication: pgForSubscription, localPublication: pub,
     onConflict: 'remote-wins' });   // conflicts are decided before the change is handed over, see pgForSubscription
   await db.firebird.run("INSERT INTO notes VALUES (1, 'written in Firebird', 3)");
-  fbOffset = Math.round(((await pub.fetchChangesSince(0))[0].timestamp - Date.now()) / 900000) * 900000;   // whole quarter hours
   await db.postgres.run("INSERT INTO notes VALUES (2, 'written in PostgreSQL', 5)");
   log('Both databases are ready, each with one row of its own in its journal. Press a sync button.');
 
