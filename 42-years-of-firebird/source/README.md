@@ -89,6 +89,21 @@ The pages are in `rust-pages.js`, `rust-pages2.js` and `rust-pages3.js`, the sou
 scene helpers (`grid`, `tl` for dated lists, `bars` for bar charts, `list`, `dots`) in `rust-kit.js`.
 Every number in the book was read at one commit of fire-crab, named on the second page; to refresh the book, change the commit in `rust-sources.js` and re-check each page against it.
 
+## A sixth book: Firebird and .NET in 2026
+
+`dotnet.js` draws [Firebird and .NET in 2026](https://mariuz.github.io/firebird-dotnet-2026/): a year in the [Firebird .NET provider](https://github.com/FirebirdSQL/NETProvider),
+the Entity Framework Core providers 13 and 14, what is merged for FirebirdClient 11, the dated releases, the pull requests with their numbers and authors,
+and what is open. It is written to `../../firebird-dotnet-2026/`.
+
+```
+npm run build:dotnet
+npm run social:dotnet
+```
+
+The pages are in `dotnet-pages.js` and `dotnet-pages2.js`, the source links in `dotnet-sources.js`; the scene helpers come from `rust-kit.js`.
+Every fact was read on 19 December 2026 from the GitHub API of the repository, with master at commit 7d395739, and from NuGet. To refresh the book, change the commit in `dotnet-sources.js` and re-check each page.
+This book is in English only so far: it has no `i18n/dotnet/<lang>.json` files, so it shows no language menu.
+
 ## Translations
 
 Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, French, German, Dutch, Czech, Polish, Hungarian, Russian, Simplified Chinese, Japanese, Korean and Turkish.

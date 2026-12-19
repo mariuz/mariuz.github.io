@@ -13,6 +13,8 @@
     "social:standard": "node social.js ../../firebird-vs-postgresql/social.png",
     "build:rust": "node build.js rust",
     "social:rust": "node social.js ../../firebird-in-rust/social.png",
+    "build:dotnet": "node build.js dotnet",
+    "social:dotnet": "node social.js ../../firebird-dotnet-2026/social.png",
     "i18n:collect": "node i18n.js collect",
     "i18n:build": "node i18n.js build"
   },
