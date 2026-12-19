@@ -85,8 +85,10 @@ async function toFirebird(quiet) {
   return r.fetchedCount;
 }
 
-let busy = false, timer = null;
-const guard = fn => async (...a) => { if (busy) return; busy = true; try { await fn(...a); } catch (x) { log('error: ' + ((x && x.message) || x)); } busy = false; await draw(); };
+// Every action waits for the one before it, so a button pressed while a sync is running is done
+// afterwards instead of being lost.
+let queue = Promise.resolve(), waiting = 0, timer = null;
+const guard = fn => (...a) => { waiting++; return queue = queue.then(async () => { try { await fn(...a); } catch (x) { log('error: ' + ((x && x.message) || x)); } waiting--; await draw(); }); };
 // Firebird numbers its new rows with odd ids and PostgreSQL with even ones, so two rows made at the
 // same time on both sides never get the same key.
 async function nextId(k) {
@@ -95,12 +97,15 @@ async function nextId(k) {
 }
 
 const words = e => `${e.operation.toLowerCase()} id ${e.key.ID}` + (e.after ? `: ${e.after.TITLE}, ${e.after.QTY}` : '');
+const drawn = {};
 async function draw() {
   if (!sub) return;
   for (const k of KINDS) {
     const notes = (await db[k].run('SELECT id, title, qty FROM notes ORDER BY id')).rows, shown = notes.slice(0, 12);
-    $('rows-' + k).innerHTML = shown.map(n => `<tr data-id="${n.id}"><td>${n.id}</td><td><input type="text" value="${esc(n.title)}"></td><td><input type="number" value="${esc(n.qty)}"></td><td><button class="small" data-act="save">save</button> <button class="small" data-act="del">delete</button></td></tr>`).join('') +
+    const html = shown.map(n => `<tr data-id="${n.id}"><td>${n.id}</td><td><input type="text" value="${esc(n.title)}"></td><td><input type="number" value="${esc(n.qty)}"></td><td><button class="small" data-act="save">save</button> <button class="small" data-act="del">delete</button></td></tr>`).join('') +
       (notes.length > shown.length ? `<tr><td colspan="4" class="dim">and ${notes.length - shown.length} more rows</td></tr>` : '') || '<tr><td colspan="4" class="dim">no rows</td></tr>';
+    // Redraw the table only when its rows changed, so typing in a row is not wiped by every sync tick.
+    if (drawn[k] !== html) $('rows-' + k).innerHTML = drawn[k] = html;
     const p = k === 'firebird' ? await fbPending() : await pgPending();
     $('pending-' + k).textContent = p.length ? p.slice(0, 8).map(e => `LSN ${e.lsn}  ${words(e)}`).join('\n') + (p.length > 8 ? `\n… ${p.length - 8} more` : '') : 'journal is fully copied';
   }
@@ -138,7 +143,7 @@ async function start() {
   // Continuous sync: both directions once a second, the way a background subscription would run.
   $('auto').onchange = ev => {
     clearInterval(timer); timer = null;
-    if (ev.target.checked) { log('continuous sync on: both directions, once a second'); timer = setInterval(guard(async () => { await toPostgres(true); await toFirebird(true); }), 1000); }
+    if (ev.target.checked) { log('continuous sync on: both directions, once a second'); const tick = guard(async () => { await toPostgres(true); await toFirebird(true); }); timer = setInterval(() => { if (!waiting) tick(); }, 1000); }
     else log('continuous sync off');
   };
   $('many').onclick = guard(async () => {
