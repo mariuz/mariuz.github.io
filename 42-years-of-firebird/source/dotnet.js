@@ -33,7 +33,7 @@ page('cover', 'Firebird and .NET in 2026',
     at(166, 570, 1, db(190, 250, D.fb, 'Firebird', 44, '#fff')) + at(430, 420, 1.02, bird({ wing: 'up' })) + '</g>' +
     `<g class="brush" text-anchor="middle"><text x="350" y="132" font-size="${(600 / K.width('Firebird and .NET in 2026', 1, K.brush)).toFixed(1)}" fill="#7d1f1a">${K.esc(K.tr('Firebird and .NET in 2026'))}</text></g>` +
     T(350, 190, 'the ADO.NET provider and the Entity Framework Core provider', 23, { ...A, c: '#4a3a34' }) + T(350, 224, 'what changed, release by release · December 2026', 21, { ...A, c: MUT }) +
-    T(261, 370, 'Entity Framework Core', 26, { ...A, c: '#fff' }) + T(261, 400, 'provider', 22, { ...A, c: '#fff' }) + T(261, 486, 'ADO.NET provider', 26, { ...A, c: '#fff' }) + T(261, 516, 'FirebirdClient', 22, { ...A, c: '#fff' }) +
+    T(261, 370, 'Entity Framework Core', 26, { ...A, c: '#fff' }) + T(261, 400, 'provider', 22, { ...A, c: '#fff', max: 300 }) + T(261, 486, 'ADO.NET provider', 26, { ...A, c: '#fff' }) + T(261, 516, 'FirebirdClient', 22, { ...A, c: '#fff' }) +
     T(350, 934, 'FirebirdSQL/NETProvider, read on 19 December 2026', 22, { ...A, c: '#4a3a34' }));
 
 const tools = { page, sheet, pages, SRC, meta, D };

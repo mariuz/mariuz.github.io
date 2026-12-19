@@ -560,6 +560,7 @@
  "Go to pages",
  "Cover",
  "Next pages",
+ "Language",
  "Cover: three layers stacked on a warm ground. On top a purple slab marked Entity Framework Core provider, under it a blue slab marked ADO.NET provider, and at the bottom an orange database cylinder marked Firebird. The phoenix stands beside the stack with a wing raised.",
  "A year in the Firebird .NET provider, read from its repository and from NuGet on 19 December 2026: two releases of the Entity Framework Core provider, 13.0.0 for EF Core 10 and 14.0.0 for EF Core 11; an ADO.NET provider whose next major version is still being built on master; the pull requests with their numbers and authors; and the list of what is open. About twenty minutes to read.",
  "A legend of five coloured marks: blue for the ADO.NET provider, purple for the Entity Framework Core provider, green for released or merged, amber for open, grey for maintenance only. The phoenix stands beside them.",

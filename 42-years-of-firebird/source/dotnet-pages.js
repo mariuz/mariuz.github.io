@@ -10,7 +10,7 @@ page('about', 'How to read this book',
     const L = [['ADO.NET provider', 'FirebirdSql.Data.FirebirdClient: connections, commands, readers', D.ado], ['Entity Framework Core provider', 'FirebirdSql.EntityFrameworkCore.Firebird: LINQ, migrations', D.ef], ['Released or merged', 'on NuGet, or on master waiting for a release', D.ok], ['Open', 'an issue or pull request not yet decided', D.open], ['Maintenance only', 'the Entity Framework 6 provider', D.grey]];
     return `<rect x="0" y="0" width="700" height="980" fill="#fffdf7"/><g filter="url(#plain)">` + wash(350, 470, 260, 230, '#ffe09a', .5) +
       L.map(([, , c], i) => shadow(112, 330 + i * 92, 24, 4) + el(112, 300 + i * 92, 25, 25, c) + el(112, 300 + i * 92, 19, 19, tone(c, .22)) + (i === 2 ? at(101, 302 + i * 92, .8, check('#fff')) : '')).join('') + at(452, 748, .78, bird({ wing: 'hold' })) + '</g>' +
-      T(350, 200, 'How to read this book', 40, A) + L.map(([t, d], i) => T(158, 297 + i * 92, t, 28) + T(158, 322 + i * 92, d, 19, { c: MUT })).join('') +
+      T(350, 200, 'How to read this book', 40, A) + L.map(([t, d], i) => T(158, 297 + i * 92, t, 28, { max: 470 }) + T(158, 322 + i * 92, d, 19, { c: MUT, max: 505 })).join('') +
       T(70, 800, 'Read on 19 December 2026,', 22) + T(70, 830, 'master at commit 7d395739.', 19, { c: MUT }) + T(70, 870, 'An independent page;', 19, { c: MUT }) + T(70, 894, 'summaries made with AI help.', 19, { c: MUT });
   });
 
@@ -48,7 +48,7 @@ sheet('stack', 'Who calls whom',
       s.box(20, 368, 200, 66, D.ado, 'Managed client', 'the wire protocol, in C#', { size: 20, ss: 16 }).box(240, 368, 200, 66, D.ado, 'Native client', 'loads fbclient; embedded', { size: 20, ss: 16 });
       s.arr(120, 436, 190, 462).arr(330, 436, 262, 462);
       s.a(at(160, 456, 1, db(130, 92, D.fb, 'Firebird', 24, '#fff'))).bird(452, 372, .68, 'down');
-      s.t(412, 80, 'ADO.NET can be used', 18, { c: MUT }).t(412, 102, 'on its own, with no', 18, { c: MUT }).t(412, 124, 'Entity Framework.', 18, { c: MUT });
+      s.t(412, 80, 'ADO.NET can be used', 18, { c: MUT, max: 200 }).t(412, 102, 'on its own, with no', 18, { c: MUT }).t(412, 124, 'Entity Framework.', 18, { c: MUT });
       s.arr(540, 140, 400, 300, D.ado, 3);
     }],
     [262, s => s.cap('Where to look when something is wrong').grid(15, 62, 600, [0, 400], ['Symptom', 'Layer'], [
@@ -101,7 +101,7 @@ sheet('matrix', 'Which provider for which EF Core',
   'Two drawings. First, a table of the four newest major versions of the EF Core provider, 11 to 14, each with its date, the EF Core version it is built for, the .NET it targets and the FirebirdClient it needs. Second, a bar chart of how many days after each EF Core release the Firebird provider followed: 86 days for EF Core 9, 89 for EF Core 10, 9 for EF Core 11.',
   'The EF Core provider has a simple rule: one major version for each major version of EF Core, and its number is three ahead, so provider 14 is for EF Core 11. The table is read from the dependency lists NuGet publishes for each package. Two details are easy to miss. Each provider targets exactly one .NET: 13.0.0 is built for net10.0 and 14.0.0 for net11.0, so the provider cannot be newer than the runtime of the application. And both 2026 releases depend on the stable FirebirdClient 10.3.4 or later, not on the 11.0 prerelease. The bars measure the wait. EF Core 10.0.0 reached NuGet on 11 November 2025 and the Firebird provider for it on 8 February 2026, 89 days later, with an alpha after 36 days. A year on, EF Core 11.0.0 came on 10 November 2026, a release candidate of the provider two days later and the final nine days later.',
   ['apiEf', 'apiMs', 'ngEf', 'efProj', 'versions', 'rel13', 'rel14'], [
-    [330, s => s.cap('Read from NuGet’s dependency lists').grid(15, 62, 600, [0, 92, 222, 322, 420], ['Provider', 'Released', 'EF Core', 'Targets', 'Needs FirebirdClient'], [
+    [330, s => s.cap('Read from NuGet’s dependency lists').grid(15, 62, 600, [0, 100, 222, 310, 396], ['Provider', 'Released', 'EF Core', 'Targets', 'Needs FirebirdClient'], [
       ['11.0.0', '23 May 2024', '8', 'net8.0', '10.1.0 or later'],
       ['12.0.0', '6 Feb 2025', '9', 'net8.0', '10.3.2 or later'],
       ['13.0.0', '8 Feb 2026', '10', 'net10.0', '10.3.4 or later'],
@@ -128,7 +128,7 @@ sheet('ef13', 'February: provider 13.0.0 for EF Core 10',
       s.box(20, 220, 590, 70, D.ef, 'Temporary and external tables stay tables', '#1250 by Niek Schoemaker · scaffolding used to read them as views', { size: 21, ss: 17 });
     }],
     [280, s => s.cap('The small print').list(24, 84, ['Built for net10.0 only', 'Needs FirebirdClient 10.3.4 or later, not the 11.0 alpha'], 44, 20, 440, D.ok)
-      .dots(24, 172, ['JSON columns: not supported', 'Collections stored in a column: not supported'], 44, 20, 420, D.red).bird(466, 84, .66, 'down'), 1],
+      .dots(24, 172, ['JSON columns: not supported', 'Collections stored in a column: not supported'], 44, 20, 388, D.red).bird(482, 96, .6, 'down'), 1],
   ]);
 
 sheet('ef14', 'November: provider 14.0.0 for EF Core 11',
@@ -174,7 +174,7 @@ sheet('scaffold', 'Scaffolding learns the details',
     [470, s => {
       s.cap('What scaffolding reads since 7 May 2026 (a61996cb)');
       s.a(at(30, 96, 1, db(96, 110, D.fb, '', 20))).arr(136, 150, 176, 150).a(at(184, 102, 1, K.doc(80, 100, '#fff')));
-      s.t(78, 236, 'a database', 17, { ...A, c: MUT }).t(224, 236, 'C# classes', 17, { ...A, c: MUT });
+      s.t(78, 236, 'a database', 17, { ...A, c: MUT, max: 130 }).t(224, 236, 'C# classes', 17, { ...A, c: MUT });
       s.list(292, 92, ['NUMERIC apart from DECIMAL', 'Precision and scale', 'Collation of text columns', 'COMPUTED BY expressions', 'Identity: start and increment'], 38, 19, 290, D.ok);
       s.list(24, 300, ['Character set, domain name and blob segment size', 'The data types added in Firebird 4, DECFLOAT among them', 'Queries with parameters instead of string.Format'], 40, 19, 560, D.ok);
       s.t(24, 432, 'By F.D.Castel; five files, 423 lines added and 189 removed.', 17, { c: MUT });
@@ -222,7 +222,7 @@ sheet('efnext', 'After 14.0.0: merged, not yet released',
       s.cap('The new option');
       s.a(K.R(20, 70, 590, 88, '#fbf4e3', 4) + K.R(20, 70, 9, 88, D.ef, 2)).t(40, 104, 'optionsBuilder.UseFirebird(connectionString,', 19, { c: CODE, max: 560 }).t(40, 134, '    o => o.WithMaxIdentifierLength(63));', 19, { c: CODE, max: 560 });
       s.list(24, 204, ['31 characters: Firebird 3, and the default', '63 characters: Firebird 4 and later'], 40, 20, 400, D.ok);
-      s.dots(24, 292, ['Still open: #1313, owned types in snapshots'], 40, 19, 400, D.open).bird(470, 176, .56, 'up');
+      s.dots(24, 292, ['Still open: #1313, owned types in snapshots'], 40, 19, 372, D.open).bird(470, 176, .56, 'up');
     }, 1],
   ]);
 

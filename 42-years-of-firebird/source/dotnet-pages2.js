@@ -17,7 +17,7 @@ sheet('ado', 'ADO.NET: a year on master',
       s.cap('Milestone FirebirdClient-vNext');
       s.a(K.R(24, 70, 400, 30, D.ok, 3) + K.R(424, 70, 160, 30, D.open, 3)).t(224, 91, '10 closed', 18, { ...A, c: '#fff' }).t(504, 91, '4 open', 18, { ...A, c: '#fff' });
       s.t(24, 142, 'Still open in the milestone', 21);
-      s.dots(24, 184, ['#1271 String conversions in the invariant culture only (breaking)', '#1232 “InitializeClientSecurity not called” on a wrong password', '#1152 Deprecate FbSecurity', '#1204 Update NUnit asserts to the new format'], 44, 19, 560, D.open);
+      s.dots(24, 184, ['#1271 String conversions in the invariant culture only (breaking)', '#1232 “InitializeClientSecurity not called” on a wrong password', '#1152 Deprecate FbSecurity', '#1204 Update NUnit asserts to the new format'], 44, 19, 520, D.open);
       s.t(24, 380, 'No date has been announced for 11.0.0.', 19).t(24, 410, 'The alpha is one year old.', 18, { c: MUT }).bird(440, 300, .7, 'down');
     }, 1],
   ]);
@@ -201,7 +201,7 @@ sheet('people', 'The people of 2026',
       ['dhf', 'open: ChaCha wire encryption'],
       ['Mark Rotteveel', 'blob segment request; the remark behind #1279'],
       ['alansbraga, andrewjw1995, anli-xsigns', 'open pull requests: snapshots, cancelled I/O, events']], { size: 17, pad: 9 })],
-    [222, s => s.cap('From the rules for contributors').list(24, 84, ['Complete pull requests only, no work in progress', 'Disclose AI usage (added on 4 May 2026)'], 40, 20, 420, D.ok).bird(462, 56, .56, 'up'), 1],
+    [222, s => s.cap('From the rules for contributors').list(24, 84, ['Complete pull requests only, no work in progress', 'Disclose AI usage (added on 4 May 2026)'], 40, 19, 392, D.ok).bird(490, 66, .5, 'down'), 1],
   ]);
 
 sheet('next', 'What is open, and where to follow it',
