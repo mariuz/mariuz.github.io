@@ -4,5 +4,6 @@
   "type": "module",
   "description": "Builds the two engine bundles of mariuz.github.io/sql-lab",
   "scripts": { "build": "node build.mjs" },
-  "devDependencies": { "@electric-sql/pglite": "0.6.3", "esbuild": "^0.25.0", "firebird-wasm": "1.0.2" }
+  "devDependencies": { "@electric-sql/pglite": "0.6.3", "esbuild": "^0.25.0", "firebird-wasm": "1.0.2" },
+  "overrides": { "tar": "^8.1.10" }
 }

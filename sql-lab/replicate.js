@@ -50,19 +50,32 @@ const pgMark = async () => Number((await db.postgres.run('SELECT lsn FROM repl_w
 const fbPending = async () => pub.fetchChangesSince(await pgMark(), { excludeOrigin: 'postgres', limit: 5000 });
 const pgPending = async () => pgSource.fetchChangesSince(await sub.getWatermark(), { limit: 5000 });
 
+// A row as two comparable values, whichever engine or journal it came from.
+const shape = (title, qty) => JSON.stringify([String(title ?? ''), qty === null || qty === undefined ? null : Number(qty)]);
 // Firebird -> PostgreSQL: read Firebird's journal from the publication, apply it in PostgreSQL.
+// Conflict rule, the same one Firebird's subscription uses ('remote-wins', and PostgreSQL is the remote
+// side there): PostgreSQL's row wins. A Firebird change is applied only if PostgreSQL's row still looks
+// the way it looked in Firebird before that change (the journal entry's "before" row). Otherwise the row
+// was changed in PostgreSQL too, the Firebird change is dropped, and the next PostgreSQL -> Firebird
+// sync puts PostgreSQL's row into Firebird.
 async function toPostgres(quiet) {
   const entries = await fbPending();
   if (!entries.length) { if (!quiet) log('Firebird → PostgreSQL: nothing new in the journal'); return 0; }
+  let conflicts = 0;
   await db.postgres.tx(async run => {
     await run("SET LOCAL lab.role = 'replica'");
     for (const e of entries) {
+      const now = (await run('SELECT title, qty FROM notes WHERE id = ?', [Number(e.key.ID)])).rows[0];
+      const have = now ? shape(now.title, now.qty) : null;
+      const was = e.operation === 'INSERT' || !e.before ? null : shape(e.before.TITLE, e.before.QTY);
+      const goal = e.operation === 'DELETE' ? null : shape(e.after.TITLE, e.after.QTY);
+      if (have !== was && have !== goal) { conflicts++; continue; }
       if (e.operation === 'DELETE') await run('DELETE FROM notes WHERE id = ?', [Number(e.key.ID)]);
       else await run(PG_MERGE, [Number(e.after.ID), e.after.TITLE, e.after.QTY === null ? null : Number(e.after.QTY)]);
     }
     await run('UPDATE repl_watermark SET lsn = ?', [entries[entries.length - 1].lsn]);
   });
-  log(`Firebird → PostgreSQL: ${entries.length} journal entr${entries.length > 1 ? 'ies' : 'y'} applied, up to LSN ${entries[entries.length - 1].lsn}`);
+  log(`Firebird → PostgreSQL: ${entries.length} journal entr${entries.length > 1 ? 'ies' : 'y'} read, ${entries.length - conflicts} applied, conflicts ${conflicts}${conflicts ? ' (PostgreSQL’s row kept)' : ''}, up to LSN ${entries[entries.length - 1].lsn}`);
   return entries.length;
 }
 // PostgreSQL -> Firebird: firebird-wasm's subscription pulls from pgSource and applies.
