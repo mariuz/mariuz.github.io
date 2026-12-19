@@ -10,7 +10,9 @@
     "build:engine": "node build.js engine",
     "social:engine": "node social.js ../../firebird-3-to-6/social.png",
     "build:standard": "node build.js standard",
-    "social:standard": "node social.js ../../firebird-vs-postgresql/social.png"
+    "social:standard": "node social.js ../../firebird-vs-postgresql/social.png",
+    "i18n:collect": "node i18n.js collect",
+    "i18n:build": "node i18n.js build"
   },
   "dependencies": {
     "opentype.js": "1.3.4",

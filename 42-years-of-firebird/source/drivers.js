@@ -336,7 +336,7 @@ page('glance', 'The year at a glance',
 // page frame: paper, title, number
 pages.forEach((pg, i) => {
   if (i < 2) return;
-  const n = i - 1; let s = 54; while (K.width(pg.title, s, K.brush) > 610) s--;
+  pg.title = K.tr(pg.title); const n = i - 1; let s = K.titleMax(pg.title); while (K.width(pg.title, s, K.brush) > 610) s--;
   pg.art = `<rect width="700" height="980" fill="#fffdf7"/><text class="brush" x="350" y="64" font-size="${s}" text-anchor="middle" fill="#a32418">${K.esc(pg.title)}</text>` + pg.art +
     T(n % 2 ? 665 : 35, 958, String(n).padStart(2, '0'), 24, { a: n % 2 ? 'end' : 'start', c: '#c2410c' });
 });

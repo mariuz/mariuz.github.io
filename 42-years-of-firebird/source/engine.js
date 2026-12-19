@@ -110,7 +110,7 @@ const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt
 // state colours: released, merged, in review, in progress, planned
 const C = { ship: '#4f8a5f', merged: '#3f8a8a', review: '#c9962c', prog: '#4a7a9a', plan: '#9a9288', red: '#b5413a', fb: '#c9502c' };
 const lintW = (t, size, max) => { const w = K.width(t, size); if (w > max) K.warnings.push(`too wide "${t}" ${Math.round(w)} > ${Math.round(max)}`); };
-const wrap = (t, size, max) => { const out = []; let l = ''; for (const w of t.split(' ')) { const n = l ? l + ' ' + w : w; if (l && K.width(n, size) > max) { out.push(l); l = w; } else l = n; } out.push(l); return out; };
+const wrap = K.wrap, wrapOld = (t, size, max) => { const out = []; let l = ''; for (const w of t.split(' ')) { const n = l ? l + ' ' + w : w; if (l && K.width(n, size) > max) { out.push(l); l = w; } else l = n; } out.push(l); return out; };
 const dash = (d, c = '#4a3a34', w = 2.4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="7 6" stroke-linecap="round"/>`;
 
 // A scene collects drawings (inked) and words (crisp) for one panel, and checks that words fit.
@@ -671,7 +671,7 @@ sheet('glance', 'At a glance',
 // page frame: paper, title, number
 pages.forEach((pg, i) => {
   if (i < 2) return;
-  const n = i - 1; let s = 54; while (K.width(pg.title, s, K.brush) > 610) s--;
+  pg.title = K.tr(pg.title); const n = i - 1; let s = K.titleMax(pg.title); while (K.width(pg.title, s, K.brush) > 610) s--;
   pg.art = `<rect width="700" height="980" fill="#fffdf7"/><text class="brush" x="350" y="64" font-size="${s}" text-anchor="middle" fill="#a32418">${K.esc(pg.title)}</text>` + pg.art +
     T(n % 2 ? 665 : 35, 958, String(n).padStart(2, '0'), 24, { a: n % 2 ? 'end' : 'start', c: '#c2410c' });
 });

@@ -15,7 +15,7 @@ const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt
 // colours: the two systems, the standard, and the five verdicts
 const C = { fb: '#c9502c', pg: '#3a6f9a', std: '#6b5a50', yes: '#4f8a5f', part: '#c9962c', no: '#a8503f', ext: '#6a5a9a', six: '#3f8a8a' };
 const lintW = (t, size, max) => { const w = K.width(t, size); if (w > max) K.warnings.push(`too wide "${t}" ${Math.round(w)} > ${Math.round(max)}`); };
-const wrap = (t, size, max) => { const out = []; for (const part of String(t).split('\n')) { let l = ''; for (const w of part.split(' ')) { const n = l ? l + ' ' + w : w; if (l && K.width(n, size) > max) { out.push(l); l = w; } else l = n; } out.push(l); } return out; };
+const wrap = K.wrap, wrapOld = (t, size, max) => { const out = []; for (const part of String(t).split('\n')) { let l = ''; for (const w of part.split(' ')) { const n = l ? l + ' ' + w : w; if (l && K.width(n, size) > max) { out.push(l); l = w; } else l = n; } out.push(l); } return out; };
 const dash = (d, c = '#4a3a34', w = 2.4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="7 6" stroke-linecap="round"/>`;
 
 // The verdict marks. Drawn in the art layer; the "6" of a Firebird 6 mark is lettering.
@@ -106,7 +106,7 @@ require('./standard-pages3.js')(env);
 // page frame: paper, title, number
 pages.forEach((pg, i) => {
   if (i < 2) return;
-  const n = i - 1; let s = 54; while (K.width(pg.title, s, K.brush) > 610) s--;
+  pg.title = K.tr(pg.title); const n = i - 1; let s = K.titleMax(pg.title); while (K.width(pg.title, s, K.brush) > 610) s--;
   pg.art = `<rect width="700" height="980" fill="#fffdf7"/><text class="brush" x="350" y="64" font-size="${s}" text-anchor="middle" fill="#a32418">${K.esc(pg.title)}</text>` + pg.art +
     T(n % 2 ? 665 : 35, 958, String(n).padStart(2, '0'), 24, { a: n % 2 ? 'end' : 'start', c: '#c2410c' });
 });

@@ -73,3 +73,25 @@ npm run social:standard
 The pages are in `standard-pages.js`, `standard-pages2.js` and `standard-pages3.js`, the source links in `standard-sources.js`.
 A comparison table is one `grid()` call: a row is the feature, the note on the standard, and a mark and a few words for each database.
 The marks are `yes`, `part`, `no`, `ext` (its own way, outside the standard) and `six` (merged for Firebird 6).
+
+## Translations
+
+Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, French, German, Dutch, Czech, Polish, Hungarian, Russian, Simplified Chinese and Japanese.
+A translated edition is written next to the English one, in a folder named after the language: `../it/`, `../../firebird-3-to-6/ro/` and so on.
+The language menu at the top of each book lists the languages that have a file.
+
+The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine` or `standard`.
+Each file is a JSON map from the English string to its translation. A string that is missing from the file stays in English.
+**The translations were made by machine and have not been reviewed by native speakers.** To correct one, edit the value in the JSON file and rebuild.
+
+```
+npm run i18n:collect     # after changing English text: rewrites i18n/<book>/en.json, the list of every English string
+npm run i18n:build       # builds every book in English and in every language
+node i18n.js build it    # builds English and one language
+```
+
+The build prints the English strings a language file does not cover, so after an English page changes it shows what to translate.
+A translation keeps the line count of the English text. When it is longer, its letters are drawn smaller until it fits, so keep translations close to the English length.
+To add a language, add `i18n/<book>/<code>.json` for each book and the language's name to `LANGS` in `build.js`.
+Crimson Text has no Cyrillic letters, so the Russian edition draws them in Alegreya SC, which has only capitals and small capitals.
+Neither font has Chinese or Japanese characters: those editions use a font of the reader's own system, and the build counts each such character as one em wide.

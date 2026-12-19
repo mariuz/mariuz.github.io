@@ -6,6 +6,20 @@
 <title>42 Years of Firebird: An Illustrated History, 1984–2026</title>
 <meta name="description" content="An illustrated history of the Firebird relational database: from a spare bedroom in Groton in 1984, through InterBase and Borland, to the open-source phoenix of 2026.">
 <link rel="canonical" href="https://mariuz.github.io/42-years-of-firebird/">
+<link rel="alternate" hreflang="en" href="https://mariuz.github.io/42-years-of-firebird/">
+<link rel="alternate" hreflang="it" href="https://mariuz.github.io/42-years-of-firebird/it/">
+<link rel="alternate" hreflang="ro" href="https://mariuz.github.io/42-years-of-firebird/ro/">
+<link rel="alternate" hreflang="pt-BR" href="https://mariuz.github.io/42-years-of-firebird/pt-br/">
+<link rel="alternate" hreflang="es" href="https://mariuz.github.io/42-years-of-firebird/es/">
+<link rel="alternate" hreflang="fr" href="https://mariuz.github.io/42-years-of-firebird/fr/">
+<link rel="alternate" hreflang="de" href="https://mariuz.github.io/42-years-of-firebird/de/">
+<link rel="alternate" hreflang="nl" href="https://mariuz.github.io/42-years-of-firebird/nl/">
+<link rel="alternate" hreflang="cs" href="https://mariuz.github.io/42-years-of-firebird/cs/">
+<link rel="alternate" hreflang="pl" href="https://mariuz.github.io/42-years-of-firebird/pl/">
+<link rel="alternate" hreflang="hu" href="https://mariuz.github.io/42-years-of-firebird/hu/">
+<link rel="alternate" hreflang="ru" href="https://mariuz.github.io/42-years-of-firebird/ru/">
+<link rel="alternate" hreflang="zh-cn" href="https://mariuz.github.io/42-years-of-firebird/zh-cn/">
+<link rel="alternate" hreflang="ja" href="https://mariuz.github.io/42-years-of-firebird/ja/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="42 Years of Firebird">
 <meta property="og:description" content="An illustrated history of the Firebird relational database: from a spare bedroom in Groton in 1984, through InterBase and Borland, to the open-source phoenix of 2026.">
@@ -25,7 +39,7 @@ a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}a:
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 main{max-width:1120px;margin:0 auto;padding:16px 16px 48px}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-nav{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
 nav button,nav select{font:inherit;height:44px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:6px}
 nav button{width:44px;font-size:20px;line-height:1;cursor:pointer}nav button:disabled{opacity:.35;cursor:default}
 nav select{padding:0 12px;min-width:0;max-width:270px}
@@ -33,7 +47,7 @@ nav select{padding:0 12px;min-width:0;max-width:270px}
 .js .spread:not(.on){display:none}
 .spread+.spread{margin-top:48px}.js .spread+.spread{margin-top:0}
 article{min-width:0;scroll-margin-top:90px}
-.sheet{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fffdf7;font-family:"Crimson Text",Georgia,serif}
+.sheet{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fffdf7;font-family:"Crimson Text","Alegreya SC",Georgia,serif}
 .sheet .brush{font-family:"Alegreya SC","Crimson Text",Georgia,serif}
 h2{font-size:21px;line-height:1.3;margin:22px 0 8px;font-weight:600}
 p{margin:0 0 16px}
@@ -60,6 +74,7 @@ footer div{max-width:1120px;margin:0 auto;padding:20px 16px 32px}
 <button id="prev" aria-label="Previous pages">‹</button>
 <select id="pick" aria-label="Go to pages"><option value="0">Cover</option><option value="1">Pages 1–2</option><option value="2">Pages 3–4</option><option value="3">Pages 5–6</option><option value="4">Pages 7–8</option><option value="5">Pages 9–10</option><option value="6">Pages 11–12</option><option value="7">Pages 13–14</option><option value="8">Pages 15–16</option><option value="9">Pages 17–18</option><option value="10">Pages 19–20</option><option value="11">Pages 21–22</option><option value="12">Pages 23–24</option><option value="13">Pages 25–26</option><option value="14">Page 27 and one more thing</option></select>
 <button id="next" aria-label="Next pages">›</button>
+<select id="lang" aria-label="Language"><option value="" selected lang="en">English</option><option value="it/" lang="it">Italiano</option><option value="ro/" lang="ro">Română</option><option value="pt-br/" lang="pt-br">Português (Brasil)</option><option value="es/" lang="es">Español</option><option value="fr/" lang="fr">Français</option><option value="de/" lang="de">Deutsch</option><option value="nl/" lang="nl">Nederlands</option><option value="cs/" lang="cs">Čeština</option><option value="pl/" lang="pl">Polski</option><option value="hu/" lang="hu">Magyar</option><option value="ru/" lang="ru">Русский</option><option value="zh-cn/" lang="zh-cn">简体中文</option><option value="ja/" lang="ja">日本語</option></select>
 </nav>
 <section class="spread on" aria-label="Cover">
 <article id="cover">
@@ -274,7 +289,7 @@ footer div{max-width:1120px;margin:0 auto;padding:20px 16px 32px}
 <footer><div>Published by <a href="https://mariuz.github.io/">Mariuz</a>. Get Firebird at <a href="https://firebirdsql.org/">firebirdsql.org</a>. An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.</div></footer>
 <script>
 (function(){
-  var S=[].slice.call(document.querySelectorAll('.spread')),pick=document.getElementById('pick'),prev=document.getElementById('prev'),next=document.getElementById('next'),cur=0;
+  var S=[].slice.call(document.querySelectorAll('.spread')),pick=document.getElementById('pick'),lang=document.getElementById('lang'),prev=document.getElementById('prev'),next=document.getElementById('next'),cur=0;
   function show(i,push){
     i=Math.max(0,Math.min(S.length-1,i));
     S.forEach(function(s,k){s.classList.toggle('on',k===i)});
@@ -289,8 +304,9 @@ footer div{max-width:1120px;margin:0 auto;padding:20px 16px 32px}
   }
   prev.onclick=function(){show(cur-1,1)};next.onclick=function(){show(cur+1,1)};
   pick.onchange=function(){show(+pick.value,1)};
+  if(lang)lang.onchange=function(){location.href=lang.value+location.hash};
   addEventListener('keydown',function(e){
-    if(e.altKey||e.ctrlKey||e.metaKey||e.target===pick)return;
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target===pick||e.target===lang)return;
     if(e.key==='ArrowRight'&&cur<S.length-1)show(cur+1,1);else if(e.key==='ArrowLeft'&&cur>0)show(cur-1,1);
   });
   addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);

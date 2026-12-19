@@ -25,29 +25,88 @@ function lit(c, dir = 'v') {
   return `url(#${id})`;
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const width = (t, size, f = hand) => f.getAdvanceWidth(t, size);
+// Translation. A book is drawn in English unless setLang() gives a dictionary of English string -> translation.
+// Translated words must fit where the English ones did: a paragraph keeps its number of lines and a single line
+// keeps its width, so longer translations are set a little smaller instead of spilling out of their box.
+const I18N = { dict: null, seen: new Map(), fit: new Map(), done: new Set(), missing: new Set(), out: new Set() };
+const setLang = dict => { I18N.dict = dict; };
+function tr(t) {
+  if (typeof t !== 'string' || !/[A-Za-z]{2}/.test(t) || I18N.out.has(t)) return t;
+  I18N.seen.set(t, 1);
+  const d = I18N.dict; if (!d) return t;
+  if (typeof d[t] === 'string' && d[t]) { I18N.out.add(d[t]); return d[t]; }
+  I18N.missing.add(t); return t;
+}
+// Letters the two fonts do not have. Cyrillic: Crimson Text has none, the browser falls back to Alegreya SC, so measure with it.
+// Chinese and Japanese: neither font has them, the browser uses a font of the reader's system; those characters are one em wide.
+const CYR = /[\u0400-\u04FF\u2116]+/g, WIDE = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/g, ODD = /[\u0400-\u04FF\u2116\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/;
+const rawWidth = (t, size, f) => {
+  if (!ODD.test(t)) return f.getAdvanceWidth(t, size);
+  const wide = (t.match(WIDE) || []).length; t = t.replace(WIDE, '');
+  if (f !== hand) return wide * size + f.getAdvanceWidth(t, size);
+  return wide * size + brush.getAdvanceWidth((t.match(CYR) || []).join(''), size) + hand.getAdvanceWidth(t.replace(CYR, ''), size);
+};
+// where a line may break: at a space, and between Chinese or Japanese characters (but not before closing or after opening punctuation)
+const W1 = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/;
+const pieces = w => {
+  if (!W1.test(w)) return [w];
+  const out = []; let cur = '';
+  for (const c of w) {
+    const wide = W1.test(c), shut = /[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\uFF09\u300D\u300F\u3011\u30FC\u3005]/.test(c), open = /[\uFF08\u300C\u300E\u3010]$/.test(cur);
+    if (cur && !shut && !open && (wide || W1.test(cur.slice(-1)))) { out.push(cur); cur = c; } else cur += c;
+  }
+  if (cur) out.push(cur);
+  return out;
+};
+const width = (t, size, f = hand) => rawWidth(t, size, f) * (f === hand && I18N.fit.get(t) || 1);
 const warnings = [];
 let ctx = null;
 
-function wrap(t, size, max) {
+function wrap(t, size, max, tight) {
+  t = String(t);
+  const en = wrap0(t, size, max), tt = tr(t);
+  if (tt === t) { en.forEach(l => I18N.done.add(l)); return en; }
+  // no more lines than the English; a caption or bubble (tight) grows with its words, so there also no wider
+  const room = tight ? Math.min(max, Math.max(...en.map(l => rawWidth(l, size, hand)))) : max * 0.97;
+  let L, f = 1;
+  for (; f < 2.5; f += .03) { L = wrap0(tt, size, room * f); if (L.length <= en.length) break; }
+  const sc = Math.min(1, room / Math.max(...L.map(l => rawWidth(l, size, hand))));
+  L.forEach(l => { I18N.done.add(l); if (sc < 1) I18N.fit.set(l, sc); });
+  return L;
+}
+function wrap0(t, size, max) {
   const out = [];
   for (const part of t.split('\n')) {
     let line = '';
-    for (const w of part.split(' ')) {
-      const n = line ? line + ' ' + w : w;
+    for (const word of part.split(' ')) pieces(word).forEach((w, i) => {
+      const n = line ? line + (i ? '' : ' ') + w : w;
       if (line && width(n, size) > max) { out.push(line); line = w; } else line = n;
-    }
+    });
     out.push(line);
   }
   return out;
 }
 const note = (x, y, w, h, t) => { if (ctx) ctx.boxes.push({ x, y, w, h, t }); };
-const T = (x, y, t, size = 22, o = {}) =>
+const T = (x, y, t, size = 22, o = {}) => {
+  t = String(t);
+  if (o.f === 'brush' && W1.test(tr(t))) size = +(size * .78).toFixed(2); // a Chinese or Japanese title fills the whole em: draw it smaller
+  if (I18N.fit.has(t)) size = +(size * I18N.fit.get(t)).toFixed(2);
+  else if (!I18N.done.has(t)) {
+    const tt = tr(t);
+    if (tt !== t) {
+      const f = o.f === 'brush' ? brush : hand, room = Math.max(o.max || 0, rawWidth(t, size, f) * 1.06), w = rawWidth(tt, size, f);
+      if (w > room) size = +(size * room / w).toFixed(2);
+      t = tt;
+    }
+  }
+  return text_(x, y, t, size, o);
+};
+const text_ = (x, y, t, size, o) =>
   `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${o.a || 'start'}" fill="${o.c || INK}"${o.f ? ` class="${o.f}"` : ''}${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${esc(t)}</text>`;
 
 // Yellow caption box; x,y is its top-left corner.
 function cap(x, y, t, max = 560, size = 21) {
-  const L = wrap(t, size, max), lh = size * 1.12;
+  const L = wrap(t, size, max, 1), lh = size * 1.12;
   const w = Math.max(...L.map(l => width(l, size))) + 22, h = L.length * lh + 13;
   note(x, y, w, h, t);
   return `<rect x="${x}" y="${y}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="#fbf4e3" stroke="#8a7158" stroke-width="1"/>` +
@@ -55,7 +114,7 @@ function cap(x, y, t, max = 560, size = 21) {
 }
 // Speech bubble centred at cx,cy with its tail tip at tx,ty.
 function say(cx, cy, t, max, tx, ty, size = 21) {
-  const L = wrap(t, size, max), lh = size * 1.1;
+  const L = wrap(t, size, max, 1), lh = size * 1.1;
   const w = Math.max(...L.map(l => width(l, size))) + 36, h = L.length * lh + 24;
   note(cx - w / 2, cy - h / 2, w, h, t);
   const dx = tx - cx, dy = ty - cy, d = Math.hypot(dx, dy) || 1, px = -dy / d * 7, py = dx / d * 7;
@@ -164,4 +223,6 @@ function P(x, y, w, h, bg, f) {
 }
 // Everything the page's <defs> must hold. Read it after the pages are drawn.
 const defs = () => paint + `<linearGradient id="flameA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8792a"/><stop offset=".5" stop-color="#d4481f"/><stop offset="1" stop-color="#a62a1a" stop-opacity=".75"/></linearGradient><linearGradient id="flameB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f08a2c" stop-opacity=".85"/></linearGradient><radialGradient id="vignette" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#4a2a18" stop-opacity="0"/><stop offset="1" stop-color="#4a2a18" stop-opacity=".2"/></radialGradient>` + [...tones.values()].join('') + poses();
-module.exports = { defs, tone, lit, shadow, INK, S, T, cap, say, at, p, line, el, R, wash, bird, chick, egg, nest, person, jim, ann, don, cat, crt, kbd, db, doc, table, tower, desk, sign, tree, cloud, gear, flame, arrow, burst, mail, lock, check, P, warnings, width, brush, hand, esc };
+// the largest size of a page title: Chinese and Japanese characters fill the whole em, so they start smaller
+const titleMax = t => W1.test(t) ? 40 : 54;
+module.exports = { titleMax, setLang, tr, I18N, wrap, defs, tone, lit, shadow, INK, S, T, cap, say, at, p, line, el, R, wash, bird, chick, egg, nest, person, jim, ann, don, cat, crt, kbd, db, doc, table, tower, desk, sign, tree, cloud, gear, flame, arrow, burst, mail, lock, check, P, warnings, width, brush, hand, esc };
