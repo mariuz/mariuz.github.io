@@ -379,17 +379,17 @@ page('still-rising', 'Still rising',
     cap(12, 12, 'Same idea. Same gds. Many more hands.')]));
 
 page('github', 'A new nest on GitHub',
-  'A time line with five milestones: the repository created on 16 March 2016, continuous integration in December 2019, the issue tracker moved in April 2021, a QA workflow in December 2023, and Docker images in April 2024. Below, four large numbers: 60,278 commits, 1,490 stars, 993 merged pull requests and 125 contributors.',
-  'The source code has lived in several places: CVS and then Subversion on SourceForge, and since 16 March 2016 a Git repository on GitHub. Builds on every change arrived in December 2019. In April 2021 the issue tracker moved over from JIRA, and the old reports kept their history: issue 1036, asking for constants, was first filed in 2003. A QA workflow followed in December 2023 and a repository for Docker images in April 2024. On 18 December 2026 the repository counts 60,278 commits, 1,490 stars, 993 merged pull requests and 125 contributors.',
+  'A time line with five milestones: the repository created on 16 March 2016, continuous integration in December 2019, the issue tracker moved in April 2021, a QA workflow in December 2023, and Docker images in April 2024. Below, four large numbers: 60,284 commits, 1,491 stars, 993 merged pull requests and 125 contributors.',
+  'The source code has lived in several places: CVS and then Subversion on SourceForge, and since 16 March 2016 a Git repository on GitHub. Builds on every change arrived in December 2019. In April 2021 the issue tracker moved over from JIRA, and the old reports kept their history: issue 1036, asking for constants, was first filed in 2003. A QA workflow followed in December 2023 and a repository for Docker images in April 2024. On 20 December 2026 the repository counts 60,284 commits, 1,491 stars, 993 merged pull requests and 125 contributors.',
   ['repo', 'org', 'issues', 'j2g'], () => {
     const ms = [['16 March 2016', 'The firebird repository is created on GitHub', '#f26a2e'], ['December 2019', 'CI: every change is built automatically', '#4f7d6a'], ['April 2021', 'The tracker moves from JIRA, history included', '#4a6fa5'], ['December 2023', 'A QA workflow runs the test suite', '#7a6a9a'], ['April 2024', 'firebird-docker: Docker images for Firebird', '#c9962c']];
-    const nums = [['60,278', 'commits'], ['1,490', 'stars'], ['993', 'merged pull requests'], ['125', 'contributors']];
+    const nums = [['60,284', 'commits'], ['1,491', 'stars'], ['993', 'merged pull requests'], ['125', 'contributors']];
     return P(X, 92, W, 500, '#e9f1ec', () => [
       wash(330, 250, 300, 200, '#bcd9cf') + line('M70 78V470', 5, '#4a3a34') + ms.map(([, , c], i) => `<circle cx="70" cy="${104 + i * 84}" r="13" fill="${c}" stroke="#2a211c" stroke-width="2.4"/>` + shadow(350, 140 + i * 84, 250, 5) + R(104, 74 + i * 84, 500, 62, '#fffdf4', 3) + R(104, 74 + i * 84, 9, 62, c, 2)).join(''),
       cap(12, 12, 'From SourceForge to GitHub, step by step.') + ms.map(([d, t], i) => T(126, 100 + i * 84, d, 23, { c: '#8a4a2a' }) + T(126, 126 + i * 84, t, 20)).join('')]) +
       P(X, 604, W, 322, '#fdf0d8', () => [
         wash(330, 170, 300, 110, '#ffd98a') + nums.map((_, i) => shadow(96 + (i % 2) * 250 + 100, 66 + Math.floor(i / 2) * 124 + 104, 104, 5) + R(26 + (i % 2) * 250, 66 + Math.floor(i / 2) * 124, 232, 104, '#fffdf4', 4)).join('') + at(550, 160, .42, bird({ wing: 'up' })),
-        cap(12, 12, 'The repository on 18 December 2026.') + nums.map(([n, l], i) => T(142 + (i % 2) * 250, 118 + Math.floor(i / 2) * 124, n, 40, A) + T(142 + (i % 2) * 250, 150 + Math.floor(i / 2) * 124, l, 19, { ...A, c: '#6b5a50' })).join('')]);
+        cap(12, 12, 'The repository on 20 December 2026.') + nums.map(([n, l], i) => T(142 + (i % 2) * 250, 118 + Math.floor(i / 2) * 124, n, 40, A) + T(142 + (i % 2) * 250, 150 + Math.floor(i / 2) * 124, l, 19, { ...A, c: '#6b5a50' })).join('')]);
   });
 
 page('pull-requests', 'Big features, one pull request at a time',
