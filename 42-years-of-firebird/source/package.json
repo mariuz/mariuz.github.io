@@ -17,6 +17,8 @@
     "social:dotnet": "node social.js ../../firebird-dotnet-2026/social.png",
     "build:flamerobin": "node build.js flamerobin",
     "social:flamerobin": "node social.js ../../flamerobin-2026/social.png",
+    "build:jaybird": "node build.js jaybird",
+    "social:jaybird": "node social.js ../../jaybird-2026/social.png",
     "i18n:collect": "node i18n.js collect",
     "i18n:build": "node i18n.js build"
   },

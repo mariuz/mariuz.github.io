@@ -1,6 +1,6 @@
-# Logos used in the FlameRobin book
+# Logos used in the FlameRobin and Jaybird books
 
-These files are embedded in `flamerobin-2026/` as they are: not recoloured, not redrawn, only scaled.
+These files are embedded in `flamerobin-2026/` and `jaybird-2026/` as they are: not recoloured, not redrawn, only scaled.
 
 | File | Source | Read on | Terms |
 |---|---|---|---|
@@ -10,8 +10,16 @@ These files are embedded in `flamerobin-2026/` as they are: not recoloured, not 
 SHA-256:
 
 ```
-e7a99282b2437845100db922851626d22d266f9acde74590a4693fce32cb876b  flamerobin.svg
+f0a94c5f37235cfea63b9d1e74b50dce8abaae954b680f75cb74aa4c8150b3d6  flamerobin.svg
 ff000e8d83b6164799b9158d2b485ecd2b8da7522c3ce4821c8c3ae0bef851db  ds-firebird-logo.svg
 ```
 
-Firebird is a registered trademark of the Firebird Foundation. The book is an independent page and not a publication of the Firebird Project or of the FlameRobin project.
+The checksums are those of the files as the sources serve them. `.gitattributes` in this folder switches off line-ending conversion, so that a checkout on Windows keeps them byte for byte.
+Before 20 December 2026 the checksum listed for `flamerobin.svg` (e7a99282…) was that of a Windows checkout with converted line endings, and `ds-firebird-logo.svg` was stored with converted line endings; both differ from the originals in line endings only.
+
+## Jaybird in 2026
+
+Jaybird has no logo of its own: on 20 December 2026 the repository [FirebirdSQL/jaybird](https://github.com/FirebirdSQL/jaybird), at commit 15b9dfd6, held no image file, and the manual's repository carries a Firebird logo in its theme ([`firebird_logo_400x400.png`](https://github.com/FirebirdSQL/jaybird-manual/blob/master/src/docs/theme/jaybird-pdf/images/firebird_logo_400x400.png)).
+The book `jaybird-2026/` therefore embeds one logo only, `ds-firebird-logo.svg`, under the terms in the table above; the file was downloaded again from firebirdsql.org that day and has the checksum listed.
+
+Firebird is a registered trademark of the Firebird Foundation. The books are independent pages and not publications of the Firebird Project, of the FlameRobin project or of the Jaybird developers.

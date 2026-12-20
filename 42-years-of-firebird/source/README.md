@@ -120,6 +120,23 @@ Every fact was read on 20 December 2026 from the GitHub API and a clone of the r
 This book draws no mascot. It embeds two official logos, unmodified, as data URIs outside the ink filter: the FlameRobin logo and the Firebird logo. Their sources, dates, checksums and terms of use are in `logos/README.md`.
 It is translated into the same fifteen languages as the other books (`i18n/flamerobin/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 
+## An eighth book: Jaybird in 2026
+
+`jaybird.js` draws [Jaybird in 2026](https://mariuz.github.io/jaybird-2026/): a year in [Jaybird](https://github.com/FirebirdSQL/jaybird), the JDBC driver for Firebird:
+the seven maintenance releases of Jaybird 5 and 6, JDBC 4.5 and Java 26 support, what is merged for Jaybird 7 and what is open, the seven design proposals of the year,
+a compatibility table, the issues and pull requests with their numbers and authors, how the driver is tested, and the projects around it. It is written to `../../jaybird-2026/`.
+
+```
+npm run build:jaybird
+npm run social:jaybird
+```
+
+The pages are in `jaybird-pages.js`, `jaybird-pages2.js` and `jaybird-pages3.js`, the source links in `jaybird-sources.js`; the scene helpers come from `rust-kit.js`.
+Every fact was read on 20 December 2026 from the GitHub API and a clone of the repository, with master at commit 15b9dfd6, Branch_6_0 at 831410ca and Branch_5_0 at c105c74f, and from Maven Central and firebirdsql.org. To refresh the book, change the commits in `jaybird-sources.js` and re-check each page.
+This book draws no mascot. Jaybird has no logo of its own, so the book embeds one official logo, unmodified: the Firebird logo. Its source, date, checksum and terms of use are in `logos/README.md`.
+Jaybird does not accept AI-generated contributions (its `CONTRIBUTING.md`); the book says so and is not a contribution to Jaybird.
+It is translated into the same fifteen languages as the other books (`i18n/jaybird/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
+
 ## Translations
 
 Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, French, German, Dutch, Czech, Polish, Hungarian, Russian, Simplified Chinese, Japanese, Korean and Turkish.
