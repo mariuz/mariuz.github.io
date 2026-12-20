@@ -143,6 +143,7 @@ It is translated into the same fifteen languages as the other books (`i18n/jaybi
 
 Every book has a page or a spread of GitHub numbers for the project it is about. The history, the .NET book, the FlameRobin book and the Jaybird book carry them in their own pages.
 The other four (drivers, 3 to 6, vs PostgreSQL, Rust) get a two-page spread from `stats-pages.js`, placed before the last two pages of the book: counts on one page, commits in 2026 on the other.
+The .NET book gets a spread from it too, beside its own page on the year: counts for the whole repository and commits year by year since 2006 (the `history` part of `stats-data.json`).
 The numbers are in `stats-data.json`, read from the GitHub API on the date in its `read` field. `node stats-fetch.js` reads them again (it needs the `gh` command, signed in); the pages and their texts take the numbers from that file, but a few sentences name the busiest months and the leaders in words, so read the texts in `stats-pages.js` again after a new fetch.
 GitHub counts contributors by the e-mail addresses on commits, so that number is approximate. PostgreSQL’s repository on GitHub is a mirror, so it has no issue or pull request counts.
 

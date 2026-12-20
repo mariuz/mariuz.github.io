@@ -441,5 +441,39 @@
    "total": 54300,
    "head": "a75ef8e9"
   }
+ },
+ "history": {
+  "FirebirdSQL/NETProvider": {
+   "from": 2006,
+   "years": [
+    12,
+    244,
+    217,
+    165,
+    95,
+    28,
+    128,
+    105,
+    166,
+    410,
+    385,
+    189,
+    97,
+    267,
+    93,
+    188,
+    102,
+    27,
+    31,
+    27,
+    44
+   ],
+   "first": "2006-12-18",
+   "issuesAll": 1216,
+   "prsAll": 101,
+   "mergedAll": 45,
+   "releasesAll": 44,
+   "tags": 94
+  }
  }
 }

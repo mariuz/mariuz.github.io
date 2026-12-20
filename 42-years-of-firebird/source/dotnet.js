@@ -43,6 +43,7 @@ page('cover', 'Firebird and .NET in 2026',
 
 const tools = { page, sheet, pages, SRC, meta, D, logo };
 for (const f of ['./dotnet-pages.js', './dotnet-pages2.js']) require(f)(tools);
+require('./stats-pages.js')('dotnet', { page, SRC, pages });
 
 if (pages.length % 2) { K.warnings.push('odd number of pages: a blank one was added'); pages.push({ slug: 'blank', title: 'Blank', alt: '', text: '', src: [], art: '' }); }
 // page frame: paper, title, number

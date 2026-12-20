@@ -9,7 +9,9 @@ const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0,
 const YEAR = 2026, REPOS = ['FirebirdSQL/firebird', 'postgres/postgres', 'FirebirdSQL/jaybird', 'FirebirdSQL/NETProvider', 'FirebirdSQL/python3-driver', 'FirebirdSQL/php-firebird', 'FirebirdSQL/firebird-odbc-driver', 'FirebirdSQL/fbx', 'hgourvest/node-firebird', 'asfernandes/node-firebird-drivers', 'fernandobatels/rsfbclient', 'mariuz/perl-dbd-firebird', 'nakagami/firebirdsql', 'asfernandes/fb-cpp', 'MrSpockDe/laravel-firebird', 'madorin/fibplus', 'MWASoftware/ibx4lazarus', 'rowland/fb', 'nakagami/firebirdex', 'mariuz/cl-firebird', 'mariuz/fire-crab', 'nakagami/pyfirebirdsql'];
 // commits month by month: a repository, or repository@branch
 const MONTHLY = ['FirebirdSQL/firebird', 'postgres/postgres', 'mariuz/fire-crab', 'FirebirdSQL/firebird@v5.0-release', 'FirebirdSQL/firebird@v4.0-release', 'FirebirdSQL/firebird@B3_0_Release'];
-const repos = {}, monthly = {};
+// all the years of one repository: commits year by year, and counts over its whole life
+const HISTORY = ['FirebirdSQL/NETProvider'];
+const repos = {}, monthly = {}, history = {};
 for (const r of REPOS) {
   const j = JSON.parse(gh(['repos/' + r]));
   repos[r] = { stars: j.stargazers_count, forks: j.forks_count, watchers: j.subscribers_count, commits: count(`repos/${r}/commits?per_page=1`),
@@ -24,4 +26,10 @@ for (const spec of MONTHLY) {
     total: count(`repos/${r}/commits?per_page=1${b}`), head: gh([`repos/${r}/commits/${sha || 'HEAD'}`, '--jq', '.sha[0:8]']).trim() };
   console.log(spec, JSON.stringify(monthly[spec]));
 }
-fs.writeFileSync(path.join(__dirname, 'stats-data.json'), JSON.stringify({ read: new Date().toISOString().slice(0, 10), repos, monthly }, null, 1) + '\n');
+for (const r of HISTORY) {
+  const first = gh([`repos/${r}/commits?per_page=1&page=${repos[r].commits}`, '--jq', '.[0].commit.author.date']).slice(0, 10), from = +first.slice(0, 4);
+  history[r] = { from, years: Array.from({ length: YEAR - from + 1 }, (_, i) => count(`repos/${r}/commits?per_page=1&since=${from + i}-01-01T00:00:00Z&until=${from + i + 1}-01-01T00:00:00Z`)), first,
+    issuesAll: search(`repo:${r} is:issue`), prsAll: search(`repo:${r} is:pr`), mergedAll: search(`repo:${r} is:pr is:merged`), releasesAll: count(`repos/${r}/releases?per_page=1`), tags: count(`repos/${r}/tags?per_page=1`) };
+  console.log(r, JSON.stringify(history[r]));
+}
+fs.writeFileSync(path.join(__dirname, 'stats-data.json'), JSON.stringify({ read: new Date().toISOString().slice(0, 10), repos, monthly, history }, null, 1) + '\n');

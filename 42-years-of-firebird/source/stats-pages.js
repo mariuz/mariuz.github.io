@@ -1,4 +1,4 @@
-// A "GitHub in numbers" spread for the books that had none: drivers, engine (3 to 6), standard (vs PostgreSQL) and rust.
+// A "GitHub in numbers" spread for drivers, engine (3 to 6), standard (vs PostgreSQL), rust and dotnet (whose own numbers page counts only the year).
 // The numbers are in stats-data.json, written by stats-fetch.js from the GitHub API on the date in its "read" field.
 // Use: require('./stats-pages.js')('engine', { page, SRC, pages }) after the book's last page; the two pages are placed as a spread before the last two pages.
 const { K, X, W, scene, tints } = require('./rust-kit.js'), { P, wash } = K;
@@ -119,6 +119,38 @@ const books = {
           ['Contributors', n(c.contributors), n(f.contributors)],
           ['Stars', n(c.stars), n(f.stars)]], { size: 18, pad: 10 })],
         [470, s => s.cap('Firebird: commits on master in 2026').bars(24, 66, months('FirebirdSQL/firebird'), { lw: 120, bw: 360, step: 32, size: 19, bh: 18, c: C.fb }), 1],
+      ]);
+  },
+
+  dotnet({ sheet, SRC }) {
+    const r = 'FirebirdSQL/NETProvider', d = R[r], h = D.history[r], last = h.from + h.years.length - 1;
+    const off = [['NETProvider', r, C.fb], ['jaybird', 'FirebirdSQL/jaybird', C.gold], ['firebird-odbc-driver', 'FirebirdSQL/firebird-odbc-driver', C.gold], ['php-firebird', 'FirebirdSQL/php-firebird', C.gold], ['python3-driver', 'FirebirdSQL/python3-driver', C.gold], ['fbx', 'FirebirdSQL/fbx', C.gold]];
+    Object.assign(SRC, {
+      ghnet: ['FirebirdSQL/NETProvider (GitHub)', gh(r)], ghnetc: ['Commits on master (GitHub)', gh(r + '/commits/master')], ghnetg: ['Contributors graph (GitHub)', gh(r + '/graphs/contributors')],
+      ghneti: ['Issues, open and closed (GitHub)', gh(r + '/issues?q=is%3Aissue')], ghnetp: ['Pull requests, open and closed (GitHub)', gh(r + '/pulls?q=is%3Apr')], ghnetr: ['Releases (GitHub)', gh(r + '/releases')], ghnett: ['Tags (GitHub)', gh(r + '/tags')],
+      ghnet1: ['The first commit, 18 December 2006 (GitHub)', gh(r + '/commit/42793a98')],
+    });
+    off.slice(1).forEach(([l, k], i) => { SRC['ghoff' + i] = [k + ' (GitHub)', gh(k)]; });
+    sheet('gh-numbers', 'On GitHub: the numbers',
+      `Two drawings. First, a table of counts for the repository FirebirdSQL/NETProvider on ${DAY}: on GitHub since 24 August 2017, first commit dated 18 December 2006, ${n(d.commits)} commits on master, ${n(d.contributors)} contributors, ${n(d.stars)} stars, ${n(d.forks)} forks, ${n(d.watchers)} watchers, ${n(h.issuesAll)} issues of which ${n(d.openIssues)} are open, ${n(h.prsAll)} pull requests of which ${n(h.mergedAll)} were merged, ${n(h.releasesAll)} releases and ${n(h.tags)} tags. Second, a bar chart of stars for the six drivers kept by the Firebird project: ${off.map(([l, k]) => `${l} ${n(R[k].stars)}`).join(', ')}.`,
+      `An earlier page counted the year; this one counts the whole repository, through the GitHub API on ${DAY}. FirebirdSQL/NETProvider holds ${n(d.commits)} commits on master, and GitHub finds ${n(d.contributors)} contributors among them, going by the e-mail addresses on commits, so the number is approximate. Over the years ${n(h.issuesAll)} issues were filed and ${n(d.openIssues)} are open. Pull requests are far fewer: ${n(h.prsAll)} in all, ${n(h.mergedAll)} of them merged. More than half of those merges, ${n(d.merged2026)}, happened in 2026. There are ${n(h.releasesAll)} releases on GitHub and ${n(h.tags)} tags. Among the six drivers kept by the Firebird project this one has the most stars. Stars are a rough sign of how many people have noticed a project, not of how many use it: a package installed from NuGet is rarely starred.`,
+      ['ghnet', 'ghnetc', 'ghnetg', 'ghneti', 'ghnetp', 'ghnetr', 'ghnett', 'ghnet1', ...off.slice(1).map((_, i) => 'ghoff' + i)], [
+        [470, s => s.cap(`FirebirdSQL/NETProvider, counted on ${DAY}`).grid(15, 62, 600, [0, 330], ['What', 'Count'], [
+          ['On GitHub since', '24 August 2017'],
+          ['First commit in its history', '18 December 2006'],
+          ['Commits on master', n(d.commits)],
+          ['Contributors, as GitHub counts them', n(d.contributors)],
+          ['Stars, forks, watchers', `${n(d.stars)}, ${n(d.forks)}, ${n(d.watchers)}`],
+          ['Issues: all, and open today', `${n(h.issuesAll)} and ${n(d.openIssues)}`],
+          ['Pull requests: all, and merged', `${n(h.prsAll)} and ${n(h.mergedAll)}`],
+          ['Releases and tags', `${n(h.releasesAll)} and ${n(h.tags)}`]], { size: 19, pad: 11 })],
+        [352, s => s.cap('Stars: the six official Firebird drivers').bars(24, 78, off.map(([l, k, c]) => [l, R[k].stars, n(R[k].stars), c]), { lw: 210, bw: 300, step: 42, size: 20, bh: 22 }), 1],
+      ]);
+    sheet('gh-years', 'On GitHub: twenty years of commits',
+      `A bar chart of commits on master for each year from ${h.from} to ${last}: ` + h.years.map((v, i) => `${h.from + i}, ${n(v)}`).join('; ') + `. ${last} is counted to 20 December.`,
+      `The repository came to GitHub in August 2017, and it brought its history along. The oldest commit is dated 18 December 2006 and records the import of the sources into a Subversion repository; what came before that date is not in this history. Twenty-one calendar years are drawn here. The busiest were 2015 and 2016, with ${n(h.years[9])} and ${n(h.years[10])} commits. Since 2023 no year has reached fifty, and 2026, with ${n(h.years[20])}, is the busiest of the last four. A commit is placed in the year of its date as GitHub reports it; 2026 runs to 20 December.`,
+      ['ghnetc', 'ghnet1', 'ghnetg'], [
+        [834, s => s.cap('Commits on master, year by year').bars(24, 60, h.years.map((v, i) => [String(h.from + i), v, i === h.years.length - 1 ? `${n(v)}, to 20 December` : n(v), i === h.years.length - 1 ? C.fb : h.from + i < 2017 ? C.grey : C.teal]), { lw: 70, bw: 380, step: 34.5, size: 18, bh: 18 }).t(24, 812, 'grey: before the repository was on GitHub · teal: on GitHub · red: 2026', 16, { c: '#6b5a50', max: 580 })],
       ]);
   },
 
