@@ -140,9 +140,28 @@ This book draws no mascot. Jaybird has no logo of its own, so the book embeds on
 Jaybird does not accept AI-generated contributions (its `CONTRIBUTING.md`); the book says so and is not a contribution to Jaybird.
 It is translated into the same fifteen languages as the other books (`i18n/jaybird/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 
+## A ninth book: Firebird and Python in 2026
+
+`python.js` draws [Firebird and Python in 2026](https://mariuz.github.io/firebird-python-2026/): a year of Firebird in Python:
+[firebird-driver](https://github.com/FirebirdSQL/python3-driver), the official driver on the client library, and its companions; [firebirdsql](https://github.com/nakagami/pyfirebirdsql), the driver in pure Python;
+a side by side comparison of the two; the [SQLAlchemy dialect](https://github.com/fdcastel/sqlalchemy-firebird) and the two newer ones; the [Django backend](https://github.com/maxirobaina/django-firebird) and the others, with which are maintained;
+the legacy driver fdb; the projects around; PyPI; the numbers on GitHub; who did the work; and what is open or not confirmed. It is written to `../../firebird-python-2026/`.
+
+```
+npm run build:python
+npm run social:python
+```
+
+The pages are in `python-pages.js`, `python-pages2.js` and `python-pages3.js`, the source links in `python-sources.js`; the scene helpers come from `rust-kit.js`.
+Every fact was read on 20 December 2026 from the GitHub API, the repositories (python3-driver at commit 3c859c6, pyfirebirdsql at e8763a2, sqlalchemy-firebird at 0286940, django-firebird at 96a58a8), the PyPI JSON API and pypistats.org.
+Release dates are PyPI upload dates in UTC. The monthly commit counts are in `python.js`; to refresh the book, re-read each page against its sources.
+This book draws no mascot. It embeds two official logos, unmodified, as data URIs outside the ink filter: the Firebird logo and the Python logo. Their sources, dates, checksums and terms of use are in `logos/README.md`.
+The publisher of this site is the author of some of the commits and releases the book counts (in django-firebird and pyfirebirdsql); the book says so on its pages.
+It is translated into the same fifteen languages as the other books (`i18n/python/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
+
 ## GitHub numbers in every book
 
-Every book has a page or a spread of GitHub numbers for the project it is about. The history, the .NET book, the FlameRobin book and the Jaybird book carry them in their own pages.
+Every book has a page or a spread of GitHub numbers for the project it is about. The history, the .NET book, the FlameRobin book, the Jaybird book and the Python book carry them in their own pages.
 The other four (drivers, 3 to 6, vs PostgreSQL, Rust) get a two-page spread from `stats-pages.js`, placed before the last two pages of the book: counts on one page, commits in 2026 on the other.
 The .NET book gets a spread from it too, beside its own page on the year: counts for the whole repository and commits year by year since 2006 (the `history` part of `stats-data.json`).
 The numbers are in `stats-data.json`, read from the GitHub API on the date in its `read` field. `node stats-fetch.js` reads them again (it needs the `gh` command, signed in); the pages and their texts take the numbers from that file, but a few sentences name the busiest months and the leaders in words, so read the texts in `stats-pages.js` again after a new fetch.
@@ -154,7 +173,7 @@ Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, Fr
 A translated edition is written next to the English one, in a folder named after the language: `../it/`, `../../firebird-3-to-6/ro/` and so on.
 The language menu at the top of each book lists the languages that have a file.
 
-The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard`, `rust`, `dotnet`, `flamerobin` or `jaybird`.
+The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard`, `rust`, `dotnet`, `flamerobin`, `jaybird` or `python`.
 Each file is a JSON map from the English string to its translation. A string that is missing from the file stays in English.
 **The translations were made by machine and have not been reviewed by native speakers.** To correct one, edit the value in the JSON file and rebuild.
 
