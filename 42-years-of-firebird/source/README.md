@@ -103,7 +103,7 @@ npm run social:dotnet
 
 The pages are in `dotnet-pages.js` and `dotnet-pages2.js`, the source links in `dotnet-sources.js`; the scene helpers come from `rust-kit.js`.
 It draws no phoenix of its own: where the history book has the mascot, it embeds the official Firebird logo, unmodified, as a data URI outside the ink filter (the `logo()` helper in `dotnet.js`; source, checksum and terms in `logos/README.md`).
-Every fact was read on 19 December 2026 from the GitHub API of the repository, with master at commit 7d395739, and from NuGet. To refresh the book, change the commit in `dotnet-sources.js` and re-check each page.
+Every fact was read on 19 December 2026 and checked again on 20 December from the GitHub API of the repository, with master at commit 7d395739, and from NuGet. To refresh the book, change the commit in `dotnet-sources.js` and re-check each page.
 It is translated into the same fifteen languages as the other books (`i18n/dotnet/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 
 ## A seventh book: FlameRobin in 2026

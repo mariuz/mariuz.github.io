@@ -91,7 +91,7 @@ sheet('types', 'Firebird 4 numbers and dates',
       s.cap('Six open pull requests by F.D.Castel, 7 November 2026');
       const L = [['#1304', 'DECFLOAT that does not fit: throw, do not corrupt'], ['#1305', 'Large NUMERIC and DECIMAL read exactly'], ['#1306', 'FbDecFloat conversions from decimal, double, float'], ['#1307', 'DECFLOAT accepts and returns ordinary .NET numbers'], ['#1308', '.NET 11: Decimal32, Decimal64, Decimal128 accepted'], ['#1309', 'Option DecFloat Type=Ieee754 returns them']];
       L.forEach(([n, t], i) => { s.tag(24, 62 + i * 62, 84, n, i > 3 ? D.net : D.open, { h: 40, size: 19 }).t(124, 88 + i * 62, t, 19, { max: 470 }); if (i > 1 && i < 5) s.arr(66, 104 + i * 62, 66, 120 + i * 62, '#4a3a34', 3); });
-      s.t(24, 462, 'Amber: fixes. Purple: new, for .NET 11 only.', 17, { c: MUT }).t(24, 486, 'All six were open on 19 December 2026.', 17, { c: MUT }).bird(506, 404, .42, 'hold');
+      s.t(24, 462, 'Amber: fixes. Purple: new, for .NET 11 only.', 17, { c: MUT }).t(24, 486, 'All six were open on 20 December 2026.', 17, { c: MUT }).bird(506, 404, .42, 'hold');
     }, 1],
   ]);
 
@@ -107,7 +107,7 @@ sheet('cancel', 'Cancelling, pooling and broken connections',
       s.arr(470, 160, 510, 160).a(at(516, 112, 1, db(86, 96, D.fb, '', 20)));
       s.t(336, 232, 'torn packets reach the server', 18, { c: D.red }).t(336, 258, '#1317: the cancel goes out on its own', 17, { c: MUT, max: 280 });
     }],
-    [522, s => s.cap('Open, 19 December 2026').grid(15, 60, 600, [0, 84, 452], ['Number', 'What', 'By'], [
+    [522, s => s.cap('Open, 20 December 2026').grid(15, 60, 600, [0, 84, 452], ['Number', 'What', 'By'], [
       ['#1316', 'Cancelling from another thread corrupts the connection; with CancelAfter it ends the process', 'F.D.Castel'],
       ['#1317', 'The fix: the cancel is sent out of band, under the same lock as other writes', 'F.D.Castel'],
       ['#1281', 'An already cancelled token fails the next call and can poison the pool', 'igor-tkachev'],
@@ -206,15 +206,15 @@ sheet('people', 'The people of 2026',
 
 sheet('next', 'What is open, and where to follow it',
   'Two drawings. First, a table of five lines of open work: the release of FirebirdClient 11, the wire, numbers, robustness and the EF Core provider. Second, the official Firebird logo beside a list of places to follow the project.',
-  'Nothing on this page is a promise. It is what was open on 19 December 2026, sorted by this book, not by the project. The largest single item is a release: FirebirdClient 11 has been an alpha for a year, and master now holds a year of fixes on top of it; no date is announced. On the wire, protocols 17 to 19 with inline blobs and the ChaCha ciphers each have a pull request. For numbers, the DECFLOAT and large NUMERIC series waits for review. For robustness, the cancellation and pool reports are the ones production users feel most. In the EF Core provider, the next version already has an identifier length option, new translations and EF Core 11.0.1 merged; open are NativeAOT support for compiled models (#1295) and a migration snapshot fix for owned types (#1313); JSON columns and collections in a column remain unsupported. Some facts could not be confirmed here: no roadmap document exists in the repository, and whether Firebird 6 needs provider changes is not stated anywhere this book looked. The earlier books on this site cover Firebird’s history, all its drivers, the engine from version 3 to 6, Firebird against PostgreSQL, and Firebird in Rust.',
+  'Nothing on this page is a promise. It is what was open on 20 December 2026, sorted by this book, not by the project. The largest single item is a release: FirebirdClient 11 has been an alpha for a year, and master now holds a year of fixes on top of it; no date is announced. On the wire, protocols 17 to 19 with inline blobs and the ChaCha ciphers each have a pull request. For numbers, the DECFLOAT and large NUMERIC series waits for review. For robustness, the cancellation and pool reports are the ones production users feel most. In the EF Core provider, the next version already has an identifier length option, new translations and EF Core 11.0.1 merged; open are NativeAOT support for compiled models (#1295) and a migration snapshot fix for owned types (#1313); JSON columns and collections in a column remain unsupported. Some facts could not be confirmed here: no roadmap document exists in the repository, and whether Firebird 6 needs provider changes is not stated anywhere this book looked. The earlier books on this site cover Firebird’s history, all its drivers, the engine from version 3 to 6, Firebird against PostgreSQL, and Firebird in Rust.',
   ['ms104', 'ms109', 'openpr', 'p1314', 'p1315', 'p1304', 'p1317', 'p1295', 'p1313', 'repo', 'releases', 'list', 'home', 'ngAdo', 'ngEf', 'book1', 'book2', 'book3', 'book4', 'book5'], [
-    [440, s => s.cap('Open on 19 December 2026').grid(15, 62, 600, [0, 150], ['Line of work', 'What is open'], [
+    [440, s => s.cap('Open on 20 December 2026').grid(15, 62, 600, [0, 150], ['Line of work', 'What is open'], [
       ['A release', 'FirebirdClient 11.0.0: an alpha since December 2025; no date announced'],
       ['The wire', 'protocols 17 to 19 and inline blobs (#1314); ChaCha (#1315)'],
       ['Numbers', 'DECFLOAT, large NUMERIC, the .NET 11 decimal types (#1304 to #1309)'],
       ['Robustness', 'cancellation (#1317), the pool (#1270, #1281), compression (#1293)'],
       ['EF Core provider', 'NativeAOT compiled models (#1295); owned types in snapshots (#1313)']], { size: 18, pad: 11, marks: [D.ado, D.open, D.open, D.red, D.ef] })],
     [382, s => s.cap('Where to follow it').list(24, 92, ['github.com/FirebirdSQL/NETProvider', 'Releases and milestones on GitHub', 'The three packages on NuGet', 'The firebird-net-provider mailing list', 'tabsoverspaces.com, the maintainer’s blog'], 44, 20, 380)
-      .bird(448, 150, .6, 'up').t(24, 340, 'Read on 19 December 2026; master at commit 7d395739.', 18, { c: MUT, max: 420 }), 1],
+      .bird(448, 150, .6, 'up').t(24, 340, 'Read on 20 December 2026; master at commit 7d395739.', 18, { c: MUT, max: 420 }), 1],
   ]);
 };

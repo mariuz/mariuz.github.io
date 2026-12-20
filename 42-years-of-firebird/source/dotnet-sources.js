@@ -1,4 +1,4 @@
-// Source links of the sixth book, Firebird and .NET in 2026. Everything was read on 19 December 2026; master was at commit 7d395739.
+// Source links of the sixth book, Firebird and .NET in 2026. Everything was read on 20 December 2026; master was at commit 7d395739.
 const GH = 'https://github.com/FirebirdSQL/NETProvider', AT = GH + '/blob/7d395739/', NG = 'https://www.nuget.org/packages/', API = 'https://api.nuget.org/v3/registration5-gz-semver2/';
 const pr = (n, t) => [`Pull request #${n}: ${t}`, `${GH}/pull/${n}`], is = (n, t) => [`Issue #${n}: ${t}`, `${GH}/issues/${n}`], cm = (h, t) => [`Commit ${h}: ${t}`, `${GH}/commit/${h}`];
 module.exports = {
