@@ -1,4 +1,4 @@
-// Firebird and Python in 2026, pages 20 to 25: Django, the legacy drivers, the projects around, PyPI, the numbers on GitHub, the people, what is open.
+// Firebird and Python in 2026, pages 19 to 26: Django, the legacy drivers, the projects around, PyPI, the numbers on GitHub, the people, what is open.
 const { K, A, MUT, CODE } = require('./rust-kit.js');
 const { T, at, el, R, wash, shadow, check, tone, line } = K;
 module.exports = ({ page, sheet, D, logo, M }) => {
