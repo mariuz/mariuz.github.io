@@ -104,6 +104,22 @@ The pages are in `dotnet-pages.js` and `dotnet-pages2.js`, the source links in `
 Every fact was read on 19 December 2026 from the GitHub API of the repository, with master at commit 7d395739, and from NuGet. To refresh the book, change the commit in `dotnet-sources.js` and re-check each page.
 It is translated into the same fifteen languages as the other books (`i18n/dotnet/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 
+## A seventh book: FlameRobin in 2026
+
+`flamerobin.js` draws [FlameRobin in 2026](https://mariuz.github.io/flamerobin-2026/): a year in [FlameRobin](https://github.com/mariuz/flamerobin), the open-source administration tool for Firebird:
+the releases from 0.9.15 to 26.12.13, the move from IBPP to fb-cpp, Firebird 4, 5 and 6 support, the editor, the grid, the packages, the pull requests with their numbers and authors,
+where the project is quiet, and what is open. It is written to `../../flamerobin-2026/`.
+
+```
+npm run build:flamerobin
+npm run social:flamerobin
+```
+
+The pages are in `flamerobin-pages.js`, `flamerobin-pages2.js` and `flamerobin-pages3.js`, the source links in `flamerobin-sources.js`; the scene helpers come from `rust-kit.js`.
+Every fact was read on 20 December 2026 from the GitHub API and a clone of the repository, with master at commit c32609aa, and from flamerobin.org, the Snap Store, Repology and firebirdsql.org. To refresh the book, change the commit in `flamerobin-sources.js` and re-check each page.
+This book draws no mascot. It embeds two official logos, unmodified, as data URIs outside the ink filter: the FlameRobin logo and the Firebird logo. Their sources, dates, checksums and terms of use are in `logos/README.md`.
+It is translated into the same fifteen languages as the other books (`i18n/flamerobin/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
+
 ## Translations
 
 Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, French, German, Dutch, Czech, Polish, Hungarian, Russian, Simplified Chinese, Japanese, Korean and Turkish.
