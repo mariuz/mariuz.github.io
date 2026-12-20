@@ -335,6 +335,7 @@ page('glance', 'The year at a glance',
       rows.map((r, i) => T(72, 132 + i * 40, r[0], 22) + T(190, 132 + i * 40, r[1], 21, { c: '#4a3a34' }) + T(400, 132 + i * 40, r[2], 21) + T(498, 132 + i * 40, r[3], 20, { c: '#6b5a50' })).join('') + T(52, 803, 'gold: official · teal: community', 17, { c: '#6b5a50' })]);
   });
 
+require('./stats-pages.js')('drivers', { page, SRC, pages });
 // page frame: paper, title, number
 pages.forEach((pg, i) => {
   if (i < 2) return;

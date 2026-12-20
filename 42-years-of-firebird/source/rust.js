@@ -39,6 +39,7 @@ page('cover', 'Firebird in Rust',
 const tools = { page, sheet, pages, SRC, meta };
 for (const f of ['./rust-pages.js', './rust-pages2.js', './rust-pages3.js']) if (require('fs').existsSync(__dirname + f.slice(1))) require(f)(tools);
 
+require('./stats-pages.js')('rust', { page, SRC, pages });
 if (pages.length % 2) { K.warnings.push('odd number of pages: a blank one was added'); pages.push({ slug: 'blank', title: 'Blank', alt: '', text: '', src: [], art: '' }); }
 // page frame: paper, title, number
 pages.forEach((pg, i) => {

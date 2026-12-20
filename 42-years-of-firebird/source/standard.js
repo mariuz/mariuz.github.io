@@ -7,7 +7,7 @@ const meta = {
   dir: 'firebird-vs-postgresql', title: 'Firebird vs PostgreSQL vs the SQL Standard: A Picture Book of Who Supports What',
   short: 'Firebird vs PostgreSQL vs the SQL standard', h1: 'Firebird vs PostgreSQL vs the SQL standard: who supports what',
   desc: 'A page-by-page comparison of Firebird 5 and PostgreSQL 19 against the ISO SQL standard, with what is coming in Firebird 6 and PostgreSQL 20: data types, DDL, queries, procedural SQL, transactions, SQL/JSON, SQL/MED, property graphs, the wire protocols, server architecture, embedded use and WebAssembly builds.',
-  social: [0, 9, 31], last: 0,
+  social: [0, 9, 33], last: 0,
 };
 const pages = [];
 const SRC = require('./standard-sources.js');
@@ -105,6 +105,7 @@ require('./standard-pages.js')(env);
 require('./standard-pages2.js')(env);
 require('./standard-pages3.js')(env);
 
+require('./stats-pages.js')('standard', { page, SRC, pages });
 // page frame: paper, title, number
 pages.forEach((pg, i) => {
   if (i < 2) return;

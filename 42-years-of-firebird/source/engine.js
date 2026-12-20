@@ -671,6 +671,7 @@ sheet('glance', 'At a glance',
     [262, s => s.cap('Where to look next').list(24, 80, ['The release notes: one book for each version', 'The roadmap: every Firebird 6 item and its state', 'firebird-devel: where designs are argued out'], 40, 20, 420).bird(496, 92, .52, 'up')],
   ]);
 
+require('./stats-pages.js')('engine', { page, SRC, pages });
 // page frame: paper, title, number
 pages.forEach((pg, i) => {
   if (i < 2) return;
