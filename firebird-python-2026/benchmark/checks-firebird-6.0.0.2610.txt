@@ -1,0 +1,46 @@
+firebirdsql 1.5.1      server                                              INFO 6.0.0, ChaCha64
+firebirdsql 1.5.1      engine version                                      PASS 
+firebirdsql 1.5.1      BIGINT parameter                                    PASS 
+firebirdsql 1.5.1      INT128 parameter, small value                       PASS 
+firebirdsql 1.5.1      INT128 parameter, 2**100                            FAIL stored 1267650600228229401496703205376, read 0
+firebirdsql 1.5.1      NUMERIC(38,6) parameter                             FAIL stored Decimal('12345678901234567890.123456'), read Decimal('-7484280360333.952320')
+firebirdsql 1.5.1      DECFLOAT(34) parameter                              PASS 
+firebirdsql 1.5.1      BOOLEAN parameter                                   PASS 
+firebirdsql 1.5.1      DATE and TIMESTAMP parameter                        PASS 
+firebirdsql 1.5.1      VARCHAR UTF8 parameter, non-ASCII                   PASS 
+firebirdsql 1.5.1      text BLOB parameter                                 PASS 
+firebirdsql 1.5.1      binary BLOB parameter, ASCII bytes                  PASS 
+firebirdsql 1.5.1      binary BLOB parameter, any bytes                    FAIL OperationalError: Malformed string
+firebirdsql 1.5.1      VARCHAR OCTETS parameter, any bytes                 FAIL OperationalError: Malformed string
+firebirdsql 1.5.1      TIMESTAMP WITH TIME ZONE read                       PASS 
+firebirdsql 1.5.1      read VARCHAR CHARACTER SET NONE, UTF8 connection    FAIL DataError: arithmetic exception, numeric overflow, or string truncation string right truncation expected length 10, actual 15
+firebirdsql 1.5.1      read a system table text column                     PASS 
+firebirdsql 1.5.1      read RDB$CONSTRAINT_TYPE                            FAIL DataError: arithmetic exception, numeric overflow, or string truncation string right truncation expected length 2, actual 11
+firebirdsql 1.5.1      temporary BLOB: cast(... as blob)                   PASS 
+firebirdsql 1.5.1      executemany, 2,000 rows                             PASS 
+firebirdsql 1.5.1      Firebird 6 schemas: table and procedure in a schema PASS 
+firebirdsql 1.5.1      monitoring tables                                   PASS 
+firebird-driver 2.1.2  server                                              INFO 6.0.0, ChaCha64
+firebird-driver 2.1.2  engine version                                      PASS 
+firebird-driver 2.1.2  BIGINT parameter                                    PASS 
+firebird-driver 2.1.2  INT128 parameter, small value                       PASS 
+firebird-driver 2.1.2  INT128 parameter, 2**100                            PASS 
+firebird-driver 2.1.2  NUMERIC(38,6) parameter                             PASS 
+firebird-driver 2.1.2  DECFLOAT(34) parameter                              PASS 
+firebird-driver 2.1.2  BOOLEAN parameter                                   PASS 
+firebird-driver 2.1.2  DATE and TIMESTAMP parameter                        PASS 
+firebird-driver 2.1.2  VARCHAR UTF8 parameter, non-ASCII                   PASS 
+firebird-driver 2.1.2  text BLOB parameter                                 PASS 
+firebird-driver 2.1.2  binary BLOB parameter, ASCII bytes                  PASS 
+firebird-driver 2.1.2  binary BLOB parameter, any bytes                    PASS 
+firebird-driver 2.1.2  VARCHAR OCTETS parameter, any bytes                 PASS 
+firebird-driver 2.1.2  TIMESTAMP WITH TIME ZONE read                       PASS 
+firebird-driver 2.1.2  read VARCHAR CHARACTER SET NONE, UTF8 connection    PASS 
+firebird-driver 2.1.2  read a system table text column                     PASS 
+firebird-driver 2.1.2  read RDB$CONSTRAINT_TYPE                            PASS 
+firebird-driver 2.1.2  temporary BLOB: cast(... as blob)                   PASS 
+firebird-driver 2.1.2  executemany, 2,000 rows                             PASS 
+firebird-driver 2.1.2  Firebird 6 schemas: table and procedure in a schema PASS 
+firebird-driver 2.1.2  monitoring tables                                   PASS 
+firebird-driver 2.1.2 21 pass, 0 fail
+firebirdsql 1.5.1 15 pass, 6 fail

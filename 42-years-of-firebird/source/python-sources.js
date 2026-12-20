@@ -24,6 +24,13 @@ module.exports = {
   pfs143: ['pyfirebirdsql pull request #143: performance tuning (merged 25 October)', PFS + '/pull/143'],
   pfs144: ['pyfirebirdsql pull request #144: fix 1.5.0 regressions (merged 26 October)', PFS + '/pull/144'],
   pfs145: ['pyfirebirdsql pull request #145: faster wire crypt (merged 26 October)', PFS + '/pull/145'],
+  bench: ['This book: the benchmark and the Firebird 6 checks, scripts and full output', G + 'mariuz/mariuz.github.io/tree/master/firebird-python-2026/benchmark'],
+  dockerFb: ['Docker Hub: firebirdsql/firebird, the official images', 'https://hub.docker.com/r/firebirdsql/firebird'],
+  fbProto: ['Firebird source: src/remote/protocol.h, the protocol versions', G + 'FirebirdSQL/firebird/blob/master/src/remote/protocol.h'],
+  drvConftest: ['firebird-driver: tests/conftest.py, at commit 3c859c6', DAT + 'tests/conftest.py'],
+  drvDev: ['firebird-driver: development/README.md, at commit 3c859c6', DAT + 'development/README.md'],
+  fbaFb6: ['fbadmin: docs/FIREBIRD6.md, at commit 59f1373', FBA + 'docs/FIREBIRD6.md'],
+  fbaTypes: ['fbadmin: docs/upstream-firebirdsql-fb4-types.md, at commit 59f1373', FBA + 'docs/upstream-firebirdsql-fb4-types.md'],
   // firebird-driver and its family
   drv: ['FirebirdSQL/python3-driver (GitHub)', DRV],
   drvReadme: ['firebird-driver: README.md, at commit 3c859c6', DAT + 'README.md'],
