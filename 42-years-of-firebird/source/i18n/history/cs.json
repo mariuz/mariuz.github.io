@@ -481,9 +481,9 @@
  "Next pages": "Další stránky",
  "Cover: a red and gold phoenix stands on a hill at sunrise, wings raised, beside a cracked eggshell; a winding path leads back to a small house in the woods.": "Obálka: červenozlatý fénix stojí za úsvitu na kopci se zvednutými křídly vedle prasklé skořápky; klikatá stezka vede zpět k malému domku v lese.",
  "An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About fifteen minutes to read.": "Ilustrované dějiny relační databáze Firebird, od volného pokoje v Grotonu v Massachusetts v roce 1984 do roku 2026. Čtení zabere asi patnáct minut.",
- "A quiet page. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.": "Klidná stránka. Dole stojí v řadě vejce, kuře a dospělý fénix s krátkou poznámkou, která představuje vypravěče.",
+ "A quiet page. At the top the official Firebird logo. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.": "Klidná stránka. Nahoře oficiální logo Firebirdu. Dole stojí v řadě vejce, kuře a dospělý fénix s krátkou poznámkou, která představuje vypravěče.",
  "About this book": "O této knize",
- "Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original.": "Vydal Mariuz (Popa Marius Adrian), který vytváří nástroje a experimenty kolem Firebirdu. Každá stránka uvádí své zdroje. Formát je poctou knize „40 Years of Postgres“ od Bytebase; kresby, postavy a text jsou původní.",
+ "Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.": "Vydal Mariuz (Popa Marius Adrian), který vytváří nástroje a experimenty kolem Firebirdu. Každá stránka uvádí své zdroje. Formát je poctou knize „40 Years of Postgres“ od Bytebase; kresby, postavy a text jsou původní. Logo Firebirdu je vlastní soubor projektu Firebird z firebirdsql.org, zobrazený beze změn. Firebird je registrovaná ochranná známka Firebird Foundation, které logo Firebirdu patří.",
  "40 Years of Postgres (Bytebase), the inspiration for this format": "40 Years of Postgres (Bytebase), inspirace pro tento formát",
  "More Firebird projects by Mariuz": "Další projekty Mariuze kolem Firebirdu",
  "At DEC in the 1970s Jim Starkey types Datatrieve on a terminal while an egg sits in a nest. A tangle of linked boxes stands for network databases; then a tidy table appears and the egg starts tapping.": "V DEC v 70. letech píše Jim Starkey Datatrieve na terminálu, zatímco v hnízdě leží vejce. Změť propojených krabic představuje síťové databáze; pak se objeví úhledná tabulka a vejce začne klepat.",
@@ -591,5 +591,9 @@
  "Firebird DOOM, source and how it works (GitHub)": "Firebird DOOM, zdroj a jak to funguje (GitHub)",
  "Published by": "Vydal",
  "Get Firebird at": "Firebird získáte na",
- "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "Nezávislá stránka, nikoli oficiální publikace projektu Firebird. Firebird, InterBase a další názvy patří svým vlastníkům. Písmo: Crimson Text a Alegreya SC, pod licencí SIL Open Font License."
+ "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "Nezávislá stránka, nikoli oficiální publikace projektu Firebird. Firebird, InterBase a další názvy patří svým vlastníkům. Písmo: Crimson Text a Alegreya SC, pod licencí SIL Open Font License.",
+ "Formal Firebird Logos (firebirdsql.org)": "Formal Firebird Logos (firebirdsql.org)",
+ "Firebird Brand FAQ: the policy on the Firebird trademark and logo": "Firebird Brand FAQ: zásady k ochranné známce a logu Firebirdu",
+ "Where this book’s logo files come from, and their terms": "Odkud pocházejí soubory log v této knize a za jakých podmínek",
+ "Firebird, at firebirdsql.org": "Firebird, na firebirdsql.org"
 }

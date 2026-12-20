@@ -3,6 +3,8 @@ const { INK, S, T, cap, say, at, p, line, el, R, wash, bird, chick, egg, nest, p
 const X = 35, W = 630, H2 = 309, X2 = 356;
 const A = { a: 'middle' };
 
+// the official Firebird logo, shown once, on the about page; the narrator stays a drawing
+const LOGO = require('./logo.js');
 const SRC = {
   ann: ["Ann Harrison's reminiscences on InterBase's beginnings (firebirdsql.org)", 'https://www.firebirdsql.org/en/ann-harrison-s-reminiscences-on-interbase-s-beginnings/'],
   jim: ['How Jim Starkey remembers it (firebirdsql.org)', 'https://www.firebirdsql.org/en/how-jim-starkey-remembers-it/'],
@@ -84,17 +86,17 @@ page('cover', '42 Years of Firebird',
   });
 
 page('about', 'About this book',
-  'A quiet page. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.',
-  'Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original.',
+  'A quiet page. At the top the official Firebird logo. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.',
+  'Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.',
   [], () => {
     const id = [['https://www.bytebase.com/40-years-of-postgres/']];
     return `<rect width="700" height="980" fill="#fffdf7"/><g filter="url(#plain)">` + wash(350, 560, 260, 120, '#ffe2a8', .8) + line('M110 640H590', 3) +
-      at(150, 548, .9, egg()) + at(268, 516, .84, chick()) + at(420, 446, .82, bird({ wing: 'down' })) + '</g>' +
+      at(150, 548, .9, egg()) + at(268, 516, .84, chick()) + at(420, 446, .82, bird({ wing: 'down' })) + '</g>' + LOGO.logo(280, 250, 140) +
       [['1984', 186], ['the InterBase years', 322], ['2000 and after', 506]].map(([t, x]) => T(x, 676, t, 23, { ...A, c: '#7a5a50' })).join('') +
       T(70, 766, 'Your guide', 30) + ['An egg, then a chick, then a phoenix. One bird the whole way:', 'the code that began as InterBase is the code that became Firebird.'].map((l, i) => T(70, 802 + i * 30, l, 21)).join('') +
       T(70, 882, 'The people are illustrations, not likenesses.', 20, { c: '#7a5a50' }) + T(70, 908, 'Speech bubbles are invented. Dates and facts are sourced.', 20, { c: '#7a5a50' });
   });
-pages[1].src = [['40 Years of Postgres (Bytebase), the inspiration for this format', 'https://www.bytebase.com/40-years-of-postgres/'], ['More Firebird projects by Mariuz', 'https://mariuz.github.io/']];
+pages[1].src = [['40 Years of Postgres (Bytebase), the inspiration for this format', 'https://www.bytebase.com/40-years-of-postgres/'], ['More Firebird projects by Mariuz', 'https://mariuz.github.io/'], LOGO.SRC.fbsql, LOGO.SRC.fblogos, LOGO.SRC.fbbrand, LOGO.SRC.logosrc];
 
 /* ---------- 1 ---------- */
 page('before', 'Before the bird',

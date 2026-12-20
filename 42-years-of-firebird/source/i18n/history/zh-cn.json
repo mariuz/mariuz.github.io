@@ -481,9 +481,9 @@
  "Next pages": "下一组页面",
  "Cover: a red and gold phoenix stands on a hill at sunrise, wings raised, beside a cracked eggshell; a winding path leads back to a small house in the woods.": "封面：一只红金色的凤凰在日出时分站在山丘上，双翅高举，身旁是一枚裂开的蛋壳；一条蜿蜒小路通向林中的一座小屋。",
  "An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About fifteen minutes to read.": "Firebird 关系数据库图文史，从 1984 年马萨诸塞州格罗顿的一间空卧室到 2026 年。阅读约需十五分钟。",
- "A quiet page. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.": "安静的一页。底部一枚蛋、一只雏鸟和一只成年凤凰排成一行，旁边有一段介绍讲述者的短注。",
+ "A quiet page. At the top the official Firebird logo. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.": "安静的一页。顶部是 Firebird 官方徽标。底部一枚蛋、一只雏鸟和一只成年凤凰排成一行，旁边有一段介绍讲述者的短注。",
  "About this book": "关于本书",
- "Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original.": "由 Mariuz（Popa Marius Adrian）出版，他围绕 Firebird 开发工具并做实验。每页都列出资料来源。本书的形式是向 Bytebase 的《40 Years of Postgres》致敬；这里的插图、角色和文字均为原创。",
+ "Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.": "由 Mariuz（Popa Marius Adrian）出版，他围绕 Firebird 开发工具并做实验。每页都列出资料来源。本书的形式是向 Bytebase 的《40 Years of Postgres》致敬；这里的插图、角色和文字均为原创。Firebird 徽标是 Firebird 项目自己的文件，取自 firebirdsql.org，未作改动。Firebird 是 Firebird Foundation 的注册商标，该基金会拥有 Firebird 徽标。",
  "40 Years of Postgres (Bytebase), the inspiration for this format": "40 Years of Postgres（Bytebase），本书形式的灵感来源",
  "More Firebird projects by Mariuz": "Mariuz 的更多 Firebird 项目",
  "At DEC in the 1970s Jim Starkey types Datatrieve on a terminal while an egg sits in a nest. A tangle of linked boxes stands for network databases; then a tidy table appears and the egg starts tapping.": "20 世纪 70 年代在 DEC，Jim Starkey 在终端上敲 Datatrieve，一枚蛋躺在巢中。一团相互连接的方框代表网络数据库；随后出现一张整齐的表，蛋开始啄壳。",
@@ -591,5 +591,9 @@
  "Firebird DOOM, source and how it works (GitHub)": "Firebird DOOM，源码及工作原理（GitHub）",
  "Published by": "出版者",
  "Get Firebird at": "获取 Firebird：",
- "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "这是一个独立页面，并非 Firebird 项目的官方出版物。Firebird、InterBase 及其他名称归其所有者所有。字体：Crimson Text 和 Alegreya SC，遵循 SIL Open Font License。"
+ "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "这是一个独立页面，并非 Firebird 项目的官方出版物。Firebird、InterBase 及其他名称归其所有者所有。字体：Crimson Text 和 Alegreya SC，遵循 SIL Open Font License。",
+ "Formal Firebird Logos (firebirdsql.org)": "Firebird 正式徽标 (firebirdsql.org)",
+ "Firebird Brand FAQ: the policy on the Firebird trademark and logo": "Firebird 品牌常见问题：Firebird 商标和徽标政策",
+ "Where this book’s logo files come from, and their terms": "本书徽标文件的来源及其条款",
+ "Firebird, at firebirdsql.org": "Firebird，位于 firebirdsql.org"
 }

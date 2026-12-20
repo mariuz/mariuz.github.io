@@ -481,9 +481,9 @@
  "Next pages": "次のページ",
  "Cover: a red and gold phoenix stands on a hill at sunrise, wings raised, beside a cracked eggshell; a winding path leads back to a small house in the woods.": "表紙：赤と金のフェニックスが、日の出の丘に翼を広げて立っています。かたわらにはひび割れた卵の殻があり、曲がりくねった道が森の小さな家へと戻っています。",
  "An illustrated history of the Firebird relational database, from a spare bedroom in Groton, Massachusetts in 1984 to 2026. About fifteen minutes to read.": "Firebird リレーショナルデータベースの図解史。1984年のマサチューセッツ州グロトンの空き寝室から2026年まで。読了目安は約15分です。",
- "A quiet page. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.": "静かなページ。下部に卵、ひよこ、成長したフェニックスが一列に並び、語り手を紹介する短い一文があります。",
+ "A quiet page. At the top the official Firebird logo. At the bottom an egg, a chick and a grown phoenix stand in a row, with a short note introducing the narrator.": "静かなページ。上部に Firebird の公式ロゴがあります。下部に卵、ひよこ、成長したフェニックスが一列に並び、語り手を紹介する短い一文があります。",
  "About this book": "本書について",
- "Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original.": "発行：Mariuz（Popa Marius Adrian）。Firebird まわりのツールや実験を手がけています。各ページに出典を記載しています。形式は Bytebase の「40 Years of Postgres」へのオマージュで、絵、キャラクター、本文は独自のものです。",
+ "Published by Mariuz (Popa Marius Adrian), who builds tools and experiments around Firebird. Every page lists its sources. The format is a homage to Bytebase’s “40 Years of Postgres”; the drawings, characters and text here are original. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.": "発行：Mariuz（Popa Marius Adrian）。Firebird まわりのツールや実験を手がけています。各ページに出典を記載しています。形式は Bytebase の「40 Years of Postgres」へのオマージュで、絵、キャラクター、本文は独自のものです。Firebird のロゴは Firebird Project 自身のファイルで、firebirdsql.org から取得し、変更せずに掲載しています。Firebird は Firebird Foundation の登録商標で、同財団が Firebird のロゴを所有しています。",
  "40 Years of Postgres (Bytebase), the inspiration for this format": "40 Years of Postgres (Bytebase)、この形式のヒントになった作品",
  "More Firebird projects by Mariuz": "Mariuz による他の Firebird プロジェクト",
  "At DEC in the 1970s Jim Starkey types Datatrieve on a terminal while an egg sits in a nest. A tangle of linked boxes stands for network databases; then a tidy table appears and the egg starts tapping.": "1970年代の DEC で、巣に卵が座るなか、Jim Starkey が端末で Datatrieve を打っています。つながった箱の絡まりはネットワークデータベースを表し、やがて整然とした表が現れ、卵がこつこつと割れはじめます。",
@@ -591,5 +591,9 @@
  "Firebird DOOM, source and how it works (GitHub)": "Firebird DOOM、ソースと仕組み (GitHub)",
  "Published by": "発行",
  "Get Firebird at": "Firebird の入手先",
- "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "独立したページであり、Firebird Project の公式刊行物ではありません。Firebird、InterBase などの名称は、それぞれの所有者に帰属します。レタリング：Crimson Text と Alegreya SC、SIL Open Font License に基づきます。"
+ "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "独立したページであり、Firebird Project の公式刊行物ではありません。Firebird、InterBase などの名称は、それぞれの所有者に帰属します。レタリング：Crimson Text と Alegreya SC、SIL Open Font License に基づきます。",
+ "Formal Firebird Logos (firebirdsql.org)": "正式な Firebird ロゴ (firebirdsql.org)",
+ "Firebird Brand FAQ: the policy on the Firebird trademark and logo": "Firebird Brand FAQ：Firebird の商標とロゴに関する方針",
+ "Where this book’s logo files come from, and their terms": "本書のロゴファイルの出典と条件",
+ "Firebird, at firebirdsql.org": "Firebird (firebirdsql.org)"
 }
