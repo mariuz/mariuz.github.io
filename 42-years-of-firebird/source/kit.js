@@ -31,6 +31,8 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const I18N = { dict: null, seen: new Map(), fit: new Map(), done: new Set(), missing: new Set(), out: new Set() };
 const setLang = dict => { I18N.dict = dict; };
 function tr(t) {
+  // A number-only label such as "37,507" is not collected, but a dictionary may still give its local form.
+  if (I18N.dict && typeof t === 'string' && /^\d{1,3}(,\d{3})+$/.test(t) && typeof I18N.dict[t] === 'string' && I18N.dict[t]) return I18N.dict[t];
   if (typeof t !== 'string' || !/[A-Za-z]{2}/.test(t) || I18N.out.has(t)) return t;
   I18N.seen.set(t, 1);
   const d = I18N.dict; if (!d) return t;
