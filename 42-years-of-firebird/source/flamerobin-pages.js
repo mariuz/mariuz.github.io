@@ -127,7 +127,7 @@ sheet('engine', 'A new library underneath',
   ['dal', 'done', 'fbcpp', 'cmFbcpp', 'p543', 'p560', 'p565', 'p569', 'r2652', 'cmIbpp', 'r2681', 'r2696', 'vcpkg'], [
     [470, s => {
       s.cap('Who calls whom, since August 2026');
-      s.box(60, 60, 340, 58, D.fr, 'FlameRobin', 'tree, SQL editor, data grid, property pages', { size: 22, ss: 16 }).logo('fr', 356, 66, 46);
+      s.box(60, 60, 340, 58, D.fr, 'FlameRobin', 'tree, SQL editor, data grid, property pages', { size: 22, ss: 16 }).logo('fr', 414, 66, 46);
       s.arr(230, 120, 230, 136).box(60, 138, 340, 58, D.eng, 'Database abstraction layer', 'interfaces such as IDatabase; new in April', { size: 21, ss: 16 });
       s.arr(230, 198, 230, 214).box(60, 216, 340, 58, D.eng, 'fb-cpp 1.0.0', 'a C++20 wrapper, a git submodule', { size: 21, ss: 16 });
       s.arr(230, 276, 230, 292).box(60, 294, 340, 58, D.fb, 'fbclient', 'Firebird’s client library, 5.0.4 in the build', { size: 21, ss: 16 });
