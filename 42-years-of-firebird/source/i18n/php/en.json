@@ -611,6 +611,7 @@
  "Go to pages",
  "Cover",
  "Next pages",
+ "Language",
  "Cover: the official Firebird logo, an orange phoenix in a ring, stands in the middle on a warm ground, and under it the official PHP logo, the letters php in a violet oval. Above them the title Firebird and PHP in 2026. Below them four plaques: PHP 8.6.1, pdo_firebird in PHP 8.6, php-firebird 6.1.1, and Firebird 3, 4 and 5.",
  "A year of Firebird in PHP, read from the repositories, from php.net and from the GitHub API on 20 December 2026. Two drivers reach Firebird from PHP. pdo_firebird ships inside PHP itself: it gained no feature in PHP 8.6, and seven fixes during the year, two of them security fixes. php-firebird, the old ibase extension kept at FirebirdSQL, made its first final release since December 2022, version 6.1.1, on 1 December. The book follows both release by release, compares them fairly, looks at the Laravel, Doctrine and ADOdb layers on top, counts the numbers on GitHub, and lists what is open and what it could not confirm. About twenty minutes to read.",
  "The official Firebird logo, an orange phoenix in a ring, and the official PHP logo, the letters php in a violet oval, at the top. Under them a legend of six coloured marks: indigo for pdo_firebird, teal for php-firebird, violet for PHP, orange for Firebird, plum for the layers on top, and amber for open.",
