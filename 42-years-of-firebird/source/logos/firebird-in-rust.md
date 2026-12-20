@@ -1,6 +1,6 @@
 # Logos used in the Firebird in Rust book
 
-These files are embedded on the cover of `firebird-in-rust/` as they are: not recoloured, not redrawn, only scaled.
+These files are embedded in `firebird-in-rust/` as they are: not recoloured, not redrawn, only scaled. Both stand on the cover; since 20 December 2026 the Firebird logo also stands on eight inner pages, where the book used to draw a phoenix (on pages about fire-crab and Firebird only).
 
 | File | Source | Read on | Terms |
 |---|---|---|---|

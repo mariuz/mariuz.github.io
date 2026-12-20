@@ -91,7 +91,8 @@ function scene(h) {
       return s;
     },
     cap(t, max = 590) { w.push(cap(12, 12, t, max)); return s; },
-    bird(x, y, sc = .5, wing = 'down', flip) { a.push(shadow(x + (flip ? -100 : 100) * sc, y + 190 * sc, 68 * sc, 5) + at(x, y, sc, bird({ wing }), flip)); return s; },
+    // the official Firebird logo, unchanged, where the drawn phoenix used to stand (see logo.js); it goes with the words, outside the ink filter
+    bird(x, y, sc = .5, wing, flip) { w.push(require('./logo.js').mark(x, y, sc, flip)); return s; },
     crab(x, y, sc = .6, c) { a.push(at(x, y, sc, crab(c))); return s; },
     out: () => [a.join(''), w.join('')],
   };

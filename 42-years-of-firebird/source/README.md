@@ -88,6 +88,7 @@ npm run social:rust
 
 The pages are in `rust-pages.js`, `rust-pages2.js` and `rust-pages3.js`, the source links in `rust-sources.js`, and the crab and the
 scene helpers (`grid`, `tl` for dated lists, `bars` for bar charts, `list`, `dots`) in `rust-kit.js`.
+Since 20 December 2026 the scene’s `bird()` places the official Firebird logo (`mark()` from `logo.js`) where it used to draw the phoenix, so this book draws no phoenix either; the crab is still drawn.
 Every number in the book was read at one commit of fire-crab, named on the second page; to refresh the book, change the commit in `rust-sources.js` and re-check each page against it.
 
 ## A sixth book: Firebird and .NET in 2026

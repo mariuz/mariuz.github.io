@@ -34,7 +34,7 @@ sheet('cmp-pg', 'PostgreSQL and Rust',
     [312, s => s.cap('The PostgreSQL project itself')
       .para(24, 96, '“That’s pretty much a non-starter.”', 420, 26)
       .para(24, 138, 'Tom Lane, pgsql-hackers, 12 September 2022, on mixing a second language into the core.', 400, 18, { c: MUT })
-      .para(24, 212, 'No later position of the project was found.', 400, 19).bird(456, 66, .56, 'down'), 1],
+      .para(24, 212, 'No later position of the project was found.', 400, 19), 1],
   ]);
 
 sheet('cmp-pgrust', 'pgrust: four attempts',
@@ -167,7 +167,7 @@ sheet('oltp-tpc', 'OLTP-EMUL and TPC',
   ]);
 
 sheet('next', 'What comes next',
-  'Two drawings. First, a table of five lines of work with what is open in each: architecture, depth, speed, workload and missing subsystems. Second, the phoenix and the crab side by side with a list of where to follow the project.',
+  'Two drawings. First, a table of five lines of work with what is open in each: architecture, depth, speed, workload and missing subsystems. Second, the official Firebird logo and the crab side by side with a list of where to follow the project.',
   'Nothing on this page is a promise; it is the project’s own list of what is open, read on 20 December 2026. The architecture comes first: moving SQL out of the wire server and onto the route the engine itself has, compiler, optimizer and executor, which served 39 percent of traced SELECTs on 12 December. Then depth: the roadmap ranks wrong answers above refusals, and the firebird-qa runner already prints which refused statement blocks the most tests. Speed has its own list in TODO.md, led by scans that decode every field. The workload is OLTP-EMUL’s steps two to four. And whole subsystems are still absent by the project’s own account: replication, encryption, trace, external data sources, UDR and plugins that run, Windows, a client library and tools of its own. Two things would change how the numbers in this book read, and both are this book’s suggestion, not the project’s plan: measuring the C++ engine on firebird-qa again beside each fire-crab run, and a benchmark with many sessions. The places to follow are few: the repository, the status page that CI updates, the releases, and crates.io. The four earlier books on this site cover Firebird’s history, its drivers, the engine from version 3 to 6, and Firebird against PostgreSQL and the SQL standard.',
   ['roadmap', 'plan', 'todo', 'repo', 'site', 'rel', 'cratesio', 'book1', 'book2', 'book3', 'book4'], [
     [440, s => s.cap('Open, by the project’s own lists').grid(15, 62, 600, [0, 150], ['Line of work', 'What is open'], [

@@ -119,7 +119,7 @@ sheet('m-aug', 'August 2026: wiring it together',
       ['7 Aug', 'Physical backup: nbackup as a service', '6717c5e9'], ['7 Aug', 'Logical backup: a file the real gbak restores', '5cd1075e', C.fb], ['16 Aug', 'Hash join for every family of join key', '8a0973f6'], ['17 Aug', 'Joins fetch as a resumable, streaming cursor', '13a71518']])],
     [411, s => s.cap('19 to 28 August 2026').tl(16, 62, [
       ['19 Aug', 'The gbak programme closes in the roadmap', '990f43c6', C.fb], ['21 Aug', 'Arrays and array slices; inline blobs', '01abd678'], ['21 Aug', 'The rest of login, and wire compression', '3d3b45c1'], ['24 Aug', 'LIST, the first aggregate that builds a blob', '5055e661'],
-      ['26 Aug', 'Several transactions on one attachment', '3455005a'], ['28 Aug', 'Database triggers: connect and transactions', '504bc8ec']]).bird(486, 290, .46, 'up'), 1],
+      ['26 Aug', 'Several transactions on one attachment', '3455005a'], ['28 Aug', 'Database triggers: connect and transactions', '504bc8ec']]).bird(480, 308, .46, 'up'), 1],
   ]);
 
 sheet('m-autumn', 'Autumn: restore, a plan, independence',
