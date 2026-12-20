@@ -542,6 +542,7 @@
  "Go to pages",
  "Cover",
  "Next pages",
+ "Language",
  "Cover: the official Firebird logo, an orange phoenix in a ring, stands large in the middle on a warm ground. Above it the title Jaybird in 2026 and the words the JDBC driver for the Firebird database. Below it three plaques with version numbers: 5.0.13, 6.0.7 and 7.0.0-SNAPSHOT.",
  "A year in Jaybird, the JDBC driver that connects Java programs to the Firebird database, read from its repository on 20 December 2026: seven maintenance releases on two branches, support for JDBC 4.5 and Java 26, a thread-safe cancel, what is merged for Jaybird 7 and what is not, seven design proposals, the issues with their numbers and authors, and the list of what is open. About twenty minutes to read.",
  "The official Firebird logo, an orange phoenix in a ring, at the top. Under it a legend of six coloured marks: purple for Jaybird 5, blue for Jaybird 6, teal for Jaybird 7, orange for Firebird, green for released or done, amber for open.",
