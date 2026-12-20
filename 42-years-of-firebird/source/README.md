@@ -159,6 +159,25 @@ This book draws no mascot. It embeds two official logos, unmodified, as data URI
 The publisher of this site is the author of some of the commits and releases the book counts (in django-firebird and pyfirebirdsql); the book says so on its pages.
 It is translated into the same fifteen languages as the other books (`i18n/python/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 
+## A tenth book: Firebird and PHP in 2026
+
+`php.js` draws [Firebird and PHP in 2026](https://mariuz.github.io/firebird-php-2026/): a year of Firebird in PHP:
+[pdo_firebird](https://github.com/php/php-src/tree/master/ext/pdo_firebird), the PDO driver that ships inside PHP, with the PHP releases of the year, its seven fixes branch by branch, its data types, who keeps it and what is open;
+[php-firebird](https://github.com/FirebirdSQL/php-firebird), the ibase extension kept at FirebirdSQL, with its release 6.1.1, what that release adds and breaks, its binaries and its open questions;
+a side by side comparison of the two; the Laravel, Doctrine, ADOdb and other layers on top; the numbers on GitHub; and a page of what could not be confirmed. It is written to `../../firebird-php-2026/`.
+
+```
+npm run build:php
+npm run social:php
+```
+
+The pages are in `php-pages.js`, `php-pages2.js` and `php-pages3.js`, the source links in `php-sources.js`; the scene helpers come from `rust-kit.js`.
+Every fact was read on 20 December 2026 from the GitHub API, clones of the repositories (php-src at commit b0e751a4, php-firebird at 6c2c374), php.net and Packagist. Nothing was built or run.
+The monthly commit counts are in `php.js`; to refresh the book, re-read each page against its sources.
+This book draws no mascot. It embeds two official logos, unmodified, as data URIs outside the ink filter: the Firebird logo and the PHP logo. Their sources, dates, checksums and terms of use are in `logos/README.md`.
+The publisher of this site has commits in both drivers from earlier years and is the author of FirebirdWebAdmin; the book says so on its pages.
+It is translated into the same fifteen languages as the other books (`i18n/php/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
+
 ## GitHub numbers in every book
 
 Every book has a page or a spread of GitHub numbers for the project it is about. The history, the .NET book, the FlameRobin book, the Jaybird book and the Python book carry them in their own pages.
@@ -173,7 +192,7 @@ Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, Fr
 A translated edition is written next to the English one, in a folder named after the language: `../it/`, `../../firebird-3-to-6/ro/` and so on.
 The language menu at the top of each book lists the languages that have a file.
 
-The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard`, `rust`, `dotnet`, `flamerobin`, `jaybird` or `python`.
+The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard`, `rust`, `dotnet`, `flamerobin`, `jaybird`, `python` or `php`.
 Each file is a JSON map from the English string to its translation. A string that is missing from the file stays in English.
 **The translations were made by machine and have not been reviewed by native speakers.** To correct one, edit the value in the JSON file and rebuild.
 

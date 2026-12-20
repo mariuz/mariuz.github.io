@@ -23,6 +23,8 @@
     "social:python": "node social.js ../../firebird-python-2026/social.png",
     "build:python": "node build.js python",
     "social:python": "node social.js ../../firebird-python-2026/social.png",
+    "build:php": "node build.js php",
+    "social:php": "node social.js ../../firebird-php-2026/social.png",
     "i18n:collect": "node i18n.js collect",
     "i18n:build": "node i18n.js build"
   },
