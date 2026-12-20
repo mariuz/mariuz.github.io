@@ -144,7 +144,7 @@ It is translated into the same fifteen languages as the other books (`i18n/jaybi
 
 `python.js` draws [Firebird and Python in 2026](https://mariuz.github.io/firebird-python-2026/): a year of Firebird in Python:
 [firebird-driver](https://github.com/FirebirdSQL/python3-driver), the official driver on the client library, and its companions; [firebirdsql](https://github.com/nakagami/pyfirebirdsql), the driver in pure Python;
-a side by side comparison of the two; the [SQLAlchemy dialect](https://github.com/fdcastel/sqlalchemy-firebird) and the two newer ones; the [Django backend](https://github.com/maxirobaina/django-firebird) and the others, with which are maintained;
+a side by side comparison of the two; [fbadmin](https://github.com/mariuz/fbadmin), a program that uses both, with its architecture, its features and its published speed benchmark of the two drivers; the [SQLAlchemy dialect](https://github.com/fdcastel/sqlalchemy-firebird) and the two newer ones; the [Django backend](https://github.com/maxirobaina/django-firebird) and the others, with which are maintained;
 the legacy driver fdb; the projects around; PyPI; the numbers on GitHub; who did the work; and what is open or not confirmed. It is written to `../../firebird-python-2026/`.
 
 ```

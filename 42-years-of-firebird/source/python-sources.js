@@ -3,11 +3,27 @@
 const G = 'https://github.com/', DRV = G + 'FirebirdSQL/python3-driver', DAT = DRV + '/blob/3c859c6/';
 const PFS = G + 'nakagami/pyfirebirdsql', PAT = PFS + '/blob/e8763a2/';
 const SA = G + 'fdcastel/sqlalchemy-firebird', DJ = G + 'maxirobaina/django-firebird';
+const FBA = G + 'mariuz/fbadmin/blob/59f1373/';
 const pypi = n => [`${n} on PyPI: release history`, `https://pypi.org/project/${n}/#history`];
 const stats = n => [`pypistats.org: downloads of ${n}`, `https://pypistats.org/packages/${n.toLowerCase()}`];
 const y26 = '2026-01-01..2026-12-20';
 const q = (repo, what, t) => [t, `${G}${repo}/${what.startsWith('is%3Apr') ? 'pulls' : 'issues'}?q=${what}`];
 module.exports = {
+  // fbadmin, read at commit 59f1373
+  fba: ['mariuz/fbadmin (GitHub)', G + 'mariuz/fbadmin'],
+  fbaReadme: ['fbadmin: README.md, at commit 59f1373', FBA + 'README.md'],
+  fbaArch: ['fbadmin: docs/ARCHITECTURE.md, at commit 59f1373', FBA + 'docs/ARCHITECTURE.md'],
+  fbaDrivers: ['fbadmin: docs/DRIVERS.md, the two drivers and the benchmark, at commit 59f1373', FBA + 'docs/DRIVERS.md'],
+  fbaScript: ['fbadmin: scripts/driver-compare.py, at commit 59f1373', FBA + 'scripts/driver-compare.py'],
+  fbaNotes21: ['fbadmin: release notes of 2.1.0, at commit 59f1373', FBA + 'docs/release-notes/v2.1.0.md'],
+  fbaProj: ['fbadmin: backend/pyproject.toml, at commit 59f1373', FBA + 'backend/pyproject.toml'],
+  fbaRel: ['fbadmin: releases', G + 'mariuz/fbadmin/releases'],
+  fbaGraph: ['fbadmin: contributors', G + 'mariuz/fbadmin/graphs/contributors'],
+  fbaCommits: ['fbadmin: commits on main', G + 'mariuz/fbadmin/commits/main'],
+  fbaPypi: pypi('firebird-admin'),
+  pfs143: ['pyfirebirdsql pull request #143: performance tuning (merged 25 October)', PFS + '/pull/143'],
+  pfs144: ['pyfirebirdsql pull request #144: fix 1.5.0 regressions (merged 26 October)', PFS + '/pull/144'],
+  pfs145: ['pyfirebirdsql pull request #145: faster wire crypt (merged 26 October)', PFS + '/pull/145'],
   // firebird-driver and its family
   drv: ['FirebirdSQL/python3-driver (GitHub)', DRV],
   drvReadme: ['firebird-driver: README.md, at commit 3c859c6', DAT + 'README.md'],
