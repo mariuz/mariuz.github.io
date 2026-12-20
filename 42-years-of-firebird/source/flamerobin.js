@@ -7,7 +7,7 @@ const D = { fr: '#c8322a', fb: '#e0661c', ok: '#4f8a5f', open: '#c9962c', eng: '
 const meta = {
   dir: 'flamerobin-2026', title: 'FlameRobin in 2026: The Firebird Administration Tool, Release by Release', short: 'FlameRobin in 2026',
   h1: 'FlameRobin in 2026: the Firebird administration tool, release by release',
-  desc: 'An illustrated tour of a year in FlameRobin, the open-source administration tool for the Firebird database: version 1.0.0 after twenty-one years, a new engine layer, Firebird 4, 5 and 6 support, 114 releases, the pull requests with their numbers and authors, and what is still open.',
+  desc: 'An illustrated tour of a year in FlameRobin, the open-source administration tool for the Firebird database: version 1.0.0 after twenty-one years, a new engine layer, Firebird 4, 5 and 6 support, 115 releases, the pull requests with their numbers and authors, and what is still open.',
   social: [0, 5, 9], last: 0,
 };
 const SRC = require('./flamerobin-sources.js');
