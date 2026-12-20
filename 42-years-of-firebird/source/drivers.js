@@ -102,7 +102,7 @@ page('cover', 'Firebird Drivers 2026',
 
 page('about', 'How to read this book',
   'A gold seal with a tick marks official drivers; a teal seal with a plus marks community drivers. Below, a sample year line with dots for releases.',
-  'Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.',
+  'Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 20 December 2026. For the story of the database itself, see the companion book. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.',
   ['drv', 'book', 'fbsql', 'fblogos', 'fbbrand', 'logosrc'], () => {
     const [a, t] = timeline([['2-10', 'a release'], ['5-4'], ['6-20'], ['10-11', 'another']], 800);
     return `<rect x="0" y="0" width="700" height="980" fill="#fffdf7"/><g filter="url(#plain)">` + wash(350, 400, 250, 150, '#ffe09a', .5) + seal(130, 330, 1) + seal(130, 430, 0) + `<g transform="translate(35 0)">${a}</g></g>` + mark(516, 300, .8) +
@@ -210,12 +210,12 @@ driver('rust', 'Rust: rsfbclient', {
 });
 
 driver('perl', 'Perl: DBD::Firebird', {
-  lang: 'Perl', name: 'DBD::Firebird', latest: '1.73 · 18 December 2026', color: '#4a6a8a', flip: 1,
-  changes: ['Firebird 4 types: time zones, INT128, DECFLOAT', 'Statement timeouts, cancel, and a cheap ping', 'Streaming BLOBs, ARRAY columns, long names', 'Services: backup, restore, trace, users, repair', 'Scrollable cursors and batch execution', 'Firebird 6 schemas in the catalog methods', 'A prototype FFI backend: no C compiler needed'],
-  rel: ['12-8', '12-9', '12-10', '12-11', '12-12', '12-13', '12-14', '12-15', '12-16', '12-17', '12-18'].map(d => [d, { '12-8': '1.40', '12-18': '1.73' }[d]]),
-  relcap: 'Thirty-four releases, all in December',
-  alt: 'The Firebird database connected to a plaque reading Perl, DBD::Firebird, with a teal community seal. A list of seven changes. A year line that is empty until a tight cluster of dots in December, from 1.40 to 1.73.',
-  text: 'DBD::Firebird caught up in one burst: thirty-four releases between 8 and 18 December, from 1.40 to 1.73. It gained the Firebird 4 types, statement timeouts, cancel and a cheap ping, streaming BLOBs, ARRAY columns and long names. A services API now covers backup, restore, trace, user management and repair. Later releases added scrollable cursors, batch execution, Firebird 6 schemas in the catalog methods, and a prototype second backend built on FFI that needs no C compiler.',
+  lang: 'Perl', name: 'DBD::Firebird', latest: '1.82 · 20 December 2026', color: '#4a6a8a', flip: 1,
+  changes: ['Firebird 4 types: time zones, INT128, DECFLOAT', 'Statement timeouts, cancel, and a cheap ping', 'Streaming BLOBs, ARRAY columns, long names', 'Services: backup, restore, trace, users, repair', 'Scrollable cursors and batch execution', 'Firebird 6 schemas in the catalog methods', 'Two prototypes: an FFI backend, a pure Perl driver'],
+  rel: ['12-8', '12-9', '12-10', '12-11', '12-12', '12-13', '12-14', '12-15', '12-16', '12-17', '12-18', '12-19', '12-20'].map(d => [d, { '12-8': '1.40', '12-20': '1.82' }[d]]),
+  relcap: 'Forty-three releases, all in December',
+  alt: 'The Firebird database connected to a plaque reading Perl, DBD::Firebird, with a teal community seal. A list of seven changes. A year line that is empty until a tight cluster of dots in December, from 1.40 to 1.82.',
+  text: 'DBD::Firebird caught up in one burst: forty-three releases between 8 and 20 December, from 1.40 to 1.82. It gained the Firebird 4 types, statement timeouts, cancel and a cheap ping, streaming BLOBs, ARRAY columns and long names. A services API now covers backup, restore, trace, user management and repair. Later releases added scrollable cursors, batch execution, Firebird 6 schemas in the catalog methods, and a prototype second backend built on FFI that needs no C compiler. The last four releases, from 1.79, add DBD::FirebirdPP, a prototype driver written only in Perl: it speaks the wire protocol itself and needs no client library.',
   src: ['perl'],
 });
 
@@ -290,10 +290,10 @@ page('protocol', 'The wire protocol', 'A ladder of Firebird wire protocol versio
         cap(12, 12, 'What a login puts on the wire') + T(72, 102, 'Srp256 and Srp: a proof, never the password', 21) + T(72, 148, 'Wire encryption: ChaCha64, ChaCha or the older Arc4', 21) + T(72, 194, 'Legacy_Auth: a weak hash. The drivers can now refuse it.', 21)]);
   });
 
-page('matrix', 'Native or wire, by language', 'A table of thirteen languages with two columns: drivers that call the fbclient library, and drivers that speak the wire protocol themselves. Java, .NET, Python, Node.js and Rust have both; Go, Elixir and Lisp have only wire drivers; the rest are native.',
-  'Every driver takes one of two roads. A native driver calls fbclient, the official client library, and follows the engine with little effort. A pure wire driver speaks the network protocol itself, needs nothing installed, and has to learn each protocol version on its own. Java, .NET, Python, Node.js and Rust offer both roads. Go, Elixir and Common Lisp have only wire drivers. PHP, ODBC, Perl, C++, Ruby, Delphi and Pascal go through the client library.',
+page('matrix', 'Native or wire, by language', 'A table of thirteen languages with two columns: drivers that call the fbclient library, and drivers that speak the wire protocol themselves. Java, .NET, Python, Node.js and Rust have both; Go, Elixir and Lisp have only wire drivers; the rest are native, and Perl also lists a prototype wire driver.',
+  'Every driver takes one of two roads. A native driver calls fbclient, the official client library, and follows the engine with little effort. A pure wire driver speaks the network protocol itself, needs nothing installed, and has to learn each protocol version on its own. Java, .NET, Python, Node.js and Rust offer both roads. Go, Elixir and Common Lisp have only wire drivers. PHP, ODBC, Perl, C++, Ruby, Delphi and Pascal go through the client library. Perl has had a prototype wire driver as well, DBD::FirebirdPP, since 19 December.',
   ['drv'], () => {
-    const rows = [['Java', 'Jaybird, optional', 'Jaybird, the default'], ['.NET', 'embedded only', 'FirebirdClient'], ['Python', 'firebird-driver', 'pyfirebirdsql'], ['PHP, Laravel', 'php-firebird, PDO', '–'], ['ODBC', 'Firebird ODBC', '–'], ['Go', '–', 'fbx, firebirdsql'], ['Node.js', 'driver-native', 'node-firebird, driver-wire'], ['Rust', 'rsfbclient native', 'rsfbclient pure Rust'], ['Perl', 'DBD::Firebird', '–'], ['C++', 'fb-cpp', '–'], ['Ruby', 'fb', '–'], ['Delphi, Pascal', 'FIBPlus, IBX, SQLdb', '–'], ['Elixir, Lisp', '–', 'firebirdex, cl-firebird']];
+    const rows = [['Java', 'Jaybird, optional', 'Jaybird, the default'], ['.NET', 'embedded only', 'FirebirdClient'], ['Python', 'firebird-driver', 'pyfirebirdsql'], ['PHP, Laravel', 'php-firebird, PDO', '–'], ['ODBC', 'Firebird ODBC', '–'], ['Go', '–', 'fbx, firebirdsql'], ['Node.js', 'driver-native', 'node-firebird, driver-wire'], ['Rust', 'rsfbclient native', 'rsfbclient pure Rust'], ['Perl', 'DBD::Firebird', 'FirebirdPP, a prototype'], ['C++', 'fb-cpp', '–'], ['Ruby', 'fb', '–'], ['Delphi, Pascal', 'FIBPlus, IBX, SQLdb', '–'], ['Elixir, Lisp', '–', 'firebirdex, cl-firebird']];
     const [va, vt] = versus(22, 56, 586, 754, ['Language', 'Through fbclient', 'Pure wire protocol'], rows, 53, [21, 19]);
     return P(X, 92, W, 834, '#e6ebe0', () => [wash(315, 420, 290, 330, '#c8d8c0') + va, cap(12, 12, 'Two roads to the server') + vt]);
   });
@@ -314,12 +314,12 @@ page('wire', 'Python, Elixir, Lisp',
   });
 
 driver('wasm', 'The browser: firebird-wasm', {
-  lang: 'Browser', name: 'firebird-wasm (Electric Firebird)', latest: '1.0.0-rc.1 · 14 December 2026', color: '#7a5aa8', wing: 'up',
-  changes: ['The Firebird engine itself, compiled to WebAssembly', 'No driver and no server: the database is in the tab', 'Runs in browsers, web workers, edge runtimes, Node.js', 'First release 0.1.0 on 9 August', 'Data in memory, IndexedDB or the browser file system', 'Sync between databases; a PostgreSQL wire server', 'About 2,200 npm downloads in the last month'],
-  rel: [['8-9', '0.1'], ['8-10'], ['8-12'], ['10-10', '0.4'], ['10-17'], ['10-18'], ['10-19'], ['10-24'], ['10-25'], ['10-26'], ['10-27'], ['11-2'], ['11-6', '0.20'], ['11-7'], ['11-10'], ['12-7'], ['12-14', '1.0 rc 1']],
-  relcap: 'Twenty-four releases since August',
-  alt: 'The Firebird database connected to a plaque reading Browser, firebird-wasm, with a teal community seal. A list of seven points. A year line with a few releases in August and many from October to December, ending with 1.0 release candidate 1.',
-  text: 'The last entry is not a driver at all. Electric Firebird, published on npm as firebird-wasm, is the Firebird engine compiled to WebAssembly, so a web page, a web worker, an edge runtime or Node.js can open a database with no server and no client library. It first appeared as 0.1.0 on 9 August and reached 1.0.0-rc.1 on 14 December, after twenty-four releases. Data can live in memory, in IndexedDB or in the browser’s private file system; databases can be kept in sync, and it can answer PostgreSQL clients over their wire protocol. It is a community project, not part of the Firebird release plan.',
+  lang: 'Browser', name: 'firebird-wasm (Electric Firebird)', latest: '1.0.3 · 19 December 2026', color: '#7a5aa8', wing: 'up',
+  changes: ['The Firebird engine itself, compiled to WebAssembly', 'No driver and no server: the database is in the tab', 'Runs in browsers, web workers, edge runtimes, Node.js', 'First release 0.1.0 on 9 August', 'Data in memory, IndexedDB or the browser file system', 'Sync between databases; a PostgreSQL wire server', 'About 2,800 npm downloads in the last month'],
+  rel: [['8-9', '0.1'], ['8-10'], ['8-12'], ['10-10', '0.4'], ['10-17'], ['10-18'], ['10-19'], ['10-24'], ['10-25'], ['10-26'], ['10-27'], ['11-2'], ['11-6', '0.20'], ['11-7'], ['11-10'], ['12-7'], ['12-12'], ['12-14'], ['12-18', '1.0'], ['12-19']],
+  relcap: 'Twenty-seven releases since August',
+  alt: 'The Firebird database connected to a plaque reading Browser, firebird-wasm, with a teal community seal. A list of seven points. A year line with a few releases in August and many from October to December, ending with version 1.0.',
+  text: 'The last entry is not a driver at all. Electric Firebird, published on npm as firebird-wasm, is the Firebird engine compiled to WebAssembly, so a web page, a web worker, an edge runtime or Node.js can open a database with no server and no client library. It first appeared as 0.1.0 on 9 August and reached 1.0.0, its first stable version, on 18 December; 1.0.3 followed a day later, the twenty-seventh release on npm. Data can live in memory, in IndexedDB or in the browser’s private file system; databases can be kept in sync, and it can answer PostgreSQL clients over their wire protocol. It is a community project, not part of the Firebird release plan.',
   src: ['efb', 'efbdemo', 'npmwasm'],
 });
 
@@ -328,10 +328,10 @@ page('glance', 'The year at a glance',
   'Seventeen drivers, one table. The six official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.',
   ['drv'], () => {
     const rows = [['Java', 'Jaybird', '6.0.7', 'October', 1], ['.NET', 'EF Core provider', '14.0', 'November', 1], ['Python', 'firebird-driver', '2.1.2', 'October', 1], ['PHP', 'php-firebird', '6.1.1', 'December', 1], ['ODBC', 'Firebird ODBC', '3.5.0-rc1', 'April', 1], ['Go', 'fbx', '0.8.0', 'November', 1],
-      ['Node.js', 'node-firebird', '2.28.0', 'December'], ['Rust', 'rsfbclient', '0.30.0', 'November'], ['Perl', 'DBD::Firebird', '1.73', 'December'], ['Go', 'firebirdsql', '0.9.25', 'December'], ['C++', 'fb-cpp', '1.0.2', 'October'], ['Laravel', 'laravel-firebird', '4.0.0-rc.1', 'September'], ['Delphi', 'FIBPlus', '8.0.1', 'December'], ['Pascal', 'IBX for Lazarus', '2.7.14', 'October'], ['Ruby', 'fb gem', '0.10.0', '2025'], ['Elixir', 'firebirdex', '0.3.16', 'September'], ['Lisp', 'cl-firebird', '1.0.0', 'July']];
+      ['Node.js', 'node-firebird', '2.28.0', 'December'], ['Rust', 'rsfbclient', '0.30.0', 'November'], ['Perl', 'DBD::Firebird', '1.82', 'December'], ['Go', 'firebirdsql', '0.9.25', 'December'], ['C++', 'fb-cpp', '1.0.2', 'October'], ['Laravel', 'laravel-firebird', '4.0.0-rc.1', 'September'], ['Delphi', 'FIBPlus', '8.0.1', 'December'], ['Pascal', 'IBX for Lazarus', '2.7.14', 'October'], ['Ruby', 'fb gem', '0.10.0', '2025'], ['Elixir', 'firebirdex', '0.3.16', 'September'], ['Lisp', 'cl-firebird', '1.0.0', 'July']];
     return P(X, 92, W, 834, '#efe4cf', () => [
       wash(315, 420, 290, 330, '#e6cf9f') + shadow(315, 812, 280, 6) + R(22, 56, 586, 754, '#fffdf4', 2) + line('M40 104H590', 2, '#8a7a60') + rows.map((r, i) => line(`M40 ${146 + i * 40}H590`, 1.2, '#cfc3a8') + el(52, 125 + i * 40, 7, 7, r[4] ? GOLD : TEAL)).join(''),
-      cap(12, 12, 'Latest versions on 18 December 2026') + [['Language', 72], ['Driver', 190], ['Latest', 400], ['Released', 498]].map(([h, x]) => T(x, 94, h, 19, { c: '#8a4a2a' })).join('') +
+      cap(12, 12, 'Latest versions on 20 December 2026') + [['Language', 72], ['Driver', 190], ['Latest', 400], ['Released', 498]].map(([h, x]) => T(x, 94, h, 19, { c: '#8a4a2a' })).join('') +
       rows.map((r, i) => T(72, 132 + i * 40, r[0], 22) + T(190, 132 + i * 40, r[1], 21, { c: '#4a3a34' }) + T(400, 132 + i * 40, r[2], 21) + T(498, 132 + i * 40, r[3], 20, { c: '#6b5a50' })).join('') + T(52, 803, 'gold: official · teal: community', 17, { c: '#6b5a50' })]);
   });
 
