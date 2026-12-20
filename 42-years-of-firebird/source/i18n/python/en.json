@@ -559,6 +559,7 @@
  "Go to pages",
  "Cover",
  "Next pages",
+ "Language",
  "Cover: the official Firebird logo, an orange phoenix in a ring, stands in the middle on a warm ground, and under it the official Python logo, two interlocked snakes in blue and yellow beside the word python. Above them the title Firebird and Python in 2026. Below them four plaques with the names and latest versions of four packages: firebird-driver, firebirdsql, sqlalchemy-firebird and django-firebird.",
  "A year of Firebird in Python, read from the repositories and from PyPI on 20 December 2026: the official firebird-driver and its four releases, the pure Python firebirdsql and its eight, the SQLAlchemy dialect that came back after twenty-eight months, the Django backend that jumped from Django 2.2 to 6.1 in two days, a side by side comparison of the two drivers, which versions of Python and Firebird go together, the numbers on GitHub, and the list of what is open or not known. About twenty minutes to read.",
  "The official Firebird logo, an orange phoenix in a ring, and the official Python logo, two interlocked snakes beside the word python, at the top. Under them a legend of six coloured marks: blue for firebird-driver, teal for firebirdsql, purple for SQLAlchemy, dark green for Django, orange for Firebird, and amber for open.",
