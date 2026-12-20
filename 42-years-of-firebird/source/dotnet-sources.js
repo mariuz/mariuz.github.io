@@ -151,4 +151,8 @@ module.exports = {
   i1310: is(1310, 'SQL statements exceeding 65KB are rejected by the legacy provider'),
   i1312: is(1312, 'Managed client: fixed socket buffers cap fetch speed on high-latency links'),
   i1316: is(1316, 'Cancelling from another thread corrupts the connection'),
+  fbsql: ['Firebird, at firebirdsql.org', 'https://firebirdsql.org/'],
+  fblogos: ['Formal Firebird Logos (firebirdsql.org)', 'https://firebirdsql.org/en/logos/'],
+  fbbrand: ['Firebird Brand FAQ: the policy on the Firebird trademark and logo', 'https://firebirdsql.org/en/firebird-brand-faq/'],
+  logosrc: ['Where this book’s logo files come from, and their terms', 'https://github.com/mariuz/mariuz.github.io/blob/master/42-years-of-firebird/source/logos/README.md'],
 };

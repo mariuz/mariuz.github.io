@@ -1,6 +1,6 @@
-# Logos used in the FlameRobin and Jaybird books
+# Logos used in the FlameRobin, Jaybird and .NET provider books
 
-These files are embedded in `flamerobin-2026/` and `jaybird-2026/` as they are: not recoloured, not redrawn, only scaled.
+These files are embedded in `flamerobin-2026/`, `jaybird-2026/` and `firebird-dotnet-2026/` as they are: not recoloured, not redrawn, only scaled.
 
 | File | Source | Read on | Terms |
 |---|---|---|---|
@@ -21,5 +21,8 @@ Before 20 December 2026 the checksum listed for `flamerobin.svg` (e7a99282…) w
 
 Jaybird has no logo of its own: on 20 December 2026 the repository [FirebirdSQL/jaybird](https://github.com/FirebirdSQL/jaybird), at commit 15b9dfd6, held no image file, and the manual's repository carries a Firebird logo in its theme ([`firebird_logo_400x400.png`](https://github.com/FirebirdSQL/jaybird-manual/blob/master/src/docs/theme/jaybird-pdf/images/firebird_logo_400x400.png)).
 The book `jaybird-2026/` therefore embeds one logo only, `ds-firebird-logo.svg`, under the terms in the table above; the file was downloaded again from firebirdsql.org that day and has the checksum listed.
+## Firebird and .NET in 2026
 
-Firebird is a registered trademark of the Firebird Foundation. The books are independent pages and not publications of the Firebird Project, of the FlameRobin project or of the Jaybird developers.
+The book `firebird-dotnet-2026/` embeds one logo only, `ds-firebird-logo.svg`, under the terms in the table above, in the places where the other books draw the phoenix mascot.
+
+Firebird is a registered trademark of the Firebird Foundation. The books are independent pages and not publications of the Firebird Project, of the FlameRobin project, of the Jaybird developers or of the maintainers of the Firebird .NET provider.
