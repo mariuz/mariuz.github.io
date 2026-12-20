@@ -1,5 +1,6 @@
 // Firebird Drivers 2026: a second book, drawn with the same kit. Build with: node build.js drivers
 const K = require('./kit.js');
+const { mark, SRC: LOGOSRC } = require('./logo.js');
 const { T, cap, at, p, line, el, R, wash, bird, db, check, P, tone, shadow } = K;
 const X = 35, W = 630, A = { a: 'middle' };
 // what build.js needs to know about this book
@@ -49,6 +50,7 @@ const SRC = {
   ex: ['firebirdex for Elixir (GitHub)', 'https://github.com/nakagami/firebirdex'],
   lisp: ['cl-firebird for Common Lisp (GitHub)', 'https://github.com/mariuz/cl-firebird'],
   book: ['42 Years of Firebird, the illustrated history', 'https://mariuz.github.io/42-years-of-firebird/'],
+  ...LOGOSRC,
 };
 const pages = [];
 const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt, text, src: src.map(k => SRC[k]), art: art() });
@@ -70,8 +72,8 @@ const tints = [['#e3e6ea', '#c9d3dc'], ['#efe4cf', '#e6cf9f'], ['#e6ebe0', '#c8d
 const driver = (slug, ttl, o) => page(slug, ttl, o.alt, o.text, o.src, () => {
   const [bg, ws] = tints[pages.length % tints.length], n = o.changes.length, step = Math.min(44, 292 / n);
   return P(X, 92, W, 236, bg, () => [
-    wash(315, 130, 290, 80, ws) + p('M-10 196H640V250H-10Z', tone(ws, -.12)) + at(30, 70, 1, db(104, 122, '#c9502c', 'Firebird', 20, '#fff')) + line('M134 130C166 130 160 124 190 124', 5.5, '#4a3a34') + shadow(336, 176, 150, 6) + R(190, 76, 292, 98, '#fbf4e3', 4) + R(190, 76, 11, 98, o.color, 2) + seal(474, 72, o.official) + shadow(562, 198, 34, 5) + at(o.flip ? 612 : 512, 104, .5, bird({ wing: o.wing || 'down' }), o.flip),
-    cap(12, 12, o.official ? 'Official: kept by the Firebird project' : 'From the community') + T(216, 118, o.lang, 34) + T(216, 143, o.name, 18, { c: '#6b5a50' }) + T(216, 164, o.latest, 16, { c: '#8a4a2a' })]) +
+    wash(315, 130, 290, 80, ws) + p('M-10 196H640V250H-10Z', tone(ws, -.12)) + at(30, 70, 1, db(104, 122, '#c9502c', 'Firebird', 20, '#fff')) + line('M134 130C166 130 160 124 190 124', 5.5, '#4a3a34') + shadow(336, 176, 150, 6) + R(190, 76, 292, 98, '#fbf4e3', 4) + R(190, 76, 11, 98, o.color, 2) + seal(474, 72, o.official),
+    mark(512, 104, .5) + cap(12, 12, o.official ? 'Official: kept by the Firebird project' : 'From the community') + T(216, 118, o.lang, 34) + T(216, 143, o.name, 18, { c: '#6b5a50' }) + T(216, 164, o.latest, 16, { c: '#8a4a2a' })]) +
     P(X, 340, W, 392, '#f4efe2', () => [
       wash(315, 200, 290, 130, '#e6dcc0', .5) + shadow(315, 374, 280, 6) + R(22, 56, 586, 316, '#fffdf4', 2) + o.changes.map((_, i) => at(42, 92 + i * step, .74, check('#4f8a5f'))).join(''),
       cap(12, 12, 'What changed in 2026') + o.changes.map((t, i) => T(72, 102 + i * step, t, 21)).join('')]) +
@@ -85,25 +87,25 @@ const versus = (x, y, w, h, head, rows, step, sizes = [19, 19]) => [
 
 /* ---------- cover ---------- */
 page('cover', 'Firebird Drivers 2026',
-  'Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The phoenix stands on top.',
+  'Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The official Firebird logo stands on top.',
   'What changed in the Firebird drivers during 2026: the official ones, and the community drivers around them. About eleven minutes to read.', [],
   () => {
     const L = [['Java', '#b5602c'], ['.NET', '#6a5a9a'], ['Python', '#4a7a9a'], ['PHP', '#7a7aa8'], ['ODBC', '#5f8a6a'], ['Node.js', '#5f8a4a'], ['Rust', '#8a5a40'], ['Perl', '#4a6a8a'], ['Go', '#4a9aa8'], ['C++', '#3f5f8a'], ['Laravel', '#b5413a'], ['Ruby', '#a83a3a'], ['Delphi', '#c0452c']];
     const pos = L.map((_, i) => i < 5 ? [94 + i * 128, 742] : i < 10 ? [94 + (i - 5) * 128, 826] : [222 + (i - 10) * 128, 910]);
     return `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 520, 420, 300, '#ffc46b', .6) + el(350, 500, 230, 230, '#ffe09a', '') +
       pos.map(([x, y]) => line(`M350 640C350 ${y - 30} ${x} ${y - 90} ${x} ${y - 20}`, 5, '#4a3a34')).join('') +
-      at(270, 478, 1, db(160, 180, '#c9502c')) + at(260, 304, .92, bird({ wing: 'up' })) +
-      pos.map(([x, y], i) => shadow(x, y + 30, 56, 5) + R(x - 56, y - 26, 112, 52, '#fbf4e3', 4) + R(x - 56, y - 26, 9, 52, L[i][1], 2)).join('') + '</g>' +
+      at(270, 478, 1, db(160, 180, '#c9502c')) +
+      pos.map(([x, y], i) => shadow(x, y + 30, 56, 5) + R(x - 56, y - 26, 112, 52, '#fbf4e3', 4) + R(x - 56, y - 26, 9, 52, L[i][1], 2)).join('') + '</g>' + mark(260, 304, .92) +
       `<g class="brush" text-anchor="middle">${[['Firebird Drivers', 128, 560, '#7d1f1a'], ['2026', 222, 200, '#b5411f']].map(([t, y, w, c]) => `<text x="350" y="${y}" font-size="${(w / K.width(t, 1, K.brush)).toFixed(1)}" fill="${c}">${t}</text>`).join('')}</g>` +
       T(350, 264, 'what changed this year', 30, { ...A, c: '#4a3a34' }) + T(350, 592, 'Firebird', 30, { ...A, c: '#fff' }) + pos.map(([x, y], i) => T(x + 4, y + 8, L[i][0], 23, A)).join('');
   });
 
 page('about', 'How to read this book',
   'A gold seal with a tick marks official drivers; a teal seal with a plus marks community drivers. Below, a sample year line with dots for releases.',
-  'Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book.',
-  ['drv', 'book'], () => {
+  'Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.',
+  ['drv', 'book', 'fbsql', 'fblogos', 'fbbrand', 'logosrc'], () => {
     const [a, t] = timeline([['2-10', 'a release'], ['5-4'], ['6-20'], ['10-11', 'another']], 800);
-    return `<rect x="0" y="0" width="700" height="980" fill="#fffdf7"/><g filter="url(#plain)">` + wash(350, 400, 250, 150, '#ffe09a', .5) + seal(130, 330, 1) + seal(130, 430, 0) + at(516, 300, .8, bird({ wing: 'hold' })) + `<g transform="translate(35 0)">${a}</g></g>` +
+    return `<rect x="0" y="0" width="700" height="980" fill="#fffdf7"/><g filter="url(#plain)">` + wash(350, 400, 250, 150, '#ffe09a', .5) + seal(130, 330, 1) + seal(130, 430, 0) + `<g transform="translate(35 0)">${a}</g></g>` + mark(516, 300, .8) +
       T(350, 200, 'How to read this book', 40, A) + T(176, 326, 'Official', 28) + T(176, 350, 'kept by the Firebird project', 19, { c: '#6b5a50' }) + T(176, 426, 'Community', 28) + T(176, 450, 'kept by volunteers and companies', 19, { c: '#6b5a50' }) +
       T(350, 700, 'One year, one line. Each dot is a release.', 24, A) + `<g transform="translate(35 0)">${t}</g>`;
   });
@@ -280,8 +282,8 @@ page('protocol', 'The wire protocol', 'A ladder of Firebird wire protocol versio
     const y = i => 96 + i * 76, reach = [['Node.js', 0, '#5f8a4a'], ['Go', 1, '#4a9aa8'], ['Rust', 1, '#8a5a40']];
     return P(X, 92, W, 562, '#e6ebe0', () => [
       wash(315, 280, 290, 220, '#c8d8c0') + line(`M70 ${y(0) - 30}V${y(5) + 34}M150 ${y(0) - 30}V${y(5) + 34}`, 7, '#7a5a3a') + steps.map((_, i) => line(`M70 ${y(i)}H150`, 6, '#9a7a4a') + line(`M150 ${y(i)}H436`, 1.4, '#9aa890')).join('') +
-      reach.map(([, i, c], k) => R(448, y(i) - 22 + (k === 2 ? 46 : 0), 166, 38, '#fbf4e3', 4) + R(448, y(i) - 22 + (k === 2 ? 46 : 0), 9, 38, c, 2)).join('') + shadow(530, 500, 40, 5) + at(474, 396, .6, bird({ wing: 'up' })),
-      cap(12, 12, 'Each Firebird version adds a step.') + steps.map(([n, v, t], i) => T(110, y(i) - 10, n, 27, A) + T(170, y(i) - 12, v, 22) + T(170, y(i) + 20, t, 17, { c: '#4a3a34' })).join('') +
+      reach.map(([, i, c], k) => R(448, y(i) - 22 + (k === 2 ? 46 : 0), 166, 38, '#fbf4e3', 4) + R(448, y(i) - 22 + (k === 2 ? 46 : 0), 9, 38, c, 2)).join(''),
+      mark(474, 396, .6) + cap(12, 12, 'Each Firebird version adds a step.') + steps.map(([n, v, t], i) => T(110, y(i) - 10, n, 27, A) + T(170, y(i) - 12, v, 22) + T(170, y(i) + 20, t, 17, { c: '#4a3a34' })).join('') +
       reach.map(([n, i], k) => T(468, y(i) + 4 + (k === 2 ? 46 : 0), n + ' reaches ' + steps[i][0], 18)).join('')]) +
       P(X, 666, W, 260, '#f4efe2', () => [
         wash(315, 130, 290, 90, '#e6dcc0', .5) + shadow(315, 242, 280, 6) + R(22, 56, 586, 184, '#fffdf4', 2) + at(42, 92, .74, check('#4f8a5f')) + at(42, 138, .74, check('#4f8a5f')) + line('M46 180l14 14M60 180l-14 14', 4, '#b5413a'),
@@ -303,8 +305,8 @@ page('wire', 'Python, Elixir, Lisp',
     const L = [['Python', 'pyfirebirdsql 1.5.1 · 9 November', '#4a7a9a'], ['Elixir', 'firebirdex 0.3.16 · 4 September', '#6a4a8a'], ['Common Lisp', 'cl-firebird 1.0.0 · 31 July', '#8a4a5a']];
     const [a, t] = timeline([['7-31', 'Lisp 1.0.0'], ['9-4', 'Elixir 0.3.16'], ['10-25', 'Python 1.5.0'], ['11-9', '1.5.1']]);
     return P(X, 92, W, 236, '#e3e6ea', () => [
-      wash(315, 130, 290, 80, '#c9d3dc') + p('M-10 196H640V250H-10Z', '#b3bfc9') + [84, 124, 164].map((y, i) => line(`M312 ${110 + i * 22}C400 ${100 + i * 22} 380 ${y - 8} 470 ${y - 8}`, 5, '#4a3a34') + R(470, y - 18, 96, 20, L[i][2], 3)).join('') + at(200, 64, 1, db(118, 132, '#c9502c', 'Firebird', 21, '#fff')) + shadow(96, 198, 40, 5) + at(46, 96, .56, bird({ wing: 'down' })),
-      cap(12, 12, 'No client library: they speak the wire protocol themselves.')]) +
+      wash(315, 130, 290, 80, '#c9d3dc') + p('M-10 196H640V250H-10Z', '#b3bfc9') + [84, 124, 164].map((y, i) => line(`M312 ${110 + i * 22}C400 ${100 + i * 22} 380 ${y - 8} 470 ${y - 8}`, 5, '#4a3a34') + R(470, y - 18, 96, 20, L[i][2], 3)).join('') + at(200, 64, 1, db(118, 132, '#c9502c', 'Firebird', 21, '#fff')),
+      mark(46, 96, .56) + cap(12, 12, 'No client library: they speak the wire protocol themselves.')]) +
       P(X, 340, W, 392, '#f4efe2', () => [
         wash(315, 200, 290, 130, '#e6dcc0', .5) + L.map(([, , c], i) => shadow(315, 126 + i * 100, 270, 5) + R(40, 62 + i * 100, 550, 62, '#fbf4e3', 4) + R(40, 62 + i * 100, 11, 62, c, 2) + seal(548, 93 + i * 100, 0)).join(''),
         cap(12, 12, 'Latest versions') + L.map(([l, v], i) => T(66, 90 + i * 100, l, 27) + T(66, 114 + i * 100, v, 19, { c: '#6b5a50' })).join('')]) +

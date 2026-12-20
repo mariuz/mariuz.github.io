@@ -219,4 +219,5 @@ module.exports = {
   efbPort: ['electric-firebird: porting notes', 'https://github.com/mariuz/electric-firebird/blob/main/docs/porting.md'],
   efbBuilds: ['electric-firebird: builds and sizes', 'https://github.com/mariuz/electric-firebird/blob/main/docs/builds.md'],
   efbBrowser: ['electric-firebird: browser storage', 'https://github.com/mariuz/electric-firebird/blob/main/docs/browser.md'],
+  ...require('./logo.js').SRC,
 };

@@ -346,10 +346,10 @@
  "Go to pages": "페이지로 이동",
  "and one more thing": "그리고 한 가지 더",
  "Next pages": "다음 페이지",
- "Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The phoenix stands on top.": "표지: 가운데에 Firebird 데이터베이스가 있고, Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby, Delphi라고 적힌 열세 개의 명판으로 케이블이 뻗어 있습니다. 맨 위에 불사조가 서 있습니다.",
+ "Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The official Firebird logo stands on top.": "표지: 가운데에 Firebird 데이터베이스가 있고, Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby, Delphi라고 적힌 열세 개의 명판으로 케이블이 뻗어 있습니다. 맨 위에 Firebird 공식 로고가 있습니다.",
  "What changed in the Firebird drivers during 2026: the official ones, and the community drivers around them. About eleven minutes to read.": "2026년 Firebird 드라이버의 변경 사항: 공식 드라이버와 주변 커뮤니티 드라이버. 읽는 데 약 11분.",
  "A gold seal with a tick marks official drivers; a teal seal with a plus marks community drivers. Below, a sample year line with dots for releases.": "체크 표시가 있는 금색 인장은 공식 드라이버, 더하기 표시가 있는 청록색 인장은 커뮤니티 드라이버를 뜻합니다. 아래에는 릴리스를 점으로 나타낸 연간 선의 예가 있습니다.",
- "Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book.": "각 페이지는 드라이버 하나를 다룹니다. 관리자, 최신 버전, 2026년 변경 사항, 릴리스마다 점이 찍힌 연간 선입니다. 버전과 날짜는 2026년 12월 18일에 각 프로젝트의 릴리스 페이지에서 확인했습니다. 데이터베이스 자체의 이야기는 자매 책을 보십시오.",
+ "Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.": "각 페이지는 드라이버 하나를 다룹니다. 관리자, 최신 버전, 2026년 변경 사항, 릴리스마다 점이 찍힌 연간 선입니다. 버전과 날짜는 2026년 12월 18일에 각 프로젝트의 릴리스 페이지에서 확인했습니다. 데이터베이스 자체의 이야기는 자매 책을 보십시오. Firebird 로고는 firebirdsql.org에서 가져온 Firebird Project의 자체 파일이며, 변경 없이 표시했습니다. Firebird는 Firebird 로고를 소유한 Firebird Foundation의 등록 상표입니다.",
  "Firebird drivers (firebirdsql.org)": "Firebird 드라이버 (firebirdsql.org)",
  "42 Years of Firebird, the illustrated history": "Firebird 42년, 그림으로 보는 역사",
  "The Firebird database connected to a plaque reading Java, Jaybird, with a gold official seal. A list of six changes. A year line with four releases: 6.0.4 in January, 6.0.5 in March, 6.0.6 in August and 6.0.7 in October.": "Java, Jaybird라고 적힌 명판에 연결된 Firebird 데이터베이스와 금색 공식 인장. 여섯 가지 변경 목록. 릴리스 네 번이 표시된 연간 선: 1월 6.0.4, 3월 6.0.5, 8월 6.0.6, 10월 6.0.7.",
@@ -434,5 +434,9 @@
  "Seventeen drivers, one table. The six official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.": "드라이버 17개를 한 표로 정리했습니다. 공식 드라이버 여섯 개는 금색으로 표시했습니다. 시간대, INT128, DECFLOAT 같은 Firebird 4·5 기능을 쓴다면 드라이버 버전이 충분히 최신인지 확인하십시오.",
  "Published by": "발행",
  "Get Firebird at": "Firebird 받기",
- "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "Firebird 프로젝트의 공식 간행물이 아닌 독립 페이지입니다. Firebird, InterBase 등 모든 이름은 각 소유자에게 있습니다. 글꼴: Crimson Text, Alegreya SC (SIL Open Font License)."
+ "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "Firebird 프로젝트의 공식 간행물이 아닌 독립 페이지입니다. Firebird, InterBase 등 모든 이름은 각 소유자에게 있습니다. 글꼴: Crimson Text, Alegreya SC (SIL Open Font License).",
+ "Formal Firebird Logos (firebirdsql.org)": "Formal Firebird Logos (firebirdsql.org)",
+ "Firebird Brand FAQ: the policy on the Firebird trademark and logo": "Firebird Brand FAQ: Firebird 상표와 로고에 관한 방침",
+ "Where this book’s logo files come from, and their terms": "이 책의 로고 파일 출처와 이용 조건",
+ "Firebird, at firebirdsql.org": "Firebird, firebirdsql.org"
 }

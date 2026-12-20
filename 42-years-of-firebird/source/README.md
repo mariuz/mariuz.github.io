@@ -20,7 +20,8 @@ This rewrites `../index.html` and `../fonts/*.woff2`. To write somewhere else, u
 | File | What it holds |
 |---|---|
 | `pages.js` | The book itself: each page's title, text, sources, alt text and panels |
-| `mascot.js` | The egg, the chick and the phoenix, with their poses |
+| `mascot.js` | The egg, the chick and the phoenix, with their poses; since 20 December 2026 only the history book draws them |
+| `logo.js` | The official Firebird logo, embedded unmodified, for Firebird Drivers 2026, Firebird 3 to 6 and Firebird vs PostgreSQL, which show it where they used to draw the phoenix (`mark()` takes the phoenix's old position and scale; terms in `logos/README.md`) |
 | `kit.js` | The drawing kit: people, props, shading, captions, speech bubbles |
 | `build.js` | The web page around the book: layout, navigation, styles |
 | `social.js` | The link preview card |
@@ -101,7 +102,7 @@ npm run social:dotnet
 ```
 
 The pages are in `dotnet-pages.js` and `dotnet-pages2.js`, the source links in `dotnet-sources.js`; the scene helpers come from `rust-kit.js`.
-It draws no phoenix of its own: where the other books have the mascot, it embeds the official Firebird logo, unmodified, as a data URI outside the ink filter (the `logo()` helper in `dotnet.js`; source, checksum and terms in `logos/README.md`).
+It draws no phoenix of its own: where the history book has the mascot, it embeds the official Firebird logo, unmodified, as a data URI outside the ink filter (the `logo()` helper in `dotnet.js`; source, checksum and terms in `logos/README.md`).
 Every fact was read on 19 December 2026 from the GitHub API of the repository, with master at commit 7d395739, and from NuGet. To refresh the book, change the commit in `dotnet-sources.js` and re-check each page.
 It is translated into the same fifteen languages as the other books (`i18n/dotnet/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 

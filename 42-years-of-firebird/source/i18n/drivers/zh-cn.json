@@ -346,10 +346,10 @@
  "Go to pages": "转到页面",
  "and one more thing": "还有一件事",
  "Next pages": "下一组页面",
- "Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The phoenix stands on top.": "封面：中间是一个 Firebird 数据库，电缆通向十三块标有语言名称的铭牌：Java、.NET、Python、PHP、ODBC、Node.js、Rust、Perl、Go、C++、Laravel、Ruby 和 Delphi。凤凰立在顶端。",
+ "Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The official Firebird logo stands on top.": "封面：中间是一个 Firebird 数据库，电缆通向十三块标有语言名称的铭牌：Java、.NET、Python、PHP、ODBC、Node.js、Rust、Perl、Go、C++、Laravel、Ruby 和 Delphi。顶端是 Firebird 官方徽标。",
  "What changed in the Firebird drivers during 2026: the official ones, and the community drivers around them. About eleven minutes to read.": "2026 年 Firebird 驱动的变化：官方驱动及其周边的社区驱动。阅读约需十一分钟。",
  "A gold seal with a tick marks official drivers; a teal seal with a plus marks community drivers. Below, a sample year line with dots for releases.": "带对勾的金色徽章表示官方驱动；带加号的青色徽章表示社区驱动。下方是一条示例年度线，圆点代表发布版本。",
- "Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book.": "每页介绍一个驱动：由谁维护、最新版本、2026 年的变化，以及一条年度线，每个发布版本对应一个圆点。版本和日期取自各项目的发布页面，读取时间为 2026 年 12 月 18 日。关于数据库本身的故事，请参阅姊妹篇。",
+ "Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.": "每页介绍一个驱动：由谁维护、最新版本、2026 年的变化，以及一条年度线，每个发布版本对应一个圆点。版本和日期取自各项目的发布页面，读取时间为 2026 年 12 月 18 日。关于数据库本身的故事，请参阅姊妹篇。Firebird 徽标是 Firebird 项目自己的文件，取自 firebirdsql.org，未作改动。Firebird 是 Firebird Foundation 的注册商标，该基金会拥有 Firebird 徽标。",
  "Firebird drivers (firebirdsql.org)": "Firebird 驱动 (firebirdsql.org)",
  "42 Years of Firebird, the illustrated history": "42 Years of Firebird, the illustrated history",
  "The Firebird database connected to a plaque reading Java, Jaybird, with a gold official seal. A list of six changes. A year line with four releases: 6.0.4 in January, 6.0.5 in March, 6.0.6 in August and 6.0.7 in October.": "Firebird 数据库连接到一块写着 Java、Jaybird 的铭牌，带金色官方徽章。六项变化的列表。年度线上有四个版本：1 月的 6.0.4、3 月的 6.0.5、8 月的 6.0.6 和 10 月的 6.0.7。",
@@ -434,5 +434,9 @@
  "Seventeen drivers, one table. The six official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.": "十七个驱动，一张表。六个官方驱动以金色标出。如果您使用 Firebird 4 或 5 的功能，例如时区、INT128 或 DECFLOAT，请确认驱动版本足够新，能够支持它们。",
  "Published by": "出版方",
  "Get Firebird at": "获取 Firebird：",
- "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "这是一个独立页面，并非 Firebird 项目的官方出版物。Firebird、InterBase 及其他名称归各自所有者所有。字体：Crimson Text 和 Alegreya SC，采用 SIL Open Font License。"
+ "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "这是一个独立页面，并非 Firebird 项目的官方出版物。Firebird、InterBase 及其他名称归各自所有者所有。字体：Crimson Text 和 Alegreya SC，采用 SIL Open Font License。",
+ "Formal Firebird Logos (firebirdsql.org)": "Firebird 正式徽标 (firebirdsql.org)",
+ "Firebird Brand FAQ: the policy on the Firebird trademark and logo": "Firebird 品牌常见问题：Firebird 商标和徽标政策",
+ "Where this book’s logo files come from, and their terms": "本书徽标文件的来源及其条款",
+ "Firebird, at firebirdsql.org": "Firebird，位于 firebirdsql.org"
 }

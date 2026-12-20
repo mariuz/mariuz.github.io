@@ -1,5 +1,6 @@
 // Firebird vs PostgreSQL vs the SQL standard: a fourth book, drawn with the same kit. Build with: node build.js standard
 const K = require('./kit.js');
+const { mark: fbLogo } = require('./logo.js');
 const { T, cap, at, p, line, el, R, wash, bird, db, doc, check, arrow, P, tone, shadow } = K;
 const X = 35, W = 630, A = { a: 'middle' }, MUT = '#6b5a50', CODE = '#5a2a1a';
 const meta = {
@@ -81,7 +82,8 @@ function scene(h) {
       if (yy > h - 8) K.warnings.push(`grid too tall: ${Math.round(yy)} in ${h}`);
       s.y = yy; return s;
     },
-    bird(x, y, sc = .5, wing = 'down', flip) { a.push(shadow(x + (flip ? -100 : 100) * sc, y + 190 * sc, 68 * sc, 5) + at(x, y, sc, bird({ wing }), flip)); return s; },
+    // the official logo, in the place the drawn phoenix used to take
+    bird(x, y, sc = .5, wing, flip) { w.push(fbLogo(x, y, sc, flip)); return s; },
     out: () => [a.join(''), w.join('')],
   };
   return s;

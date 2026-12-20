@@ -1,5 +1,6 @@
 // Firebird 3 to 6: a third book, drawn with the same kit. Build with: node build.js engine
 const K = require('./kit.js');
+const { mark, SRC: LOGOSRC } = require('./logo.js');
 const { T, cap, at, p, line, el, R, wash, bird, db, doc, table, gear, lock, check, arrow, P, tone, shadow, tower } = K;
 const X = 35, W = 630, A = { a: 'middle' }, MUT = '#6b5a50', CODE = '#5a2a1a';
 const meta = {
@@ -103,6 +104,7 @@ const SRC = {
   tNul: ['Thread: embedded NUL characters between tokens', GG + 'CwtnQBW3HPQ'],
   book1: ['42 Years of Firebird, the illustrated history', 'https://mariuz.github.io/42-years-of-firebird/'],
   book2: ['Firebird Drivers 2026', 'https://mariuz.github.io/firebird-drivers-2026/'],
+  ...LOGOSRC,
 };
 const pages = [];
 const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt, text, src: src.map(k => SRC[k]), art: art() });
@@ -140,7 +142,8 @@ function scene(h) {
     list(x, y, items, step = 38, size = 20, max = 540) { items.forEach((t, i) => { a.push(at(x, y - 10 + i * step, .7, check(C.ship))); s.t(x + 30, y + i * step, t, size, { max }); }); return s; },
     cap(t, max = 590) { w.push(cap(12, 12, t, max)); return s; },
     meta(t) { return s.t(14, 74, t, 17, { c: MUT, max: 600 }); },
-    bird(x, y, sc = .5, wing = 'down', flip) { a.push(shadow(x + (flip ? -100 : 100) * sc, y + 190 * sc, 68 * sc, 5) + at(x, y, sc, bird({ wing }), flip)); return s; },
+    // the official logo, in the place the drawn phoenix used to take
+    bird(x, y, sc = .5, wing, flip) { w.push(mark(x, y, sc, flip)); return s; },
     out: () => [a.join(''), w.join('')],
   };
   return s;
@@ -161,25 +164,25 @@ const month = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 
 /* ---------- cover ---------- */
 page('cover', 'Firebird 3 to 6',
-  'Cover: four database cylinders in a rising row, numbered 3, 4, 5 and 6, with the years 2016, 2021 and 2024 under the first three and the word alpha under the fourth. The phoenix stands on the tallest one.',
+  'Cover: four database cylinders in a rising row, numbered 3, 4, 5 and 6, with the years 2016, 2021 and 2024 under the first three and the word alpha under the fourth. The official Firebird logo stands on the tallest one.',
   'The major changes in Firebird 3, 4 and 5, what is already merged for Firebird 6, what is still planned, and what the developers discussed on their mailing list during 2026. About twenty minutes to read.', [],
   () => {
     const V = [['3', '2016', '#4a7a9a', 190], ['4', '2021', '#5f8a6a', 270], ['5', '2024', '#c9962c', 350], ['6', 'alpha', C.fb, 430]];
     const x = i => 72 + i * 148;
     return `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 600, 420, 300, '#ffc46b', .6) + el(350, 640, 250, 250, '#ffe09a', '') +
-      V.map(([n, , c, h], i) => at(x(i), 890 - h, 1, db(112, h, c, n, 64, '#fff'))).join('') + at(x(3) - 22, 890 - 430 - 150, .82, bird({ wing: 'up' })) + '</g>' +
+      V.map(([n, , c, h], i) => at(x(i), 890 - h, 1, db(112, h, c, n, 64, '#fff'))).join('') + '</g>' + mark(x(3) - 22, 890 - 430 - 150, .82) +
       `<g class="brush" text-anchor="middle"><text x="350" y="132" font-size="${(580 / K.width('Firebird 3 to 6', 1, K.brush)).toFixed(1)}" fill="#7d1f1a">Firebird 3 to 6</text></g>` +
       T(350, 186, 'what changed, what is merged, what is next', 30, { ...A, c: '#4a3a34' }) + T(350, 222, 'with the talk of the developers’ list · December 2026', 22, { ...A, c: MUT }) +
       V.map(([, yr], i) => T(x(i) + 56, 934, yr, 25, { ...A, c: '#4a3a34' })).join('');
   });
 
 page('about', 'How to read this book',
-  'A legend of five coloured marks: green for released, teal for merged into the master branch, amber for in review, blue for in progress and grey for planned. The phoenix holds a wing out beside them.',
-  'Firebird 3, 4 and 5 are released, so their pages describe what you can use today. Firebird 6 is not released: its pages say “merged” for work that is in the master branch of the source code, and “in review”, “in progress” or “planned” for the rest, using the words of the project’s roadmap. Every merged claim was checked against the repository on 18 December 2026. The last pages retell threads from the firebird-devel mailing list; they are summaries, so follow the links for the exact words.',
-  ['road', 'repo', 'list', 'book1', 'book2'], () => {
+  'A legend of five coloured marks: green for released, teal for merged into the master branch, amber for in review, blue for in progress and grey for planned. The official Firebird logo stands beside them.',
+  'Firebird 3, 4 and 5 are released, so their pages describe what you can use today. Firebird 6 is not released: its pages say “merged” for work that is in the master branch of the source code, and “in review”, “in progress” or “planned” for the rest, using the words of the project’s roadmap. Every merged claim was checked against the repository on 18 December 2026. The last pages retell threads from the firebird-devel mailing list; they are summaries, so follow the links for the exact words. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.',
+  ['road', 'repo', 'list', 'book1', 'book2', 'fbsql', 'fblogos', 'fbbrand', 'logosrc'], () => {
     const L = [['Released', 'in a version you can download', C.ship], ['Merged', 'in the master branch, waiting for Firebird 6', C.merged], ['In review', 'a pull request exists and is being read', C.review], ['In progress', 'being written, or waiting for its pull request', C.prog], ['Planned', 'on the roadmap, no code yet', C.plan]];
     return `<rect x="0" y="0" width="700" height="980" fill="#fffdf7"/><g filter="url(#plain)">` + wash(350, 470, 260, 230, '#ffe09a', .5) +
-      L.map(([, , c], i) => shadow(112, 330 + i * 92, 24, 4) + el(112, 300 + i * 92, 25, 25, c) + el(112, 300 + i * 92, 19, 19, tone(c, .22)) + (i < 2 ? at(101, 302 + i * 92, .8, check('#fff')) : '')).join('') + at(500, 720, .7, bird({ wing: 'hold' })) + '</g>' +
+      L.map(([, , c], i) => shadow(112, 330 + i * 92, 24, 4) + el(112, 300 + i * 92, 25, 25, c) + el(112, 300 + i * 92, 19, 19, tone(c, .22)) + (i < 2 ? at(101, 302 + i * 92, .8, check('#fff')) : '')).join('') + '</g>' + mark(500, 720, .7) +
       T(350, 200, 'How to read this book', 40, A) + L.map(([t, d], i) => T(158, 297 + i * 92, t, 28) + T(158, 322 + i * 92, d, 19, { c: MUT })).join('') +
       T(70, 800, 'Checked on 18 December 2026.', 22) + T(70, 830, 'Roadmap page last updated October 2026.', 19, { c: MUT });
   });
@@ -640,7 +643,7 @@ sheet('list-engine', 'On the list: snapshots and schemas',
   ]);
 
 sheet('list-security', 'On the list: security',
-  'Three drawings. First, a security advisory form with the fields Affected and Patched, and arrows to four branch labels: 3.0, 4.0, 5.0 and master. Second, a note about an opt-in vulnerability scanner. Third, a note on how many threads this book read, with the phoenix beside it.',
+  'Three drawings. First, a security advisory form with the fields Affected and Patched, and arrows to four branch labels: 3.0, 4.0, 5.0 and master. Second, a note about an opt-in vulnerability scanner. Third, a note on how many threads this book read, with the official Firebird logo beside it.',
   'Security shaped the end of the year. On 9 December 2026 Alex Peshkoff asked the authors of accepted security advisories to fill in two fields on the assumption that each fix will be in the next set of point releases: affected up to 3.0.14, 4.0.7 and 5.0.4, patched from 3.0.15, 4.0.8, 5.0.5 and 6.0.0. Dmitry Yemanov objected that authors do not decide which versions get a fix, and would list only 6.0.0 until a fix has been carried back. They agreed for fixes already merged; for accepted advisories not yet reviewed, his reservation stood. The exchange shows a batch of security fixes heading for all three maintained versions. On 13 October Marius Popa pointed the list to an opt-in vulnerability scanning service for open-source projects. Pavel Zotov asked whether Firebird had been scanned; it has not, because maintainers must sign up. Mark Rotteveel thought it a good idea, but only if the core developers agree, since it would at first produce many findings and much work, and one of them should make the request. No core developer replied. A note on coverage: the list had 141 threads active in 2026, up to 11 December. All of them were read for this book, and its fourteen list pages retell 77. The others are mostly single bug reports and questions about the source code.',
   ['tAdv', 'tOss', 't3015', 'list'], [
     [290, s => {

@@ -1,6 +1,6 @@
-# Logos used in the FlameRobin, Jaybird and .NET provider books
+# Logos used in the books
 
-These files are embedded in `flamerobin-2026/`, `jaybird-2026/` and `firebird-dotnet-2026/` as they are: not recoloured, not redrawn, only scaled.
+These files are embedded in `flamerobin-2026/`, `jaybird-2026/`, `firebird-dotnet-2026/`, `firebird-drivers-2026/`, `firebird-3-to-6/` and `firebird-vs-postgresql/` as they are: not recoloured, not redrawn, only scaled.
 
 | File | Source | Read on | Terms |
 |---|---|---|---|
@@ -23,6 +23,10 @@ Jaybird has no logo of its own: on 20 December 2026 the repository [FirebirdSQL/
 The book `jaybird-2026/` therefore embeds one logo only, `ds-firebird-logo.svg`, under the terms in the table above; the file was downloaded again from firebirdsql.org that day and has the checksum listed.
 ## Firebird and .NET in 2026
 
-The book `firebird-dotnet-2026/` embeds one logo only, `ds-firebird-logo.svg`, under the terms in the table above, in the places where the other books draw the phoenix mascot.
+The book `firebird-dotnet-2026/` embeds one logo only, `ds-firebird-logo.svg`, under the terms in the table above, in the places where it used to draw the phoenix mascot.
+
+## Firebird Drivers 2026, Firebird 3 to 6, Firebird vs PostgreSQL
+
+Since 20 December 2026 these three books embed `ds-firebird-logo.svg` in the same way, through `logo.js`, in the places where they used to draw the phoenix mascot. Firebird vs PostgreSQL shows no PostgreSQL logo.
 
 Firebird is a registered trademark of the Firebird Foundation. The books are independent pages and not publications of the Firebird Project, of the FlameRobin project, of the Jaybird developers or of the maintainers of the Firebird .NET provider.

@@ -346,10 +346,10 @@
  "Go to pages": "ページへ移動",
  "and one more thing": "もうひとつ",
  "Next pages": "次のページ",
- "Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The phoenix stands on top.": "表紙: 中央にFirebirdデータベースがあり、ケーブルが13枚のプレートへ伸びています。プレートにはJava、.NET、Python、PHP、ODBC、Node.js、Rust、Perl、Go、C++、Laravel、Ruby、Delphiと書かれています。上にはフェニックスが立っています。",
+ "Cover: a Firebird database in the middle, with cables running out to thirteen plaques naming languages: Java, .NET, Python, PHP, ODBC, Node.js, Rust, Perl, Go, C++, Laravel, Ruby and Delphi. The official Firebird logo stands on top.": "表紙: 中央にFirebirdデータベースがあり、ケーブルが13枚のプレートへ伸びています。プレートにはJava、.NET、Python、PHP、ODBC、Node.js、Rust、Perl、Go、C++、Laravel、Ruby、Delphiと書かれています。上には Firebird の公式ロゴがあります。",
  "What changed in the Firebird drivers during 2026: the official ones, and the community drivers around them. About eleven minutes to read.": "2026年にFirebirdドライバーで変わったこと。公式ドライバーと、その周辺のコミュニティドライバーを扱います。読了時間は約11分です。",
  "A gold seal with a tick marks official drivers; a teal seal with a plus marks community drivers. Below, a sample year line with dots for releases.": "チェックマーク付きの金色のシールは公式ドライバー、プラス付きの青緑のシールはコミュニティドライバーを示します。その下に、リリースを点で表した年間ラインの例があります。",
- "Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book.": "各ページで1つのドライバーを紹介します。メンテナー、最新バージョン、2026年の変更点、リリースごとに点を打った年間ラインです。バージョンと日付は、2026年12月18日に各プロジェクトのリリースページで確認しました。データベース本体の歴史については、姉妹編をご覧ください。",
+ "Each page shows one driver: who keeps it, its latest version, what changed during 2026, and a line of the year with a dot for every release. Versions and dates were read from each project’s release pages on 18 December 2026. For the story of the database itself, see the companion book. The Firebird logo is the Firebird Project’s own file from firebirdsql.org, shown unchanged. Firebird is a registered trademark of the Firebird Foundation, which owns the Firebird logo.": "各ページで1つのドライバーを紹介します。メンテナー、最新バージョン、2026年の変更点、リリースごとに点を打った年間ラインです。バージョンと日付は、2026年12月18日に各プロジェクトのリリースページで確認しました。データベース本体の歴史については、姉妹編をご覧ください。Firebird のロゴは Firebird Project 自身のファイルで、firebirdsql.org から取得し、変更せずに掲載しています。Firebird は Firebird Foundation の登録商標で、同財団が Firebird のロゴを所有しています。",
  "Firebird drivers (firebirdsql.org)": "Firebird drivers (firebirdsql.org)",
  "42 Years of Firebird, the illustrated history": "42 Years of Firebird, the illustrated history",
  "The Firebird database connected to a plaque reading Java, Jaybird, with a gold official seal. A list of six changes. A year line with four releases: 6.0.4 in January, 6.0.5 in March, 6.0.6 in August and 6.0.7 in October.": "Firebirdデータベースが、Java、Jaybirdと書かれたプレートにつながり、金色の公式シールが付いています。6つの変更の一覧と、年間ライン(リリース4回: 1月に6.0.4、3月に6.0.5、8月に6.0.6、10月に6.0.7)があります。",
@@ -434,5 +434,9 @@
  "Seventeen drivers, one table. The six official drivers are marked in gold. If you use Firebird 4 or 5 features such as time zones, INT128 or DECFLOAT, check that your driver’s version is recent enough to carry them.": "17個のドライバーを1つの表にまとめました。金色のマークは6つの公式ドライバーです。タイムゾーン、INT128、DECFLOATなどFirebird 4や5の機能を使う場合は、ドライバーのバージョンが対応できる新しさか確認してください。",
  "Published by": "発行元",
  "Get Firebird at": "Firebirdの入手先",
- "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "独立したページであり、Firebird Projectの公式刊行物ではありません。Firebird、InterBaseなどの名称は各所有者に帰属します。レタリング:Crimson TextとAlegreya SC(SIL Open Font License)。"
+ "An independent page, not an official Firebird Project publication. Firebird, InterBase and other names belong to their owners. Lettering: Crimson Text and Alegreya SC, under the SIL Open Font License.": "独立したページであり、Firebird Projectの公式刊行物ではありません。Firebird、InterBaseなどの名称は各所有者に帰属します。レタリング:Crimson TextとAlegreya SC(SIL Open Font License)。",
+ "Formal Firebird Logos (firebirdsql.org)": "正式な Firebird ロゴ (firebirdsql.org)",
+ "Firebird Brand FAQ: the policy on the Firebird trademark and logo": "Firebird Brand FAQ：Firebird の商標とロゴに関する方針",
+ "Where this book’s logo files come from, and their terms": "本書のロゴファイルの出典と条件",
+ "Firebird, at firebirdsql.org": "Firebird (firebirdsql.org)"
 }
