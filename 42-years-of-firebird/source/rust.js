@@ -27,7 +27,7 @@ const sheet = (slug, title, alt, text, src, panels) => page(slug, title, alt, te
 /* ---------- cover ---------- */
 page('cover', 'Firebird in Rust',
   'Cover: two database cylinders side by side on a warm ground. The left one is blue-grey and marked C++, with the official Firebird logo above it, an orange phoenix in a ring; the right one is rust-coloured and marked Rust, with the official Rust logo above it, a black letter R inside a gear. An arrow runs from the first to the second.',
-  'The story of fire-crab, a conversion of the Firebird database engine from C++ to Rust that is checked against the real engine at every step: how it works, what was converted when, where it stands on 20 December 2026, how the two languages call each other, how other databases have gone to Rust, and what is planned next. About twenty-five minutes to read.', [],
+  'The story of fire-crab, a conversion of the Firebird database engine from C++ to Rust that is checked against the real engine at every step: how it works, what was converted when, where it stands on 21 December 2026, how the two languages call each other, how other databases have gone to Rust, and what is planned next. About twenty-five minutes to read.', [],
   () => `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 620, 420, 300, '#ffc46b', .6) + el(350, 650, 250, 250, '#ffe09a', '') +
     at(92, 560, 1, db(190, 330, C.cpp, 'C++', 62, '#fff')) + at(418, 560, 1, db(190, 330, C.rust, 'Rust', 62, '#fff')) +
     K.arrow(296, 726, 404, 726, '#4a3a34', 9) + '</g>' + logo('ds-firebird-logo.svg', 87, 352, 200) + logo('rust-logo.svg', 431, 386, 164) +

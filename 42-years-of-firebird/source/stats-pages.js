@@ -88,6 +88,8 @@ const books = {
   },
 
   rust({ sheet, SRC }) {
+    // This book is re-read more often than the others, so it has its own day.
+    const DAY = '21 December 2026', upTo = rows => rows.map(([m, v, t]) => [m, v, t.replace('to the 20th', 'to the 21st')]);
     const c = R['mariuz/fire-crab'], f = R['FirebirdSQL/firebird'];
     Object.assign(SRC, {
       ghfc: ['mariuz/fire-crab (GitHub)', gh('mariuz/fire-crab')], ghfcc: ['fire-crab: commits on master (GitHub)', gh('mariuz/fire-crab/commits/master')], ghfcr: ['fire-crab: releases (GitHub)', gh('mariuz/fire-crab/releases')],
@@ -105,7 +107,7 @@ const books = {
           ['Stars, forks, watchers', `${n(c.stars)}, ${n(c.forks)}, ${n(c.watchers)}`],
           ['Issues opened', n(c.issues2026)],
           ['Pull requests merged', n(c.merged2026)]], { size: 19, pad: 12 })],
-        [352, s => s.cap('Commits on master, month by month').bars(24, 78, months('mariuz/fire-crab', 6), { lw: 130, bw: 360, step: 42, size: 20, bh: 22, c: C.rust }), 1],
+        [352, s => s.cap('Commits on master, month by month').bars(24, 78, upTo(months('mariuz/fire-crab', 6)), { lw: 130, bw: 360, step: 42, size: 20, bh: 22, c: C.rust }), 1],
       ]);
     sheet('gh-engine', 'On GitHub: beside the engine',
       `Two drawings. First, a table comparing fire-crab with FirebirdSQL/firebird: commits dated in 2026, ${n(c.commits2026)} and ${n(f.commits2026)}; all commits, ${n(c.commits)} and ${n(f.commits)}; contributors, ${n(c.contributors)} and ${n(f.contributors)}; stars, ${n(c.stars)} and ${n(f.stars)}. Second, a bar chart of commits on Firebird’s master for each month of 2026: ${M['FirebirdSQL/firebird'].months.join(', ')}.`,
@@ -118,7 +120,7 @@ const books = {
           ['All commits on master', n(c.commits), n(f.commits)],
           ['Contributors', n(c.contributors), n(f.contributors)],
           ['Stars', n(c.stars), n(f.stars)]], { size: 18, pad: 10 })],
-        [470, s => s.cap('Firebird: commits on master in 2026').bars(24, 66, months('FirebirdSQL/firebird'), { lw: 120, bw: 360, step: 32, size: 19, bh: 18, c: C.fb }), 1],
+        [470, s => s.cap('Firebird: commits on master in 2026').bars(24, 66, upTo(months('FirebirdSQL/firebird')), { lw: 120, bw: 360, step: 32, size: 19, bh: 18, c: C.fb }), 1],
       ]);
   },
 
