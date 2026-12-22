@@ -89,8 +89,11 @@ const books = {
 
   rust({ sheet, SRC }) {
     // This book is re-read more often than the others, so it has its own day.
-    const DAY = '21 December 2026', upTo = rows => rows.map(([m, v, t]) => [m, v, t.replace('to the 20th', 'to the 21st')]);
-    const c = R['mariuz/fire-crab'], f = R['FirebirdSQL/firebird'];
+    const DAY = '22 December 2026', upTo = rows => rows.map(([m, v, t]) => [m, v, t.replace('to the 20th', 'to the 22nd')]);
+    const c = R['mariuz/fire-crab'];
+    // Firebird recounted for this book on 22 December 2026; the shared figures of the other books stay as they are.
+    const f = { ...R['FirebirdSQL/firebird'], commits: 60289, commits2026: 1085, stars: 1492 };
+    const fbMonths = () => upTo(months('FirebirdSQL/firebird')).map((row, i, a) => i === a.length - 1 ? [row[0], 99, '99, to the 22nd'] : row);
     Object.assign(SRC, {
       ghfc: ['mariuz/fire-crab (GitHub)', gh('mariuz/fire-crab')], ghfcc: ['fire-crab: commits on master (GitHub)', gh('mariuz/fire-crab/commits/master')], ghfcr: ['fire-crab: releases (GitHub)', gh('mariuz/fire-crab/releases')],
       ghfb: ['FirebirdSQL/firebird (GitHub)', gh('FirebirdSQL/firebird')], ghfbc: ['Firebird: commits on master (GitHub)', gh('FirebirdSQL/firebird/commits/master')],
@@ -120,7 +123,7 @@ const books = {
           ['All commits on master', n(c.commits), n(f.commits)],
           ['Contributors', n(c.contributors), n(f.contributors)],
           ['Stars', n(c.stars), n(f.stars)]], { size: 18, pad: 10 })],
-        [470, s => s.cap('Firebird: commits on master in 2026').bars(24, 66, upTo(months('FirebirdSQL/firebird')), { lw: 120, bw: 360, step: 32, size: 19, bh: 18, c: C.fb }), 1],
+        [470, s => s.cap('Firebird: commits on master in 2026').bars(24, 66, fbMonths(), { lw: 120, bw: 360, step: 32, size: 19, bh: 18, c: C.fb }), 1],
       ]);
   },
 
