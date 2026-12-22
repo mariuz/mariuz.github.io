@@ -178,9 +178,28 @@ This book draws no mascot. It embeds two official logos, unmodified, as data URI
 The publisher of this site has commits in both drivers from earlier years and is the author of FirebirdWebAdmin; the book says so on its pages.
 It is translated into the same fifteen languages as the other books (`i18n/php/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 
+## An eleventh book: Firebird ODBC in 2026 and the future
+
+`odbc.js` draws [Firebird ODBC in 2026 and the future](https://mariuz.github.io/firebird-odbc-2026/): a year in the [Firebird ODBC driver](https://github.com/FirebirdSQL/firebird-odbc-driver):
+the release candidate 3.5.0-rc1, the new tests, CMake build, CI and MSI installers, the platforms, the ODBC level and Unicode, the Firebird versions and data types, authentication and the wire,
+the bugs fixed, who did the work and the numbers on GitHub; then the future in four pages, each item marked as a stated plan, an open proposal or the book's own reading; the tools that use ODBC;
+the other ODBC drivers for Firebird; and a page of what could not be confirmed. It is written to `../../firebird-odbc-2026/`.
+
+```
+npm run build:odbc
+npm run social:odbc
+```
+
+The pages are in `odbc-pages.js` to `odbc-pages4.js`, the source links in `odbc-sources.js`, and the titles of the issues and pull requests it cites in `odbc-titles.json`, as the GitHub API gave them; the scene helpers come from `rust-kit.js`.
+Every fact was read on 22 December 2026 from the GitHub API and a clone of the repository, with master at commit f627d265, and from firebirdsql.org and the sites of the tools and vendors named. Nothing was built or run.
+The numbers on GitHub are in the book's own pages, not in `stats-data.json`. To refresh the book, change the commit in `odbc-sources.js` and re-read each page against its sources.
+This book draws no mascot. Neither the driver nor ODBC has a logo to use, so the book embeds one official logo, unmodified: the Firebird logo. Its source, date, checksum and terms of use are in `logos/README.md`.
+The publisher of this site merged three of the driver's pull requests and opened a fourth on the day the book was read; the book says so on its pages.
+It is translated into the same fifteen languages as the other books (`i18n/odbc/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
+
 ## GitHub numbers in every book
 
-Every book has a page or a spread of GitHub numbers for the project it is about. The history, the .NET book, the FlameRobin book, the Jaybird book and the Python book carry them in their own pages.
+Every book has a page or a spread of GitHub numbers for the project it is about. The history, the .NET book, the FlameRobin book, the Jaybird book, the Python book and the ODBC book carry them in their own pages.
 The other four (drivers, 3 to 6, vs PostgreSQL, Rust) get a two-page spread from `stats-pages.js`, placed before the last two pages of the book: counts on one page, commits in 2026 on the other.
 The .NET book gets a spread from it too, beside its own page on the year: counts for the whole repository and commits year by year since 2006 (the `history` part of `stats-data.json`).
 The numbers are in `stats-data.json`, read from the GitHub API on the date in its `read` field. `node stats-fetch.js` reads them again (it needs the `gh` command, signed in); the pages and their texts take the numbers from that file, but a few sentences name the busiest months and the leaders in words, so read the texts in `stats-pages.js` again after a new fetch.
@@ -192,7 +211,7 @@ Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, Fr
 A translated edition is written next to the English one, in a folder named after the language: `../it/`, `../../firebird-3-to-6/ro/` and so on.
 The language menu at the top of each book lists the languages that have a file.
 
-The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard`, `rust`, `dotnet`, `flamerobin`, `jaybird`, `python` or `php`.
+The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard`, `rust`, `dotnet`, `flamerobin`, `jaybird`, `python`, `php` or `odbc`.
 Each file is a JSON map from the English string to its translation. A string that is missing from the file stays in English.
 **The translations were made by machine and have not been reviewed by native speakers.** To correct one, edit the value in the JSON file and rebuild.
 

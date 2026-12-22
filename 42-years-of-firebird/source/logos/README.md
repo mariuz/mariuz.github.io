@@ -1,6 +1,6 @@
 # Logos used in the books
 
-These files are embedded in `firebird-php-2026/`, `firebird-python-2026/`, `flamerobin-2026/`, `jaybird-2026/`, `firebird-dotnet-2026/`, `firebird-drivers-2026/`, `firebird-3-to-6/`, `firebird-vs-postgresql/` and `42-years-of-firebird/` as they are: not recoloured, not redrawn, only scaled.
+These files are embedded in `firebird-odbc-2026/`, `firebird-php-2026/`, `firebird-python-2026/`, `flamerobin-2026/`, `jaybird-2026/`, `firebird-dotnet-2026/`, `firebird-drivers-2026/`, `firebird-3-to-6/`, `firebird-vs-postgresql/` and `42-years-of-firebird/` as they are: not recoloured, not redrawn, only scaled.
 
 | File | Source | Read on | Terms |
 |---|---|---|---|
@@ -20,6 +20,12 @@ ff000e8d83b6164799b9158d2b485ecd2b8da7522c3ce4821c8c3ae0bef851db  ds-firebird-lo
 
 The checksums are those of the files as the sources serve them. `.gitattributes` in this folder switches off line-ending conversion, so that a checkout on Windows keeps them byte for byte.
 Before 20 December 2026 the checksum listed for `flamerobin.svg` (e7a99282…) was that of a Windows checkout with converted line endings, and `ds-firebird-logo.svg` was stored with converted line endings; both differ from the originals in line endings only.
+
+## Firebird ODBC in 2026 and the future
+
+Neither the driver nor ODBC has a logo the book could use: on 22 December 2026 the repository [FirebirdSQL/firebird-odbc-driver](https://github.com/FirebirdSQL/firebird-odbc-driver), at commit f627d265, held the icons and bitmaps of its Windows dialogs and one banner in its old HTML help files (`Install/HtmlHelp/images/odbcjdbc-logo.gif`, 330 by 58 pixels, last changed in October 2004: the Firebird logo beside the words “Firebird ODBC”), which is not a logo of the driver and is not used here, and ODBC is a programming interface without a mark of its own. No Microsoft mark is used and none was drawn.
+The book `firebird-odbc-2026/` therefore embeds one logo only, `ds-firebird-logo.svg`, under the terms in the table above; the file in this folder was checked that day against the checksum listed (ff000e8d…).
+It stands on the cover, on the page "How to read this book" and, small, next to the Firebird server or the Firebird Project in six diagrams. It is only placed and scaled.
 
 ## Firebird and PHP in 2026
 
@@ -52,4 +58,4 @@ Since 20 December 2026 these three books embed `ds-firebird-logo.svg` in the sam
 
 The history book keeps its drawn narrator (egg, chick, phoenix) and shows `ds-firebird-logo.svg` once, on its about page, under the same terms.
 
-Firebird is a registered trademark of the Firebird Foundation. The books are independent pages and not publications of the Firebird Project, of the FlameRobin project, of the Jaybird developers, of the maintainers of the Firebird .NET provider, of the Python Software Foundation, of the authors of the Python packages described, of the PHP Group or of the maintainers of the PHP extensions described.
+Firebird is a registered trademark of the Firebird Foundation. The books are independent pages and not publications of the Firebird Project, of the FlameRobin project, of the Jaybird developers, of the maintainers of the Firebird .NET provider, of the Python Software Foundation, of the authors of the Python packages described, of the PHP Group, of the maintainers of the PHP extensions described or of the developers of the Firebird ODBC driver.

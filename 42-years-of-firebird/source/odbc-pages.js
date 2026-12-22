@@ -1,0 +1,141 @@
+// Firebird ODBC in 2026, pages 1 to 6: how to read, what it is, its history, the year in dates, the release candidate, the new workshop.
+const { K, A, MUT, CODE } = require('./rust-kit.js');
+const { T, at, el, R, wash, shadow, check, tone, line } = K;
+module.exports = ({ page, sheet, D, logo }) => {
+
+page('about', 'How to read this book',
+  'The official Firebird logo, an orange phoenix in a ring, at the top. Under it a legend of six coloured marks: green for released, teal for merged on master, amber for an open proposal, blue for a stated plan, grey for this book’s own reading, and orange for Firebird.',
+  'ODBC is the oldest common way for a program to talk to a database, and the Firebird ODBC driver is what lets such a program talk to Firebird. Its source is one repository, FirebirdSQL/firebird-odbc-driver on GitHub, and this book covers what happened there in 2026 and what is planned. Every date, version and number was read on 22 December 2026 from the GitHub API and from a clone of the repository with master at commit f627d265; nothing is from memory. The words are used strictly. “Released” means a release on the repository’s Releases page. “Merged” means in the source of master, not in a release. For the future there are three marks, and the difference matters: a “stated plan” is something a maintainer or a project document says will be done; an “open proposal” is a pull request, an issue or a comment that nobody with the right to merge has accepted; and “this book’s reading” is an inference, marked as one. Nothing here is a prediction. This book built nothing and ran nothing: no driver was installed, no connection opened, no test executed. What it says about behaviour comes from the source, from the project’s own tests and from what its people wrote. One thing the reader should know: the publisher of this site, Popa Marius Adrian, is mariuz on GitHub, who merged three pull requests into the driver on the day the book was read and opened a fourth. The driver has no logo of its own, and ODBC has none to use; the book shows the Firebird logo, the file from firebirdsql.org unchanged. Firebird is a registered trademark of the Firebird Foundation. This is an independent page on a personal site, not a publication of the Firebird Project or of the driver’s developers; its summaries were written with the help of an AI model (Claude) and checked against the sources linked under each page.',
+  ['repo', 'readme', 'releases', 'commits26', 'p322', 'p331', 'fbodbc', 'fblogos', 'fbbrand', 'logosrc', 'fbsql'], () => {
+    const L = [['Released', 'on the Releases page of the repository', D.ok], ['Merged', 'in the source of master, not in a release', D.drv], ['Open proposal', 'a pull request, issue or comment, not accepted', D.open], ['Stated plan', 'a maintainer or a project document says so', D.plan], ['This book’s reading', 'an inference, marked as one', D.read], ['Firebird', 'the database, versions 3 to 6', D.fb]];
+    return `<rect x="0" y="0" width="700" height="980" fill="#fffdf7"/><g filter="url(#plain)">` + wash(350, 250, 240, 120, '#ffe09a', .5) +
+      L.map(([, , c], i) => shadow(112, 486 + i * 68, 22, 4) + el(112, 460 + i * 68, 22, 22, c) + el(112, 460 + i * 68, 16, 16, tone(c, .22)) + (i === 0 ? at(102, 462 + i * 68, .7, check('#fff')) : '')).join('') + '</g>' +
+      logo('fb', 265, 150, 170) +
+      T(350, 120, 'How to read this book', 40, A) + T(350, 352, 'Firebird', 26, A) + T(350, 378, 'The driver has no logo of its own, and ODBC has none to use', 18, { ...A, c: MUT }) +
+      L.map(([t, d], i) => T(154, 458 + i * 68, t, 26, { max: 470 }) + T(154, 482 + i * 68, d, 18, { c: MUT, max: 505 })).join('') +
+      T(70, 872, 'Read on 22 December 2026, master at commit f627d265.', 20) + T(70, 898, 'Nothing was built or run for this book.', 18, { c: MUT }) + T(70, 922, 'An independent page; summaries made with AI help.', 18, { c: MUT });
+  });
+
+/* ---------- what it is ---------- */
+sheet('what', 'What the driver is',
+  'Two drawings. First, a chain of five plaques: a program such as a spreadsheet, the ODBC driver manager, the Firebird ODBC driver, the Firebird client library, and the server, shown with the official Firebird logo. Second, a small table of facts: the language, the licence, the latest release and prerelease, the driver’s registered name and files, the Firebird versions and the first commit.',
+  'ODBC, Open Database Connectivity, is a C programming interface from the early 1990s that most desktop tools still speak: a spreadsheet, a reporting tool or a script asks a driver manager for a connection by name, and the manager loads the driver registered under that name. The driver translates the calls for one database. The Firebird ODBC driver is that translator for Firebird. On Windows the manager is part of the system; on Linux it is unixODBC. The driver itself is one library written in C++, FirebirdODBC.dll or libOdbcFb.so. It does not speak Firebird’s network protocol: it loads Firebird’s own client library, fbclient, at run time and calls it through the object-oriented interface that came with Firebird 3. That is why version 3 of the driver needs a client library of Firebird 3.0 or newer and why the client is not in the driver’s packages. Inside, the code still has the two floors of its first design, an ODBC layer on top of a layer called IscDbc with classes shaped like those of JDBC; the project’s old name, OdbcJdbc, comes from that. The licence is the Initial Developer’s Public License, version 1.0, the same family of licence as Firebird’s own new code. The latest release that is not a prerelease is 3.0.1 of 21 July 2025. The only release of 2026 is 3.5.0-rc1 of 11 April, a release candidate. The repository’s first commit is dated 10 May 2001.',
+  ['repo', 'readme', 'rn30', 'idpl', 'loadFb', 'attachCpp', 'cmake', 'releases', 'rc1', 'r301', 'cFirst', 'msodbc', 'unixodbc', 'fbodbc'], [
+    [330, s => {
+      s.cap('From a program to the database');
+      [['Program', 'Excel, Python, PHP…', D.app], ['Manager', 'Windows’ own, or unixODBC', D.grey], ['The driver', 'one library, in C++', D.drv], ['fbclient', 'Firebird’s client library', D.fb]].forEach(([t, d, c], i) => {
+        s.box(20 + i * 152, 70, 136, 104, c, t, d, { size: 20, ss: 15 });
+        if (i < 3) s.arr(158 + i * 152, 122, 166 + i * 152, 122);
+      });
+      s.arr(544, 178, 544, 196, D.fb).logo('fb', 500, 200, 88);
+      s.t(544, 310, 'Firebird', 18, A);
+      s.t(24, 236, 'The driver calls fbclient;', 19, { max: 440 });
+      s.t(24, 262, 'fbclient speaks to the server.', 19, { max: 440 });
+      s.t(24, 298, 'The client library is installed separately.', 17, { c: MUT, max: 440 });
+    }],
+    [492, s => s.cap('In short').grid(15, 62, 600, [0, 180], ['', 'FirebirdSQL/firebird-odbc-driver'], [
+      ['Written in', 'C++; built with CMake since March 2026'],
+      ['Licence', 'Initial Developer’s Public License 1.0'],
+      ['Latest release', '3.0.1 of 21 July 2025'],
+      ['Prerelease', '3.5.0-rc1 of 11 April 2026'],
+      ['Registered name', 'Firebird ODBC Driver'],
+      ['Files', 'FirebirdODBC.dll; libOdbcFb.so'],
+      ['Platforms', 'Windows x64, x86, ARM64; Linux x64, ARM64'],
+      ['Firebird', '3.0 and later, through fbclient'],
+      ['First commit', '10 May 2001'],
+      ['On GitHub since', '21 October 2017']], { size: 18, pad: 9 }), 1],
+  ]);
+
+sheet('history', 'Twenty-five years, briefly',
+  'Two drawings. First, a dated list from May 2001 to July 2025: the first commit, version 1.2, the new coordinator, versions 2.0 and 2.0.5, the repository on GitHub, and versions 3.0.0 and 3.0.1. Second, a bar chart of commits on master by year from 2017 to 2026: 4, 3, 3, none for three years, then 6, 23, 50 and 76.',
+  'The first commit is dated 10 May 2001 and its message reads “Finally the source of the Starkey ODBC/JDBC driver is released”. It was made by Ann W. Harrison; the file headers still say the original code “was created by James A. Starkey for IBPhoenix”, with copyright years from 1997 to 2001. In its first years the driver was carried by community patches and then by Vladimir Tsvigun, who has more commits than anyone, 260 between 2003 and 2006. Version 1.2 is dated August and September 2004 on firebirdsql.org; it brought the choice of client library, embedded connections and passwords stored encoded in data sources. Then the project stalled: the development page says in October 2008 that it “has been in the doldrums for a couple of years”, and announces Alexander Potapchenko as the new coordinator. Under him version 2.0, with Unicode and 64-bit builds, was released on 4 April 2011, and five maintenance releases followed, the last, 2.0.5, in May 2017. The repository was created on GitHub on 21 October 2017, converted from CVS. Three years then pass without a single commit. In November 2023 the account irodushka opened a pull request that rebuilt the driver on Firebird’s object-oriented client interface; that became version 3.0.0 on 10 September 2024, with a new file name and a new registered name so that it can live beside version 2, and 3.0.1 on 21 July 2025, with fixes and builds for ARM64. Seen from there, 2026 is the busiest year since 2006. Not confirmed here: the dates of versions 1.0 and 1.1, and whether the code passed through Subversion on its way from CVS.',
+  ['cFirst', 'graph', 'tags', 'fbodbc', 'fbdevel', 'changes21', 'rn12', 'rn30', 'changelog30', 'p209', 'p217', 'r300', 'r301', 'news2023', 'news2024', 'apiRepo', 'connCpp'], [
+    [470, s => s.cap('From the first commit to version 3').tl(20, 60, [
+      ['May 2001', 'The first commit: the source of the “Starkey ODBC/JDBC driver”', 'beebc51'],
+      ['Aug 2004', 'Version 1.2: choice of client library, embedded connections', 'site', D.grey],
+      ['Oct 2008', 'After quiet years, Alexander Potapchenko becomes coordinator', 'site', D.who],
+      ['Apr 2011', 'Version 2.0: Unicode, 64-bit builds', 'site', D.ok],
+      ['May 2017', 'Version 2.0.5, the last of the old line', 'site', D.ok],
+      ['Oct 2017', 'The repository is created on GitHub', 'GitHub', D.grey],
+      ['Sep 2024', 'Version 3.0.0: rebuilt on the object-oriented client interface', 'release', D.ok],
+      ['Jul 2025', 'Version 3.0.1: fixes, and builds for ARM64', 'release', D.ok]], { tw: 100, max: 388, c: D.app, gap: 10 })],
+    [352, s => s.cap('Commits on master, by year').bars(24, 62, [['2017', 4, '4'], ['2018', 3, '3'], ['2019', 3, '3'], ['2020 to 2022', 0, '0'], ['2023', 6, '6'], ['2024', 23, '23'], ['2025', 50, '50'], ['2026, to 22 December', 76, '76', D.drv]], { lw: 190, bw: 300, step: 30, size: 18, bh: 17, c: D.grey })
+      .t(24, 322, '627 commits in all since 10 May 2001.', 17, { c: MUT, max: 580 }), 1],
+  ]);
+
+/* ---------- the year ---------- */
+sheet('year', '2026 in dates',
+  'Two dated lists. The first runs from 16 January to 15 May 2026: a fix and the last numbered build on the wiki, a large modernization proposal opened and later closed, the test suite, the CMake build, the CI, the installer and release candidate 3.5.0-rc1, the memory checkers, and three fixes. The second runs from 29 July to 22 December: a question about the plan, three bug reports, eleven pull requests in two days, the Unicode issue closed, nine pull requests by a new contributor, and three merges.',
+  'The year has three parts. From January to May the driver gets a new workshop. In February F.D.Castel opens a very large pull request called “V4 - Firebird ODBC Driver Modernization”; the reviewers object that it removes things users depend on, the ODBC escape sequences and the Windows setup dialog among them, and it is closed in April without merging. Its useful parts come back as three smaller pull requests that are merged one after another: a test suite on 13 March, a CMake build on 31 March that replaces fourteen older build setups, and CI on GitHub Actions on 6 April. On 11 April the MSI installer and tag-based version numbers are merged, and the same evening 3.5.0-rc1 is published as a prerelease. Memory checkers and tests for the wide-character calls follow on 20 April, three fixes in mid-May. Then the second part: from 15 May to 22 December nothing is merged. Work goes on outside master: bug reports at the end of August from a user building a bridge to Apache Arrow, eleven pull requests in answer on 6 and 7 September, a proposed order for a second release candidate. The third part is three days long. On 20 December Jorge Andrés Brugger, jabrugger, forks the repository; on the 21st and 22nd he sends nine pull requests; on the evening of the 22nd mariuz merges three of them and opens one of his own about the CI. There was no final 3.5.0 in 2026, and no second release candidate in the official repository.',
+  ['commits26', 'p274', 'wiki', 'p275', 'p276', 'p281', 'p282', 'p286', 'rc1', 'p289', 'p290', 'p297', 'p294', 'p298', 'i287', 'i299', 'i312', 'i244', 'p322', 'p324', 'p325', 'p331', 'forkJab'], [
+    [440, s => s.cap('January to May').tl(20, 60, [
+      ['16 Jan', 'A fix; build 3.0.1.21, the last on the wiki', '#274', D.drv],
+      ['10 Feb', 'A large “V4” modernization is proposed', '#275', D.grey],
+      ['13 Mar', 'A test suite with Google Test is merged', '#276', D.drv],
+      ['31 Mar', 'A CMake build replaces fourteen build setups', '#281', D.drv],
+      ['6 Apr', 'CI on GitHub Actions is merged', '#282', D.drv],
+      ['11 Apr', 'MSI installer; 3.5.0-rc1 is published', 'release', D.ok],
+      ['20 Apr', 'Memory checkers; tests for wide calls', '#289', D.drv],
+      ['15 May', 'The last merge until December', '#298', D.drv]], { tw: 84, max: 392, gap: 10 })],
+    [382, s => s.cap('May to December').tl(20, 60, [
+      ['29 Jul', 'mariuz asks about the plan', '#287', D.grey],
+      ['28 Aug', 'A user reports three bugs in parameter arrays', '#299', D.open],
+      ['7 Sep', 'Eleven pull requests; a merge order for “rc2”', '#312', D.open],
+      ['29 Oct', 'The Unicode issue is closed by its author', '#244', D.grey],
+      ['21 Dec', 'jabrugger sends nine pull requests in two days', '#322', D.open],
+      ['22 Dec', 'Three are merged by mariuz, the first since May', '#325', D.drv],
+      ['22 Dec', 'mariuz opens a pull request about the CI', '#331', D.open]], { tw: 84, max: 392, gap: 10 }), 1],
+  ]);
+
+sheet('rc1', 'The release candidate, 3.5.0-rc1',
+  'Two drawings. First, a table of the eight files of the release with their sizes and download counts: an MSI and a ZIP for each of Windows x64, x86 and ARM64, and a tar.gz for each of Linux x64 and ARM64. Second, a list of what the release holds, and a line of three releases: 3.0.0, 3.0.1 and 3.5.0-rc1, with a dotted place for a final 3.5.0 that does not exist.',
+  'The one release of 2026 was published on 11 April at 19:40 UTC by irodushka, forty-eight minutes after the pull request with the installer was merged and tagged. It is marked as a prerelease, and its name says rc1: a release candidate. It is the first release of the driver made by a machine. Pushing a tag that looks like a version number starts a workflow that builds and tests the five targets, makes the packages and attaches them; the notes are generated from the titles of the merged pull requests, and in this release the whole list appears twice. It is also the first with version numbers of the usual three-part kind, proposed in issue #277; before, the project counted builds, 3.0.1.21 being the last. What it holds, measured against 3.0.1: the fixes of late 2025 that had only been in the wiki builds, ARM64 on Windows among them; the fix for the dead-connection attribute; the fix for parameter arrays; and everything about how the driver is built, tested and packaged. It holds little that changes what the driver does. The plan written by the author of that work says so itself: “v3.5: Release containing the new infrastructure and installers.” Eight files are attached, and by 22 December they had been downloaded 11,067 times. The README sends readers to the Releases page for “the latest release”, and GitHub shows 3.0.1 as the latest there, because a prerelease does not count. No final 3.5.0 followed in 2026, and no date for one is written anywhere this book looked.',
+  ['rc1', 'releases', 'releaseYml', 'p286', 'i277', 'getVersion', 'r301', 'wiki', 'i287plan', 'readme', 'c6083a1c'], [
+    [430, s => s.cap('The eight files, with downloads to 22 December 2026').grid(15, 62, 600, [0, 372, 478], ['File', 'Size', 'Downloads'], [
+      ['…-win-x64.msi', '648 KB', '1,878'],
+      ['…-win-x64.zip', '752 KB', '1,435'],
+      ['…-win-x86.msi', '324 KB', '1,381'],
+      ['…-win-x86.zip', '356 KB', '1,262'],
+      ['…-win-arm64.msi', '336 KB', '1,291'],
+      ['…-win-arm64.zip', '364 KB', '1,197'],
+      ['…-linux-x64.tar.gz', '419 KB', '1,519'],
+      ['…-linux-arm64.tar.gz', '387 KB', '1,104']], { size: 17, pad: 8 })
+      .t(24, 404, 'Each name begins firebird-odbc-driver-3.5.0-rc1. Total: 11,067.', 16, { c: MUT, max: 590 })],
+    [392, s => {
+      s.cap('What it is, and what it is not');
+      s.list(24, 84, ['The first release built, tested and packaged by CI', 'The first with MSI installers and three-part versions', 'Fixes for parameter arrays and the dead-connection attribute'], 36, 19, 560, D.ok);
+      s.dots(24, 196, ['A prerelease: GitHub still shows 3.0.1 as the latest', 'No final 3.5.0, and no second candidate, in 2026'], 36, 19, 560, D.open);
+      [['3.0.0', '10 Sep 2024', D.ok], ['3.0.1', '21 Jul 2025', D.ok], ['3.5.0-rc1', '11 Apr 2026', D.open], ['3.5.0', 'no date', D.grey]].forEach(([v, d, c], i) => {
+        s.tag(20 + i * 150, 286, 140, v, c, { h: 38, size: 20 }).t(90 + i * 150, 346, d, 17, { ...A, c: MUT });
+        if (i < 3) s.arr(162 + i * 150, 305, 168 + i * 150, 305);
+      });
+    }, 1],
+  ]);
+
+sheet('workshop', 'A new workshop: tests, build, CI',
+  'Two drawings. First, three plaques in a row for the three pull requests of the spring: tests with Google Test, the CMake build, and CI on GitHub Actions, each with its date and number. Second, a table of the test suite in numbers: 32 files, 467 tests defined, 424 compiled, 224 places where a test is skipped, three character set configurations, and the two memory checkers.',
+  'Before 2026 the driver had no automated tests in its repository and was built from Visual Studio solutions and makefiles kept by hand. Three pull requests changed that. The first (#276) added a test suite written with Google Test that talks to a real Firebird database through the driver manager, as a program would. The second (#281) added one CMake build for Windows and Linux and removed 62,477 lines of older build files. The third (#282) added a workflow on GitHub Actions that builds and tests on every push and pull request; today it has ten jobs, over Windows x64, x86 and ARM64 and Linux x64 and ARM64, against Firebird 5.0.3 and against a snapshot of Firebird’s master branch. The build is driven by a PowerShell script for Invoke-Build, which also downloads Firebird and creates the test databases with a module called PSFirebird. The numbers need care. On master there are 467 test definitions in 32 files; 424 are compiled into the test program, and the word that skips a test appears 224 times. The tests’ own README explains the method: tests that would fail on the present driver are skipped in advance, so that “zero failures” is the baseline and each later fix can switch its tests on. The pull request of a September fix reports a run as 390 tests, 235 passed, 155 skipped, none failed. So roughly four tests in ten describe behaviour the driver does not have yet. Two memory checkers were added in April (#289). The job for AddressSanitizer is switched off in the workflow until the wide-character code on Linux is repaired; the job named Valgrind runs, but an open pull request of 22 December (#331) says that it “ran plain ctest, so nothing was checked”. This book ran none of the tests.',
+  ['p276', 'p281', 'p282', 'p285', 'p289', 'p331', 'buildYml', 'cmake', 'presets', 'buildPs1', 'prereq', 'testsDir', 'testsReadme', 'testsCmake', 'p308', 'i287', 'i288', 'lastRun'], [
+    [330, s => {
+      s.cap('Three pull requests by F.D.Castel, merged by irodushka');
+      [['1', 'Tests', 'Google Test, against a real database', '13 March · #276'], ['2', 'Build', 'CMake, for Windows and Linux', '31 March · #281'], ['3', 'CI', 'GitHub Actions, ten jobs', '6 April · #282']].forEach(([n, t, d, w], i) => {
+        const x = 20 + i * 200;
+        s.a(shadow(x + 95, 262, 86, 5) + R(x, 66, 190, 192, '#fbf4e3', 5) + R(x, 66, 190, 46, D.drv, 5));
+        s.t(x + 95, 98, n + ' · ' + t, 24, { ...A, c: '#fff', max: 180 });
+        K.wrap(d, 18, 166).forEach((l, k) => s.t(x + 95, 150 + k * 23, l, 18, { ...A, max: 178 }));
+        s.t(x + 95, 232, w, 17, { ...A, c: MUT, max: 180 });
+      });
+      s.t(24, 302, 'Before them: no tests in the repository, and fourteen build setups.', 18, { c: MUT, max: 590 });
+    }],
+    [492, s => s.cap('The test suite in numbers, counted in the source').grid(15, 62, 600, [0, 290], ['On master, 22 December 2026', 'Count'], [
+      ['Test files', '32'],
+      ['Tests defined', '467'],
+      ['Compiled into the test program', '424'],
+      ['Places where a test is skipped', '224'],
+      ['Skipped on Firebird 6 snapshots', '19 tests'],
+      ['A reported run (pull request #308)', '390 run, 235 passed, 155 skipped'],
+      ['Character set configurations in CI', '3'],
+      ['AddressSanitizer job', 'switched off'],
+      ['Valgrind job', 'runs; #331 says it checked nothing']], { size: 17, pad: 9, marks: [0, 0, 0, D.open, D.open, 0, 0, D.grey, D.open] }), 1],
+  ]);
+};

@@ -4,7 +4,7 @@
 //   node i18n.js build it    builds one language only
 // A translation file is a JSON map of English string -> translation. A string that is missing stays in English.
 const { execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
-const books = { history: [], drivers: ['drivers'], engine: ['engine'], standard: ['standard'], rust: ['rust'], dotnet: ['dotnet'], flamerobin: ['flamerobin'], jaybird: ['jaybird'], python: ['python'], php: ['php'] };
+const books = { history: [], drivers: ['drivers'], engine: ['engine'], standard: ['standard'], rust: ['rust'], dotnet: ['dotnet'], flamerobin: ['flamerobin'], jaybird: ['jaybird'], python: ['python'], php: ['php'], odbc: ['odbc'] };
 const [cmd, only] = process.argv.slice(2);
 const run = (args, env) => process.stdout.write(execFileSync(process.execPath, ['build.js', ...args], { cwd: __dirname, env: { ...process.env, ...env } }));
 for (const [key, args] of Object.entries(books)) {

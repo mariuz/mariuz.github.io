@@ -1,0 +1,278 @@
+{
+ "145": [
+  "i",
+  "ROLLBACK TO does rollback whole transaction [ODBC148]"
+ ],
+ "200": [
+  "i",
+  "Azure Data Factory crash issues when using Firebird ODBC driver [ODBC218]"
+ ],
+ "204": [
+  "i",
+  "Configuration switch for WireCompression"
+ ],
+ "209": [
+  "p",
+  "Feature OOAPI"
+ ],
+ "210": [
+  "i",
+  "Cannot link tables using MS Access"
+ ],
+ "215": [
+  "p",
+  "Issue #207: SPACE() fn. Build 3.0.0.6"
+ ],
+ "216": [
+  "i",
+  "Power BI problem, I think that is ODBC Driver."
+ ],
+ "217": [
+  "p",
+  "ODBC 3.0"
+ ],
+ "228": [
+  "i",
+  "Update from 2.5 ODBC to 3.0 ERROR in excel with query. Dynamic SQL Error -SQL error code = -303"
+ ],
+ "235": [
+  "i",
+  "SSMS LinkedServer doesn't work with ODBC and Firebird 4.0/5.0"
+ ],
+ "236": [
+  "i",
+  "Unstable operation with a large number of connections"
+ ],
+ "242": [
+  "i",
+  "64 ODBC connector crashes"
+ ],
+ "243": [
+  "i",
+  "PHP 8.3 - Firebird ODBC Driver - Crash"
+ ],
+ "244": [
+  "i",
+  "Unicode support"
+ ],
+ "247": [
+  "p",
+  "Unicode support on Linux"
+ ],
+ "260": [
+  "i",
+  "SQL Server OPENROWSET errors only when DELETE/UPDATE"
+ ],
+ "270": [
+  "i",
+  "Query for SQL_ATTR_CONNECTION_DEAD is always SQL_CD_FALSE"
+ ],
+ "271": [
+  "i",
+  "Install old drivername with link to new driver dll"
+ ],
+ "274": [
+  "p",
+  "270 query for sql attr connection dead is always sql cd false"
+ ],
+ "275": [
+  "p",
+  "V4 - Firebird ODBC Driver Modernization"
+ ],
+ "276": [
+  "p",
+  "[1/3] Add Google Test suite for regression testing baseline."
+ ],
+ "277": [
+  "i",
+  "Adopt Semantic Versioning"
+ ],
+ "278": [
+  "p",
+  "Adds Connection String Parameters section to README.md."
+ ],
+ "279": [
+  "p",
+  "Fix bug in null-indicator offset calculation, SQLINTEGER->SQLLEN"
+ ],
+ "281": [
+  "p",
+  "[2/3] Add CMake build system; remove obsolete build configurations"
+ ],
+ "282": [
+  "p",
+  "[3/3] Add GitHub Actions CI with build and test automation"
+ ],
+ "283": [
+  "p",
+  "v5 - Firebird ODBC Driver Modernization (`fb-cpp` edition)"
+ ],
+ "285": [
+  "p",
+  "Adds API_GITHUB_ACCESS_TOKEN. Fix #284."
+ ],
+ "286": [
+  "p",
+  "MSI installer, semantic versioning, and GitHub Releases"
+ ],
+ "287": [
+  "i",
+  "[EPIC] vNext Migration Plan"
+ ],
+ "288": [
+  "i",
+  "Adopt ASAN / Valgrind in the test suite"
+ ],
+ "289": [
+  "p",
+  "Add ASAN and Valgrind integration for CI test suite"
+ ],
+ "290": [
+  "p",
+  "Add widechar ODBC call tests (driving Unicode fix)"
+ ],
+ "291": [
+  "p",
+  "Fix SQLWCHAR conversion paths on Linux (draft)"
+ ],
+ "292": [
+  "p",
+  "Fix silent data loss binding numeric to VARCHAR via stored procedure"
+ ],
+ "294": [
+  "p",
+  "Fix SQL_DBMS_VER to return the Firebird product version"
+ ],
+ "295": [
+  "i",
+  "SQL_C_GUID parameter binding sends corrupted data on the wire (Phase 8 / T5-5)"
+ ],
+ "296": [
+  "p",
+  "Fix SQL_C_GUID parameter binding sending corrupted data on the wire (#295)"
+ ],
+ "297": [
+  "p",
+  "Fix SIGSEGV in SQLCopyDesc when source descriptor is empty"
+ ],
+ "298": [
+  "p",
+  "Fix garbled diagnostic record on failed SQLDriverConnect"
+ ],
+ "299": [
+  "i",
+  "Parameter arrays: fixed-length C types use BufferLength as the element stride, so every row receives element 0 (silent data corruption)"
+ ],
+ "300": [
+  "i",
+  "SQL_BIGINT parameter: once a NULL has been bound with a character C type (SQL_C_DEFAULT or SQL_C_CHAR), later SQL_C_SBIGINT rebinds on that parameter write NULL"
+ ],
+ "301": [
+  "i",
+  "SQLPrepare discards SQL_ATTR_ROWS_FETCHED_PTR and SQL_ATTR_ROW_STATUS_PTR set before it, so block cursors never learn how many rows a fetch returned"
+ ],
+ "302": [
+  "p",
+  "Fix numeric parameters silently sent as NULL after a character-typed bind (#300)"
+ ],
+ "303": [
+  "p",
+  "Fix SQLPrepare discarding SQL_ATTR_ROWS_FETCHED_PTR and SQL_ATTR_ROW_STATUS_PTR (#301)"
+ ],
+ "304": [
+  "p",
+  "Return the settable pointer attributes and SQL_ATTR_CURSOR_SCROLLABLE from SQLGetStmtAttr"
+ ],
+ "305": [
+  "p",
+  "tests: rowset fetches on every fetch path and binding layout"
+ ],
+ "308": [
+  "p",
+  "Fix column-wise parameter arrays reading element 0 for fixed-length C types (#299)"
+ ],
+ "310": [
+  "p",
+  "Honour SQL_ATTR_PARAM_OPERATION_PTR in parameter-array execution"
+ ],
+ "311": [
+  "p",
+  "Return the cumulative row count after a parameter-array execute"
+ ],
+ "312": [
+  "i",
+  "Suggested merge order for rc2"
+ ],
+ "313": [
+  "p",
+  "Restore the bind-offset pointer when a parameter-array execute throws (#309)"
+ ],
+ "314": [
+  "p",
+  "Keep SQL_ATTR_KEYSET_SIZE apart from the rowset size; HY007 for an unprepared IRD (#307)"
+ ],
+ "315": [
+  "p",
+  "Apply the bind offset to column-wise rowsets instead of taking the row-wise path (#306)"
+ ],
+ "317": [
+  "p",
+  "Implementation descriptors and SQLColAttribute report the columns and parameters they describe (#316)"
+ ],
+ "318": [
+  "i",
+  "SQLExecute on a parameter array overflows the SQLDA buffer in Sqlda::checkAndRebuild() and segfaults (Linux)"
+ ],
+ "319": [
+  "p",
+  "Wait timeout for FB3+"
+ ],
+ "320": [
+  "i",
+  "Bug in Firebird ODBC Driver 2.0.5.156: application crash when a multi-byte Unicode char is passed as a SQL statement string to the driver"
+ ],
+ "321": [
+  "i",
+  "ODBC Win32 installer 3.0.1.21 doesn't support Win64 OS"
+ ],
+ "322": [
+  "p",
+  "Preserve earlier work on ROLLBACK TO SAVEPOINT"
+ ],
+ "323": [
+  "p",
+  "Keep SQLGetTypeInfo metadata local to each result set and order by DATA_TYPE"
+ ],
+ "324": [
+  "p",
+  "Use owned storage for binding lists and transaction buffers"
+ ],
+ "325": [
+  "p",
+  "Treat diagnostic text as literal and require explicit formatting"
+ ],
+ "326": [
+  "p",
+  "Fix a use-after-free, two buffer overruns and stale parameter counts"
+ ],
+ "327": [
+  "p",
+  "Stop SQLSetPos from reporting success for operations it does not perform"
+ ],
+ "328": [
+  "p",
+  "Validate the registry value used to open the log viewer"
+ ],
+ "329": [
+  "p",
+  "Stop the stored-password and connection-string code from overflowing"
+ ],
+ "330": [
+  "p",
+  "Refuse relative client library paths and load system helpers from System32"
+ ],
+ "331": [
+  "p",
+  "Run Valgrind for real, publish releases only after testing, update actions"
+ ]
+}
