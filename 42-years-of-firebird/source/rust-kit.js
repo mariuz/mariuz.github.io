@@ -72,7 +72,7 @@ function scene(h) {
         const L = wrap(t, size, max), bh = Math.max(30, L.length * lh + 8);
         a.push(R(x, yy, tw, 28, cc || col, 5)); s.t(x + tw / 2, yy + 19.5, d, 16, { ...A, c: '#fff', max: tw - 8 });
         L.forEach((l, i) => s.t(x + tw + 14, yy + 19 + i * lh, l, size, { max }));
-        if (hsh) s.t(606, yy + 19, hsh, 14, { a: 'end', c: MUT });
+        if (hsh) s.t(606, yy + 19, hsh, 14, o.hmax ? { a: 'end', c: MUT, max: o.hmax } : { a: 'end', c: MUT });
         yy += bh + gap;
       });
       s.y = yy - gap; if (s.y > h - 6) K.warnings.push(`timeline too tall: ${Math.round(s.y)} in ${h}`);

@@ -58,7 +58,7 @@ sheet('history', 'Twenty-five years, briefly',
       ['May 2017', 'Version 2.0.5, the last of the old line', 'site', D.ok],
       ['Oct 2017', 'The repository is created on GitHub', 'GitHub', D.grey],
       ['Sep 2024', 'Version 3.0.0: rebuilt on the object-oriented client interface', 'release', D.ok],
-      ['Jul 2025', 'Version 3.0.1: fixes, and builds for ARM64', 'release', D.ok]], { tw: 100, max: 388, c: D.app, gap: 10 })],
+      ['Jul 2025', 'Version 3.0.1: fixes, and builds for ARM64', 'release', D.ok]], { tw: 100, max: 388, c: D.app, gap: 10, hmax: 78 })],
     [352, s => s.cap('Commits on master, by year').bars(24, 62, [['2017', 4, '4'], ['2018', 3, '3'], ['2019', 3, '3'], ['2020 to 2022', 0, '0'], ['2023', 6, '6'], ['2024', 23, '23'], ['2025', 50, '50'], ['2026, to 22 December', 76, '76', D.drv]], { lw: 190, bw: 300, step: 30, size: 18, bh: 17, c: D.grey })
       .t(24, 322, '627 commits in all since 10 May 2001.', 17, { c: MUT, max: 580 }), 1],
   ]);

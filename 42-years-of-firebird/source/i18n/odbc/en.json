@@ -610,6 +610,7 @@
  "Go to pages",
  "Cover",
  "Next pages",
+ "Language",
  "Cover: the official Firebird logo, an orange phoenix in a ring, stands large in the middle on a warm ground. Above it the title Firebird ODBC in 2026 and the words and the future. Below it three plaques: 3.0.1, the latest release, of July 2025; 3.5.0-rc1, a prerelease of 11 April 2026; and master, at 627 commits.",
  "A year in the official Firebird ODBC driver, the library that lets Excel, Power BI, LibreOffice, Python, PHP and any other ODBC program reach a Firebird database, read from its repository on 22 December 2026: one release candidate, a new test suite, build and installer, the bugs fixed, seven months without a merge and a busy December, then what is queued, proposed and planned, each marked as such. About twenty minutes to read.",
  "The official Firebird logo, an orange phoenix in a ring, at the top. Under it a legend of six coloured marks: green for released, teal for merged on master, amber for an open proposal, blue for a stated plan, grey for this book’s own reading, and orange for Firebird.",

@@ -67,8 +67,8 @@ sheet('level', 'ODBC level and Unicode',
       s.box(20, 66, 170, 84, D.app, 'Program', 'calls SQLPrepareW', { size: 21, ss: 16 });
       s.arr(194, 108, 216, 108).box(220, 66, 190, 84, D.drv, 'Driver', 'converts to the connection character set', { size: 21, ss: 15 });
       s.arr(414, 108, 436, 108).box(440, 66, 170, 84, D.drv, 'SQLPrepare', 'the plain function', { size: 21, ss: 16 });
-      s.tag(20, 176, 286, 'Windows: 16-bit characters, as expected', D.ok, { h: 34, size: 16 });
-      s.tag(324, 176, 286, 'Linux: read as 32-bit; unixODBC sends 16', D.red, { h: 34, size: 16 });
+      s.tag(20, 160, 590, 'Windows: 16-bit characters, as expected', D.ok, { h: 30, size: 16 });
+      s.tag(20, 196, 590, 'Linux: read as 32-bit; unixODBC sends 16', D.red, { h: 30, size: 16 });
       s.tl(20, 236, [
         ['20 Apr', 'Tests for the wide calls are merged', '#290', D.ok],
         ['20 Apr', 'A draft fix for Linux is opened, and is still open', '#291', D.open],
@@ -91,11 +91,11 @@ sheet('types', 'Firebird versions and data types',
     [430, s => {
       s.cap('Which Firebird');
       [['3', 'claimed', 'not in the CI', D.grey], ['4', 'claimed', 'not in the CI', D.grey], ['5', '5.0.3', 'tested in the CI', D.ok], ['6', 'snapshot', '19 tests skipped', D.open]].forEach(([v, a, b, c], i) => {
-        const x = 20 + i * 112;
-        s.a(shadow(x + 50, 232, 44, 4) + R(x, 66, 100, 162, '#fbf4e3', 5) + R(x, 66, 100, 12, c, 3));
-        s.t(x + 50, 132, v, 54, A).t(x + 50, 172, a, 18, { ...A, max: 94 }).t(x + 50, 198, b, 15, { ...A, c: MUT, max: 96 });
+        const x = 20 + i * 119;
+        s.a(shadow(x + 56, 232, 50, 4) + R(x, 66, 112, 162, '#fbf4e3', 5) + R(x, 66, 112, 12, c, 3));
+        s.t(x + 56, 132, v, 54, A).t(x + 56, 170, a, 18, { ...A, max: 106 }).para(x + 56, 193, b, 102, 14, { ...A, c: MUT });
       });
-      s.logo('fb', 482, 82, 120);
+      s.logo('fb', 498, 88, 108);
       s.list(24, 286, ['Needs a Firebird client library, 3.0 or newer, loaded at run time', 'Built against the headers of Firebird 5.0.2'], 34, 18, 560, D.drv);
       s.dots(24, 354, ['Firebird 2.5: only the old driver, 2.0.5.156'], 34, 18, 560);
       s.t(24, 402, 'Counted in the source on 22 December 2026; nothing was run.', 17, { c: MUT, max: 590 });
@@ -149,7 +149,7 @@ sheet('people', 'Who did the work',
   'Two bar charts. First, commits on master in 2026 by GitHub account: fdcastel 46, irodushka 21, mariuz 6 and jabrugger 3. Second, commits over the whole history by author name: Vladimir Tsvigun 260, Alexander Potapchenko 109, irodushka 89, F.D.Castel 46, Paul Reeves 42, Ann W. Harrison 15, Paul Beach 13 and Nikolay Samofatov 12.',
   'Four accounts have commits on master in 2026. F.D.Castel (fdcastel) wrote most of the year’s code: 46 commits, eleven merged pull requests, 28 opened, with the test suite, the CMake build, the CI, the MSI installer, the release workflow and the plan for what comes next. The release notes of 3.5.0-rc1 list him as a new contributor. The account irodushka, which also commits as Yuri Nikolaev, is the maintainer in practice: it published all three releases the repository has on GitHub, keeps the wiki’s download page, wrote the port to the object-oriented API that became version 3, and merged thirteen of the sixteen pull requests of 2026, all between January and May; 21 commits, 13 of them merges. After 15 May that account merged nothing, and the repository does not say why. In December jabrugger appears with nine pull requests in two days, three of them merged; the same account had reported an issue about Microsoft Access in 2023. Those three were merged by mariuz, Popa Marius Adrian, who also added one commit to each before merging: six commits. The reader should know that mariuz is the publisher of this site and of this book. Others took part without commits on master: NickNevzorov has a pull request open, aafemt had one closed, Mark Rotteveel closed a duplicate issue, and three users reported the bugs that the September pull requests answer. Over the whole history the list is led by the people who wrote versions 1 and 2: Vladimir Tsvigun with 260 commits and Alexander Potapchenko with 109, counted by the names on the commits; GitHub’s own contributor list shows 13 accounts, because older commits are not linked to one.',
   ['commits26', 'contributors', 'graph', 'rc1', 'releases', 'wiki', 'p209', 'i210', 'p322', 'p324', 'p325', 'p319', 'p247', 'i321', 'i287', 'cFirst'], [
-    [330, s => s.cap('Commits on master in 2026, by account').bars(24, 70, [['fdcastel', 46, '46: tests, build, CI, installer, fixes', D.drv], ['irodushka', 21, '21, of them 13 merges', D.who], ['mariuz', 6, '6, of them 3 merges', D.fb], ['jabrugger', 3, '3', D.other]], { lw: 110, bw: 230, step: 44, size: 19, bh: 22 })
+    [330, s => s.cap('Commits on master in 2026, by account').bars(24, 70, [['fdcastel', 46, '46: tests, build, CI, installer, fixes', D.drv], ['irodushka', 21, '21, of them 13 merges', D.who], ['mariuz', 6, '6, of them 3 merges', D.fb], ['jabrugger', 3, '3', D.other]], { lw: 110, bw: 180, step: 44, size: 19, bh: 22 })
       .t(24, 268, '76 commits; 16 pull requests merged: 13 by irodushka, 3 by mariuz.', 18, { max: 590 })
       .t(24, 296, 'mariuz is the publisher of this book.', 17, { c: MUT, max: 590 })],
     [492, s => s.cap('Commits in the whole history, by name on the commit').bars(24, 68, [['Vladimir Tsvigun', 260, '260'], ['Alexander Potapchenko', 109, '109'], ['irodushka', 89, '89', D.who], ['F.D.Castel', 46, '46', D.drv], ['Paul Reeves', 42, '42'], ['Ann W. Harrison', 15, '15'], ['Paul Beach', 13, '13'], ['Nikolay Samofatov', 12, '12'], ['Popa Marius Adrian', 10, '10', D.fb], ['Pavel Cisar', 9, '9']], { lw: 220, bw: 290, step: 34, size: 18, bh: 18, c: D.grey })

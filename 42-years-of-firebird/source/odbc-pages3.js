@@ -20,7 +20,7 @@ sheet('queue', 'The future, 1: a queue for 3.5',
       ['25 May', 'irodushka: cannot get to the pull requests “this week”', 'status', D.grey],
       ['29 Jul', 'fdcastel: the priority is “to stabilize the currently open PRs for the final v3.5 release”', 'proposal', D.open],
       ['30 Jul', 'mariuz: “I guess these are the pull reqests that needs to be solved for 3.5 release”', 'a guess', D.grey],
-      ['7 Sep', 'fdcastel: a merge order for “rc2”; an unofficial build in his fork', 'proposal', D.open]], { tw: 80, max: 392, size: 17, gap: 9 })
+      ['7 Sep', 'fdcastel: a merge order for “rc2”; an unofficial build in his fork', 'proposal', D.open]], { tw: 80, max: 372, size: 17, gap: 8, hmax: 104 })
       .t(24, 356, 'No stated plan and no date were found.', 18, { c: MUT, max: 590 }), 1],
   ]);
 
