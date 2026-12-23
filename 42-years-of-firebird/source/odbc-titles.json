@@ -269,10 +269,22 @@
  ],
  "330": [
   "p",
-  "Refuse relative client library paths and load system helpers from System32"
+  "Look for relative client library paths next to the application and load system helpers from System32"
  ],
  "331": [
   "p",
   "Run Valgrind for real, publish releases only after testing, update actions"
+ ],
+ "332": [
+  "p",
+  "Fix parameter bind offsets, SQLPutData buffers and unsigned parameters"
+ ],
+ "333": [
+  "p",
+  "Run EXECUTE PROCEDURE for every set of a parameter array"
+ ],
+ "340": [
+  "p",
+  "Commit EXECUTE PROCEDURE in autocommit mode"
  ]
 }

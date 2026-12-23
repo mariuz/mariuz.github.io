@@ -191,10 +191,10 @@ npm run social:odbc
 ```
 
 The pages are in `odbc-pages.js` to `odbc-pages4.js`, the source links in `odbc-sources.js`, and the titles of the issues and pull requests it cites in `odbc-titles.json`, as the GitHub API gave them; the scene helpers come from `rust-kit.js`.
-Every fact was read on 22 December 2026 from the GitHub API and a clone of the repository, with master at commit f627d265, and from firebirdsql.org and the sites of the tools and vendors named. Nothing was built or run.
+Every fact about the driver was read on 22 December 2026 and again on 23 December, after twenty-seven pull requests were merged in a day, from the GitHub API and a clone of the repository, with master at commit 27667d7f; the rest is from firebirdsql.org and the sites of the tools and vendors named. Nothing was built or run.
 The numbers on GitHub are in the book's own pages, not in `stats-data.json`. To refresh the book, change the commit in `odbc-sources.js` and re-read each page against its sources.
 This book draws no mascot. Neither the driver nor ODBC has a logo to use, so the book embeds one official logo, unmodified: the Firebird logo. Its source, date, checksum and terms of use are in `logos/README.md`.
-The publisher of this site merged three of the driver's pull requests and opened a fourth on the day the book was read; the book says so on its pages.
+The publisher of this site merged thirty of the driver's pull requests on 22 and 23 December 2026 and wrote nine of them; the book says so on its pages.
 It is translated into the same fifteen languages as the other books (`i18n/odbc/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 
 ## GitHub numbers in every book

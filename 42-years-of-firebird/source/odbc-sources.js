@@ -1,10 +1,10 @@
-// Source links of the eleventh book, Firebird ODBC in 2026 and the future. Everything was read on 22 December 2026;
-// master of FirebirdSQL/firebird-odbc-driver was at commit f627d265. The titles of issues and pull requests are in
+// Source links of the eleventh book, Firebird ODBC in 2026 and the future. Everything in the driver’s repository was read again on 23 December 2026 (first on 22 December);
+// master of FirebirdSQL/firebird-odbc-driver was at commit 27667d7f. The titles of issues and pull requests are in
 // odbc-titles.json, as the GitHub API gave them that day.
-const GH = 'https://github.com/FirebirdSQL/firebird-odbc-driver', AT = GH + '/blob/f627d265/', TREE = GH + '/tree/f627d265/', API = 'https://api.github.com/repos/FirebirdSQL/firebird-odbc-driver';
+const GH = 'https://github.com/FirebirdSQL/firebird-odbc-driver', AT = GH + '/blob/27667d7f/', TREE = GH + '/tree/27667d7f/', API = 'https://api.github.com/repos/FirebirdSQL/firebird-odbc-driver';
 const FB = 'https://github.com/FirebirdSQL/firebird', ORG = 'https://firebirdsql.org/en/';
 const cm = (h, t) => [`Commit ${h}: ${t}`, `${GH}/commit/${h}`];
-const f = (p, t) => [`${p}, at commit f627d265${t ? ': ' + t : ''}`, AT + p];
+const f = (p, t) => [`${p}, at commit 27667d7f${t ? ': ' + t : ''}`, AT + p];
 const S = {
   repo: ['FirebirdSQL/firebird-odbc-driver (GitHub)', GH],
   apiRepo: ['The repository in the GitHub API: counts and dates', API],
@@ -15,20 +15,22 @@ const S = {
   r300: ['Release 3.0.0, 10 September 2024', GH + '/releases/tag/v3-0-0-release'],
   tags: ['Tags of the repository', GH + '/tags'],
   wiki: ['The repository’s wiki: numbered builds up to 3.0.1.21', GH + '/wiki'],
-  commits26: ['Commits on master since 1 January 2026', GH + '/commits/master?since=2026-01-01&until=2026-12-22'],
+  commits26: ['Commits on master since 1 January 2026', GH + '/commits/master?since=2026-01-01&until=2026-12-23'],
   graph: ['Contributors graph', GH + '/graphs/contributors'],
   contributors: ['Contributors in the GitHub API', API + '/contributors'],
   langs: ['Languages in the GitHub API', API + '/languages'],
   actions: ['Workflow runs on GitHub Actions', GH + '/actions'],
-  lastRun: ['The workflow run on commit f627d265, 22 December 2026', GH + '/actions/runs/51167616031'],
+  lastRun: ['The workflow run on commit 27667d7f, 23 December 2026', GH + '/actions/runs/51379476004'],
+  i312review: ['Issue #312, comment by mariuz of 22 December 2026: the review of the thirteen', GH + '/issues/312#issuecomment-7968404167'],
+  i299thanks: ['Issue #299, comment by its reporter of 23 December 2026', GH + '/issues/299#issuecomment-7982416430'],
   community: ['Community profile of the repository: no contributing guide', GH + '/community'],
   milestones: ['Milestones of the repository: none', GH + '/milestones'],
   issuesAll: ['All issues', GH + '/issues?q=is%3Aissue'],
   issuesOpen: ['Open issues', GH + '/issues'],
-  issues26: ['Issues opened in 2026', GH + '/issues?q=is%3Aissue+created%3A2026-01-01..2026-12-22'],
+  issues26: ['Issues opened in 2026', GH + '/issues?q=is%3Aissue+created%3A2026-01-01..2026-12-23'],
   pullsAll: ['All pull requests', GH + '/pulls?q=is%3Apr'],
   pullsOpen: ['Open pull requests', GH + '/pulls'],
-  pulls26: ['Pull requests opened in 2026', GH + '/pulls?q=is%3Apr+created%3A2026-01-01..2026-12-22'],
+  pulls26: ['Pull requests opened in 2026', GH + '/pulls?q=is%3Apr+created%3A2026-01-01..2026-12-23'],
   searchFb6: ['Search of the repository for “Firebird 6”', GH + '/search?q=%22Firebird+6%22&type=issues'],
   // files at the commit
   cmake: f('CMakeLists.txt'),
@@ -60,7 +62,7 @@ const S = {
   changelog30: f('ChangeLog_v3.0'),
   changes21: f('changes-v21.log', 'versions 2.0 to 2.0.5'),
   linuxReadme: f('Install/Linux/readme.txt', 'the old Linux notes'),
-  testsDir: ['The tests folder, at commit f627d265', TREE + 'tests'],
+  testsDir: ['The tests folder, at commit 27667d7f', TREE + 'tests'],
   testsReadme: f('tests/README.md'),
   testsCmake: f('tests/CMakeLists.txt'),
   testHelpers: f('tests/test_helpers.h', 'the Firebird 6 skip'),
@@ -152,6 +154,6 @@ const S = {
   book9: ['Firebird and Python in 2026', 'https://mariuz.github.io/firebird-python-2026/'],
   book10: ['Firebird and PHP in 2026', 'https://mariuz.github.io/firebird-php-2026/'],
 };
-// issues and pull requests: i<number> and p<number>, with the titles GitHub gave on 22 December 2026
+// issues and pull requests: i<number> and p<number>, with the titles GitHub gave on 23 December 2026
 for (const [n, [k, t]] of Object.entries(require('./odbc-titles.json'))) S[k + n] = k === 'p' ? [`Pull request #${n}: ${t}`, `${GH}/pull/${n}`] : [`Issue #${n}: ${t}`, `${GH}/issues/${n}`];
 module.exports = S;
