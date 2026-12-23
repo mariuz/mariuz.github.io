@@ -44,7 +44,7 @@
  "C++; built with CMake since March 2026": "C++; CMake-kel építve 2026 márciusa óta",
  "Licence": "Licenc",
  "Initial Developer’s Public License 1.0": "Initial Developer’s Public License 1.0",
- "Latest release": "Legutóbbi release",
+ "Latest release": "Legutóbbi kiadás",
  "3.0.1 of 21 July 2025": "3.0.1, 2025. július 21.",
  "Prerelease": "Előzetes kiadás",
  "3.5.0-rc1 of 11 April 2026": "3.5.0-rc1, 2026. április 11.",
@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: tesztek, build, CI, telepítő, javítások",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, ebből 50 merge",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, ebből 13 merge",
  "jabrugger": "jabrugger",
@@ -887,5 +886,6 @@
  "26,817": "26 817",
  "2,484": "2484",
  "13,174": "13 174",
- "11,159": "11 159"
+ "11,159": "11 159",
+ "77; 50 merges, 30 of pull requests": "77; 50 merge, ebből 30 pull request"
 }

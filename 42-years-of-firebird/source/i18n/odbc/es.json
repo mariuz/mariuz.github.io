@@ -33,7 +33,7 @@
  "Windows’ own, or unixODBC": "El de Windows, o unixODBC",
  "Manager": "Administrador",
  "one library, in C++": "una biblioteca, en C++",
- "The driver": "El driver",
+ "The driver": "El controlador",
  "Firebird’s client library": "Biblioteca cliente de Firebird",
  "fbclient": "fbclient",
  "The driver calls fbclient;": "El controlador llama a fbclient;",
@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: pruebas, compilación, CI, instalador, correcciones",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, 50 de ellos fusiones",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, 13 de ellos fusiones",
  "jabrugger": "jabrugger",
@@ -392,10 +391,10 @@
  "December": "Diciembre",
  "85, all on the 20th to the 23rd": "85, todos del 20 al 23",
  "Pull requests and issues opened in 2026": "Pull requests e issues abiertos en 2026",
- "Pull requests merged": "Pull requests fusionadas",
+ "Pull requests merged": "Pull requests fusionados",
  "closed, not merged": "cerrados, no fusionados",
  "still open": "aún abiertos",
- "Issues closed": "Issues cerradas",
+ "Issues closed": "Issues cerrados",
  "No merge between 15 May and 22 December 2026.": "Ninguna fusión entre el 15 de mayo y el 22 de diciembre de 2026.",
  "Of the 23 issues closed in 2026, eight were opened in earlier years.": "De los 23 issues cerrados en 2026, ocho se abrieron en años anteriores.",
  "Merged on 23 December: the thirteen pull requests of issue #312": "Fusionados el 23 de diciembre: los trece pull requests del issue #312",
@@ -887,5 +886,6 @@
  "26,817": "26 817",
  "2,484": "2484",
  "13,174": "13 174",
- "11,159": "11 159"
+ "11,159": "11 159",
+ "77; 50 merges, 30 of pull requests": "77; 50 fusiones, 30 de pull requests"
 }

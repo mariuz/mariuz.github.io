@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85 : tests, build, CI, installeur, correctifs",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, dont 50 fusions",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, dont 13 fusions",
  "jabrugger": "jabrugger",
@@ -395,7 +394,7 @@
  "Pull requests merged": "Pull requests fusionnées",
  "closed, not merged": "fermées, non fusionnées",
  "still open": "toujours ouvertes",
- "Issues closed": "Tickets fermés",
+ "Issues closed": "Issues fermées",
  "No merge between 15 May and 22 December 2026.": "Aucune fusion entre le 15 mai et le 22 décembre 2026.",
  "Of the 23 issues closed in 2026, eight were opened in earlier years.": "Sur les 23 issues fermées en 2026, huit avaient été ouvertes les années précédentes.",
  "Merged on 23 December: the thirteen pull requests of issue #312": "Fusionnées le 23 décembre : les treize pull requests de l’issue #312",
@@ -887,5 +886,6 @@
  "26,817": "26 817",
  "2,484": "2 484",
  "13,174": "13 174",
- "11,159": "11 159"
+ "11,159": "11 159",
+ "77; 50 merges, 30 of pull requests": "77 ; 50 fusions, dont 30 de pull requests"
 }

@@ -44,7 +44,7 @@
  "C++; built with CMake since March 2026": "C++；自2026年3月起用CMake构建",
  "Licence": "许可证",
  "Initial Developer’s Public License 1.0": "Initial Developer’s Public License 1.0",
- "Latest release": "最新 release",
+ "Latest release": "最新发行版",
  "3.0.1 of 21 July 2025": "3.0.1，2025年7月21日",
  "Prerelease": "预发布版",
  "3.5.0-rc1 of 11 April 2026": "3.5.0-rc1，2026年4月11日",
@@ -134,7 +134,7 @@
  "…-linux-arm64.tar.gz": "…-linux-arm64.tar.gz",
  "387 KB": "387 KB",
  "File": "文件",
- "Size": "规模",
+ "Size": "大小",
  "Downloads": "下载",
  "Each name begins firebird-odbc-driver-3.5.0-rc1. Total: 11,159.": "每个文件名均以firebird-odbc-driver-3.5.0-rc1开头。总计：11,159。",
  "What it is, and what it is not": "它是什么，不是什么",
@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85：测试、构建、CI、安装程序、修复",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77，其中50个为合并",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21，其中13个为合并",
  "jabrugger": "jabrugger",
@@ -887,5 +886,6 @@
  "26,817": "26,817",
  "2,484": "2,484",
  "13,174": "13,174",
- "11,159": "11,159"
+ "11,159": "11,159",
+ "77; 50 merges, 30 of pull requests": "77；合并50次，其中30次为pull request"
 }

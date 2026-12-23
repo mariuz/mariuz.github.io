@@ -111,7 +111,7 @@
  "7 Sep": "7 set",
  "jabrugger sends nine pull requests in two days": "jabrugger envia nove pull requests em dois dias",
  "21 Dec": "21 dez",
- "Three are merged by mariuz, the first since May": "Três são mescladas por mariuz, as primeiras desde maio",
+ "Three are merged by mariuz, the first since May": "Três são mesclados por mariuz, os primeiros desde maio",
  "22 Dec": "22 dez",
  "mariuz reviews the thirteen of September": "mariuz revisa os treze de setembro",
  "Twenty-seven pull requests are merged in one day": "Vinte e sete pull requests mesclados em um dia",
@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: testes, build, CI, instalador, correções",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, 50 deles merges",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, 13 deles merges",
  "jabrugger": "jabrugger",
@@ -887,5 +886,6 @@
  "26,817": "26.817",
  "2,484": "2.484",
  "13,174": "13.174",
- "11,159": "11.159"
+ "11,159": "11.159",
+ "77; 50 merges, 30 of pull requests": "77; 50 merges, 30 de pull requests"
 }

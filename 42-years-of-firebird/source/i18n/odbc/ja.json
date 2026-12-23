@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85：テスト、ビルド、CI、インストーラー、修正",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77、うちマージ50",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21、うちマージ13",
  "jabrugger": "jabrugger",
@@ -356,7 +355,7 @@
  "Nikolay Samofatov": "Nikolay Samofatov",
  "Pavel Cisar": "Pavel Cisar",
  "742 commits by 24 names since 10 May 2001; two spellings of a name are added up.": "2001年5月10日以降、24名で742コミット。表記違いの名前は合算。",
- "GitHub lists 13 contributor accounts.": "GitHubのコントリビューターアカウントは13件。",
+ "GitHub lists 13 contributor accounts.": "GitHubのコントリビューターアカウントは13個。",
  "Read on 23 December 2026": "2026年12月23日に確認",
  "Stars, forks, watchers": "スター、フォーク、ウォッチャー",
  "Commits on master": "master のコミット",
@@ -412,7 +411,7 @@
  "Numbers to text": "数値からテキストへ",
  "rows silently lost through a procedure": "プロシージャ経由で行が黙って欠落",
  "What was wrong": "何が問題だったか",
- "Pull requests": "Pull request",
+ "Pull requests": "プルリクエスト",
  "What was said about a final 3.5.0": "正式3.5.0についての発言",
  "fdcastel: “v3.5: Release containing the new infrastructure and installers”": "fdcastel：「v3.5: Release containing the new infrastructure and installers」",
  "9 Apr": "4月9日",
@@ -571,7 +570,7 @@
  "versions, the driver manager, a small program": "バージョン、ドライバーマネージャー、小さなプログラム",
  "Look ahead: the open pull requests": "先を見る：オープンなプルリクエスト",
  "4 on 23 December 2026": "2026年12月23日時点で4件",
- "Contribute: a pull request against master": "貢献: masterへのpull request",
+ "Contribute: a pull request against master": "貢献: masterへのプルリクエスト",
  "small changes, with tests first": "小さな変更、まずテストから",
  "Where to follow it": "経過を追うには",
  "Releases on GitHub": "GitHub のリリース",
@@ -887,5 +886,6 @@
  "26,817": "26,817",
  "2,484": "2,484",
  "13,174": "13,174",
- "11,159": "11,159"
+ "11,159": "11,159",
+ "77; 50 merges, 30 of pull requests": "77、マージ50（うちプルリクエスト30）"
 }

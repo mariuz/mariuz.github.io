@@ -108,7 +108,7 @@
  "A user reports three bugs in parameter arrays": "Три бага в массивах параметров от пользователя",
  "28 Aug": "28 авг",
  "Eleven pull requests; a merge order for “rc2”": "11 pull request; порядок слияния «rc2»",
- "7 Sep": "7 сент",
+ "7 Sep": "7 сен",
  "jabrugger sends nine pull requests in two days": "jabrugger шлёт девять pull request за два дня",
  "21 Dec": "21 дек",
  "Three are merged by mariuz, the first since May": "mariuz сливает три, впервые с мая",
@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: тесты, сборка, CI, MSI, исправления",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, из них 50 слияний",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, из них 13 слияний",
  "jabrugger": "jabrugger",
@@ -412,7 +411,7 @@
  "Numbers to text": "Числа в текст",
  "rows silently lost through a procedure": "строки молча теряются через процедуру",
  "What was wrong": "Что было не так",
- "Pull requests": "Pull requests",
+ "Pull requests": "Pull request",
  "What was said about a final 3.5.0": "Что говорили о финальном 3.5.0",
  "fdcastel: “v3.5: Release containing the new infrastructure and installers”": "fdcastel: «v3.5: Release containing the new infrastructure and installers»",
  "9 Apr": "9 апр",
@@ -887,5 +886,6 @@
  "26,817": "26 817",
  "2,484": "2 484",
  "13,174": "13 174",
- "11,159": "11 159"
+ "11,159": "11 159",
+ "77; 50 merges, 30 of pull requests": "77; 50 слияний, из них 30 pull request"
 }

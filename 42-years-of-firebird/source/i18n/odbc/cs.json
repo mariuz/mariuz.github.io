@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: testy, sestavení, CI, instalátor, opravy",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, z toho 50 merge",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, z toho 13 merge",
  "jabrugger": "jabrugger",
@@ -420,7 +419,7 @@
  "fdcastel: the priority is “to stabilize the currently open PRs for the final v3.5 release”": "fdcastel: priorita je „to stabilize the currently open PRs for the final v3.5 release“",
  "fdcastel: a merge order for “rc2”; an unofficial build in his fork": "fdcastel: pořadí merge pro „rc2“; neoficiální build v jeho forku",
  "mariuz: “I reviewed all thirteen PRs and commented on each”": "mariuz: „I reviewed all thirteen PRs and commented on each“",
- "review": "review",
+ "review": "recenze",
  "A user: his tool waits until “a release carries these fixes”": "Uživatel: jeho nástroj čeká, až „a release carries these fixes“",
  "comment": "komentář",
  "No stated plan and no date were found.": "Nebyl nalezen žádný vyhlášený plán ani datum.",
@@ -442,7 +441,7 @@
  "by jabrugger, 21 and 22 December": "od jabrugger, 21. a 22. prosince",
  "merged on 22 and 23 December": "sloučeno 22. a 23. prosince",
  "by mariuz; nine were his own": "od mariuz; devět z nich jeho vlastních",
- "pull requests still open": "pull requestů stále otevřeno",
+ "pull requests still open": "pull requesty stále otevřené",
  "on 23 December; 23 a day earlier": "23. 12.; o den dříve 23",
  "GitHub records no approving review on any of the thirty.": "GitHub nezaznamenává schvalující review u žádného z třiceti.",
  "Open proposal: release names suggested on 9 April 2026": "Otevřený návrh: názvy vydání navržené 9. dubna 2026",
@@ -887,5 +886,6 @@
  "26,817": "26 817",
  "2,484": "2 484",
  "13,174": "13 174",
- "11,159": "11 159"
+ "11,159": "11 159",
+ "77; 50 merges, 30 of pull requests": "77; 50 merge, z toho 30 pull requestů"
 }

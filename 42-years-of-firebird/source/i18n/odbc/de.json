@@ -143,9 +143,9 @@
  "Fixes for parameter arrays and the dead-connection attribute": "Fixes für Parameter-Arrays und das Dead-Connection-Attribut",
  "A prerelease: GitHub still shows 3.0.1 as the latest": "Eine Vorabversion: GitHub zeigt weiter 3.0.1 als neueste",
  "No final 3.5.0, and no second candidate, in 2026": "Kein finales 3.5.0 und kein zweiter Kandidat 2026",
- "10 Sep 2024": "10. Sep. 2024",
- "21 Jul 2025": "21. Jul. 2025",
- "11 Apr 2026": "11. Apr. 2026",
+ "10 Sep 2024": "10. Sep 2024",
+ "21 Jul 2025": "21. Jul 2025",
+ "11 Apr 2026": "11. Apr 2026",
  "no date": "kein Datum",
  "Three pull requests by F.D.Castel, merged by irodushka": "Drei Pull Requests von F.D.Castel, gemerged von irodushka",
  "1 · Tests": "1 · Tests",
@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: Tests, Build, CI, Installer, Fixes",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, davon 50 Merges",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, davon 13 Merges",
  "jabrugger": "jabrugger",
@@ -403,7 +402,7 @@
  "every row gets the first value; ignored rows; row counts; a crash after an error": "jede Zeile erhält den ersten Wert; ignorierte Zeilen; Zeilenzahlen; ein Absturz nach einem Fehler",
  "Block cursors": "Block-Cursor",
  "rows-fetched pointers lost; bind offset; keyset size": "Rows-fetched-Zeiger verloren; Bind-Offset; Keyset-Größe",
- "Descriptors": "Descriptoren",
+ "Descriptors": "Deskriptoren",
  "attributes cannot be read back; empty records": "Attribute nicht rücklesbar; leere Datensätze",
  "Rebinding": "Rebinding",
  "a number sent as NULL after a text bind": "eine Zahl als NULL gesendet nach Text-Bind",
@@ -887,5 +886,6 @@
  "26,817": "26.817",
  "2,484": "2.484",
  "13,174": "13.174",
- "11,159": "11.159"
+ "11,159": "11.159",
+ "77; 50 merges, 30 of pull requests": "77; 50 Merges, davon 30 Pull Requests"
 }

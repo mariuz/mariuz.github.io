@@ -113,7 +113,7 @@
  "21 Dec": "21 Ara",
  "Three are merged by mariuz, the first since May": "Üçünü mariuz birleştirdi, Mayıs’tan beri ilk",
  "22 Dec": "22 Ara",
- "mariuz reviews the thirteen of September": "mariuz Eylül’ün on üçünü inceliyor",
+ "mariuz reviews the thirteen of September": "mariuz Eylül’den kalan on üçünü inceliyor",
  "Twenty-seven pull requests are merged in one day": "Tek günde yirmi yedi pull request birleştirildi",
  "23 Dec": "23 Ara",
  "The eight files, with downloads to 23 December 2026": "Sekiz dosya, 23 Aralık 2026’ya kadarki indirmelerle",
@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: testler, derleme, CI, yükleyici, düzeltmeler",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, 50’si birleştirme",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, 13’ü birleştirme",
  "jabrugger": "jabrugger",
@@ -887,5 +886,6 @@
  "26,817": "26.817",
  "2,484": "2.484",
  "13,174": "13.174",
- "11,159": "11.159"
+ "11,159": "11.159",
+ "77; 50 merges, 30 of pull requests": "77; 50 birleştirme, 30’u pull request"
 }

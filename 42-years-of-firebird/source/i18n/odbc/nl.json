@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: tests, build, CI, installer, fixes",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, waarvan 50 merges",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, waarvan 13 merges",
  "jabrugger": "jabrugger",
@@ -573,7 +572,7 @@
  "4 on 23 December 2026": "4 op 23 december 2026",
  "Contribute: a pull request against master": "Draag bij: een pull request tegen master",
  "small changes, with tests first": "kleine wijzigingen, eerst met tests",
- "Where to follow it": "Waar u het kunt volgen",
+ "Where to follow it": "Waar je het kunt volgen",
  "Releases on GitHub": "Releases op GitHub",
  "The open pull requests": "De open pull requests",
  "Issue #287, the long plan": "Issue #287, het lange plan",
@@ -887,5 +886,6 @@
  "26,817": "26.817",
  "2,484": "2.484",
  "13,174": "13.174",
- "11,159": "11.159"
+ "11,159": "11.159",
+ "77; 50 merges, 30 of pull requests": "77; 50 merges, waarvan 30 pull requests"
 }

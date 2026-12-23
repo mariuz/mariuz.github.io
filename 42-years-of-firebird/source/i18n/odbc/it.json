@@ -278,7 +278,7 @@
  "TIMESTAMP, without the zone": "TIMESTAMP, senza fuso",
  "Firebird type": "Tipo Firebird",
  "Since": "Da",
- "On master, by default": "Su master, per impostazione predefinita",
+ "On master, by default": "Su master, di default",
  "SETCOMPATBIND replaces the rule; ENABLECOMPATBIND=N removes it.": "SETCOMPATBIND sostituisce la regola; ENABLECOMPATBIND=N la rimuove.",
  "Which Firebird": "Quale Firebird",
  "claimed": "dichiarato",
@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: test, build, CI, installer, correzioni",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, di cui 50 merge",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, di cui 13 merge",
  "jabrugger": "jabrugger",
@@ -887,5 +886,6 @@
  "26,817": "26.817",
  "2,484": "2.484",
  "13,174": "13.174",
- "11,159": "11.159"
+ "11,159": "11.159",
+ "77; 50 merges, 30 of pull requests": "77; 50 merge, 30 di pull request"
 }

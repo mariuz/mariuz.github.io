@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: testy, build, CI, instalator, poprawki",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, w tym 50 scaleń",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, w tym 13 scaleń",
  "jabrugger": "jabrugger",
@@ -355,7 +354,7 @@
  "Paul Beach": "Paul Beach",
  "Nikolay Samofatov": "Nikolay Samofatov",
  "Pavel Cisar": "Pavel Cisar",
- "742 commits by 24 names since 10 May 2001; two spellings of a name are added up.": "742 commity 24 nazw od 10 maja 2001; dwa zapisy jednej nazwy zsumowano.",
+ "742 commits by 24 names since 10 May 2001; two spellings of a name are added up.": "742 commity pod 24 nazwami od 10 maja 2001; dwa zapisy jednej nazwy zsumowano.",
  "GitHub lists 13 contributor accounts.": "GitHub wymienia 13 kont współtwórców.",
  "Read on 23 December 2026": "Odczyt z 23 grudnia 2026",
  "Stars, forks, watchers": "Gwiazdki, forki, obserwujący",
@@ -440,7 +439,7 @@
  "Four days in numbers": "Cztery dni w liczbach",
  "pull requests sent upstream": "pull requestów wysłanych upstream",
  "by jabrugger, 21 and 22 December": "od jabrugger, 21 i 22 grudnia",
- "merged on 22 and 23 December": "scalone 22 i 23 grudnia",
+ "merged on 22 and 23 December": "scalonych 22 i 23 grudnia",
  "by mariuz; nine were his own": "przez mariuz; dziewięć było jego własnych",
  "pull requests still open": "pull requesty nadal otwarte",
  "on 23 December; 23 a day earlier": "23 grudnia; dzień wcześniej 23",
@@ -557,7 +556,7 @@
  "Behaviour with Srp256 or required wire encryption": "Zachowania z Srp256 lub wymaganym szyfrowaniem transmisji",
  "Windows trusted login with an empty user name": "Zaufanego logowania Windows z pustą nazwą użytkownika",
  "Firebird 3 and 4: claimed, not in the CI": "Firebird 3 i 4: deklarowane, poza CI",
- "Test results on today’s master: figures are the project’s": "Wyników testów na dzisiejszym master: liczby są projektu",
+ "Test results on today’s master: figures are the project’s": "Wyniki testów na dzisiejszym master: liczby pochodzą z projektu",
  "The exact contents of the release files": "Dokładnej zawartości plików wydania",
  "Devart and Easysoft: every statement is the vendor’s": "Devart i Easysoft: każde twierdzenie pochodzi od producenta",
  "The tools: known from users’ reports only": "Narzędzia: znane tylko ze zgłoszeń użytkowników",
@@ -887,5 +886,6 @@
  "26,817": "26 817",
  "2,484": "2 484",
  "13,174": "13 174",
- "11,159": "11 159"
+ "11,159": "11 159",
+ "77; 50 merges, 30 of pull requests": "77; 50 scaleń, w tym 30 pull requestów"
 }

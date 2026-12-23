@@ -339,7 +339,6 @@
  "fdcastel": "fdcastel",
  "85: tests, build, CI, installer, fixes": "85: teste, build, CI, installer, corecții",
  "mariuz": "mariuz",
- "77, of them 50 merges": "77, din care 50 merge-uri",
  "irodushka": "irodushka",
  "21, of them 13 merges": "21, din care 13 merge-uri",
  "jabrugger": "jabrugger",
@@ -412,7 +411,7 @@
  "Numbers to text": "Numere în text",
  "rows silently lost through a procedure": "rânduri pierdute în tăcere printr-o procedură",
  "What was wrong": "Ce era greșit",
- "Pull requests": "Pull requests",
+ "Pull requests": "Pull request-uri",
  "What was said about a final 3.5.0": "Ce s-a spus despre un 3.5.0 final",
  "fdcastel: “v3.5: Release containing the new infrastructure and installers”": "fdcastel: „v3.5: Release containing the new infrastructure and installers”",
  "9 Apr": "9 apr",
@@ -571,7 +570,7 @@
  "versions, the driver manager, a small program": "versiuni, driver manager, un program mic",
  "Look ahead: the open pull requests": "Priviți înainte: pull request-urile deschise",
  "4 on 23 December 2026": "4 la 23 decembrie 2026",
- "Contribute: a pull request against master": "Contribuie: un pull request către master",
+ "Contribute: a pull request against master": "Contribuiți: un pull request către master",
  "small changes, with tests first": "schimbări mici, mai întâi cu teste",
  "Where to follow it": "Unde se poate urmări",
  "Releases on GitHub": "Versiuni pe GitHub",
@@ -887,5 +886,6 @@
  "26,817": "26.817",
  "2,484": "2.484",
  "13,174": "13.174",
- "11,159": "11.159"
+ "11,159": "11.159",
+ "77; 50 merges, 30 of pull requests": "77; 50 de merge-uri, 30 de pull request-uri"
 }
