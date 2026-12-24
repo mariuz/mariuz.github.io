@@ -56,7 +56,7 @@ sheet('shapes', 'Two shapes of a driver',
       s.box(15, 240, 240, 70, D.nk, 'firebirdsql', 'the driver named “firebirdsql”', { size: 20, ss: 15.5 });
       s.box(325, 240, 290, 70, D.fbx, 'fbx', 'also a driver named “fbx”, in stdlib', { size: 20, ss: 15.5 });
       s.arr(135, 312, 220, 346, D.nk).arr(470, 312, 400, 346, D.fbx);
-      s.box(165, 350, 300, 78, D.fb, 'Firebird server', 'TCP, port 3050; no fbclient', { size: 21, ss: 16 }).logo('fb', 386, 356, 66);
+      s.box(150, 350, 330, 78, D.fb, 'Firebird server', 'TCP, port 3050; no fbclient', { size: 21, ss: 16 }).logo('fb', 404, 356, 66);
     }],
     [370, s => s.cap('What each shape gives').grid(15, 60, 600, [0, 150, 372], ['', 'firebirdsql', 'fbx'], [
       ['Interface', 'database/sql', 'its own; database/sql through stdlib'],
