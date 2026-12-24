@@ -197,9 +197,28 @@ This book draws no mascot. Neither the driver nor ODBC has a logo to use, so the
 The publisher of this site merged thirty of the driver's pull requests on 22 and 23 December 2026 and wrote nine of them; the book says so on its pages.
 It is translated into the same fifteen languages as the other books (`i18n/odbc/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
 
+## A twelfth book: Firebird and Node.js in 2026
+
+`nodejs.js` draws [Firebird and Node.js in 2026](https://mariuz.github.io/firebird-nodejs-2026/): the state of the Firebird drivers for Node.js on 24 December 2026.
+It follows [node-firebird](https://github.com/hgourvest/node-firebird), the pure JavaScript driver, release by release through its 53 versions of the year; [node-firebird-drivers](https://github.com/asfernandes/node-firebird-drivers), with its client library driver and the wire driver it gained in May;
+and [firebird-wasm](https://github.com/mariuz/electric-firebird), the engine compiled to WebAssembly. It compares the client library road with the pure protocol road and the two projects with each other, shows the same query three ways and what each column type becomes in JavaScript,
+repeats one published benchmark with its cautions (the book ran none), lists the ORMs and query builders, has a spread of numbers from GitHub and npm, a page on Firebird 6 and a page of what could not be confirmed. It is written to `../../firebird-nodejs-2026/`.
+
+```
+npm run build:nodejs
+npm run social:nodejs
+```
+
+The pages are in `nodejs-pages.js` to `nodejs-pages3.js` and the source links in `nodejs-sources.js`; the scene helpers come from `rust-kit.js`.
+Every number was read from GitHub, npm or a clone on 24 December 2026 and is in the book's own pages, not in `stats-data.json`. To refresh the book, change the commits in `nodejs-sources.js` and re-read each page against its sources.
+The publisher of this site maintains node-firebird and wrote firebird-wasm; the book says so on the pages where it matters.
+It embeds two logos, unmodified: the Firebird logo and the WebAssembly logo (CC0). The Node.js and npm logos are not used, because their published terms do not allow it without permission; `logos/README.md` has the sources, checksums and terms.
+
+It is translated into the same fifteen languages as the other books (`i18n/nodejs/<lang>.json`, built with `node i18n.js build`). The translations were made by machine and have not been reviewed; each edition says so.
+
 ## GitHub numbers in every book
 
-Every book has a page or a spread of GitHub numbers for the project it is about. The history, the .NET book, the FlameRobin book, the Jaybird book, the Python book and the ODBC book carry them in their own pages.
+Every book has a page or a spread of GitHub numbers for the project it is about. The history, the .NET book, the FlameRobin book, the Jaybird book, the Python book, the ODBC book and the Node.js book carry them in their own pages.
 The other four (drivers, 3 to 6, vs PostgreSQL, Rust) get a two-page spread from `stats-pages.js`, placed before the last two pages of the book: counts on one page, commits in 2026 on the other.
 The .NET book gets a spread from it too, beside its own page on the year: counts for the whole repository and commits year by year since 2006 (the `history` part of `stats-data.json`).
 The numbers are in `stats-data.json`, read from the GitHub API on the date in its `read` field. `node stats-fetch.js` reads them again (it needs the `gh` command, signed in); the pages and their texts take the numbers from that file, but a few sentences name the busiest months and the leaders in words, so read the texts in `stats-pages.js` again after a new fetch.
@@ -211,7 +230,7 @@ Every book is also built in Italian, Romanian, Brazilian Portuguese, Spanish, Fr
 A translated edition is written next to the English one, in a folder named after the language: `../it/`, `../../firebird-3-to-6/ro/` and so on.
 The language menu at the top of each book lists the languages that have a file.
 
-The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard`, `rust`, `dotnet`, `flamerobin`, `jaybird`, `python`, `php` or `odbc`.
+The translations are in `i18n/<book>/<lang>.json`, where `<book>` is `history`, `drivers`, `engine`, `standard`, `rust`, `dotnet`, `flamerobin`, `jaybird`, `python`, `php`, `odbc` or `nodejs`.
 Each file is a JSON map from the English string to its translation. A string that is missing from the file stays in English.
 **The translations were made by machine and have not been reviewed by native speakers.** To correct one, edit the value in the JSON file and rebuild.
 

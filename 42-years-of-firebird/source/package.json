@@ -27,6 +27,8 @@
     "social:php": "node social.js ../../firebird-php-2026/social.png",
     "build:odbc": "node build.js odbc",
     "social:odbc": "node social.js ../../firebird-odbc-2026/social.png",
+    "build:nodejs": "node build.js nodejs",
+    "social:nodejs": "node social.js ../../firebird-nodejs-2026/social.png",
     "i18n:collect": "node i18n.js collect",
     "i18n:build": "node i18n.js build"
   },
