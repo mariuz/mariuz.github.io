@@ -87,7 +87,7 @@ module.exports = {
   cfPgq: ['PostgreSQL commitfest entry 4904: SQL Property Graph Queries', 'https://commitfest.postgresql.org/patch/4904/'],
   // Firebird 5
   fbref: ['Firebird 5.0 Language Reference', REF],
-  fbconf: ['Firebird: SQL conformance (against SQL:2003, last updated 2016)', 'https://firebirdsql.org/en/sql-conformance/'],
+  fbconf: ['Firebird: SQL conformance (against SQL:2003, versions 1.5 to 5.0)', 'https://firebirdsql.org/en/sql-conformance/'],
   rn3: ['Firebird 3.0 release notes', RN + '3_0/rlsnotes30.html'],
   rn4: ['Firebird 4.0 release notes', RN + '4_0/rlsnotes40.html'],
   rn5: ['Firebird 5.0 release notes', RN + '5_0/rlsnotes50.html'],

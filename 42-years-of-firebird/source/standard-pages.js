@@ -50,7 +50,7 @@ module.exports = ({ K, page, sheet, scene, mark, C, MUT, CODE, A, wrap, dash, pa
 
   sheet('conformance', 'What conforming means',
     'Three drawings. First, a large plaque for Core SQL with 177 mandatory features, next to six small labels for optional features with their codes. Second, a bar filled to 170 out of 177 for PostgreSQL. Third, a note on Firebird, which publishes no overall figure.',
-    'Since SQL:1999 the standard has no levels. There is Core SQL, the set of mandatory features, and several hundred optional features, each with a code such as T611 for basic window functions or F312 for MERGE. A product may claim Core and then name optional features one by one. The PostgreSQL manual counts 177 mandatory features in SQL:2023 and says PostgreSQL conforms to at least 170 of them; it adds that no current database claims full Core conformance, and it lists every optional feature as supported or not. Firebird publishes no overall figure. Its conformance page goes feature by feature against SQL:2003, was last updated in November 2016 and stops at Firebird 3.0; for later versions the release notes and the Language Reference say what was added, often citing the standard. So this book does not count: it compares one feature at a time.',
+    'Since SQL:1999 the standard has no levels. There is Core SQL, the set of mandatory features, and several hundred optional features, each with a code such as T611 for basic window functions or F312 for MERGE. A product may claim Core and then name optional features one by one. The PostgreSQL manual counts 177 mandatory features in SQL:2023 and says PostgreSQL conforms to at least 170 of them; it adds that no current database claims full Core conformance, and it lists every optional feature as supported or not. Firebird publishes no overall figure. Its conformance page goes feature by feature against SQL:2003, gained columns for 4.0 and 5.0 in December 2026 and stops at Firebird 5.0; for newer features the release notes and the Language Reference say what was added, often citing the standard. So this book does not count: it compares one feature at a time.',
     ['pgfeat', 'pgsup', 'pguns', 'fbconf', 'fbflav', 'mlevels'], [
       [300, s => {
         s.cap('Core, and features with codes');
@@ -66,7 +66,7 @@ module.exports = ({ K, page, sheet, scene, mark, C, MUT, CODE, A, wrap, dash, pa
         s.t(300, 96, 'at least 170 of 177 Core features', 20, { ...A, c: '#fff' });
         s.para(20, 148, 'The manual also says that no current database claims full Core conformance, and lists each optional feature as supported or unsupported. Parts 4, 10, 15 and 16 are not implemented at all.', 590, 18);
       }],
-      [260, s => s.cap('Firebird: no overall number').para(20, 84, 'Firebird’s conformance page compares feature by feature against SQL:2003. It was last updated in November 2016 and its columns end at version 3.0. For 4.0 and 5.0, the release notes and the Language Reference say what was added.', 410, 18).bird(470, 70, .62, 'down')],
+      [260, s => s.cap('Firebird: no overall number').para(20, 84, 'Firebird’s conformance page compares feature by feature against SQL:2003. Columns for versions 4.0 and 5.0 were added in December 2026. For newer features, the release notes and the Language Reference say what was added.', 410, 18).bird(470, 70, .62, 'down')],
     ]);
 
   /* ---------- data types ---------- */
