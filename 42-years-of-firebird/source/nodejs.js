@@ -8,7 +8,7 @@ const D = { nf: '#4f8a4a', nat: '#3f6f9a', wire: '#2f7f86', wasm: '#654ff0', fb:
 const meta = {
   dir: 'firebird-nodejs-2026', title: 'Firebird and Node.js in 2026: node-firebird, node-firebird-drivers and firebird-wasm', short: 'Firebird and Node.js in 2026',
   h1: 'Firebird and Node.js in 2026: node-firebird, node-firebird-drivers and firebird-wasm',
-  desc: 'An illustrated tour of a year of Firebird in Node.js: node-firebird, the pure JavaScript driver, and its 53 versions of 2026; node-firebird-drivers, the client library driver that gained a pure wire-protocol backend in May; a fair comparison of the two roads and the two projects; firebird-wasm, the Firebird engine compiled to WebAssembly; the ORMs and query builders on top; Firebird 6 readiness; the numbers on GitHub and npm; and what could not be confirmed.',
+  desc: 'An illustrated tour of a year of Firebird in Node.js: node-firebird, the pure JavaScript driver, and its 53 versions of 2026; node-firebird-drivers, the client library driver that gained a pure wire-protocol backend in May; a fair comparison of the two roads and the two projects; a benchmark of the three drivers, run for the book; firebird-wasm, the Firebird engine compiled to WebAssembly; the ORMs and query builders on top; Firebird 6 readiness; the numbers on GitHub and npm; and what could not be confirmed.',
   social: [0, 3, 16], last: 0,
 };
 const SRC = require('./nodejs-sources.js');

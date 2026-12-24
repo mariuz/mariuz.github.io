@@ -149,6 +149,7 @@ module.exports = {
   nodeBrand: ['Node.js: branding', 'https://nodejs.org/en/about/branding'],
   npmLogos: ['npm: logos and usage policy', 'https://docs.npmjs.com/policies/logos-and-usage'],
   logosrc: ['This book: the logo files, their sources, checksums and terms', G + 'mariuz/mariuz.github.io/blob/master/42-years-of-firebird/source/logos/README.md'],
+  benchScript: ['This site’s repository: the benchmark script and its raw results', G + 'mariuz/mariuz.github.io/tree/master/42-years-of-firebird/source/nodejs-bench'],
   site: ['This site’s repository: the scripts and texts of the book', G + 'mariuz/mariuz.github.io/tree/master/42-years-of-firebird/source'],
   book1: ['Firebird Drivers 2026, an earlier book on this site', 'https://mariuz.github.io/firebird-drivers-2026/'],
   book9: ['Firebird and Python in 2026, on this site', 'https://mariuz.github.io/firebird-python-2026/'],

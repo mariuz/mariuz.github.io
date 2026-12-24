@@ -202,7 +202,7 @@ It is translated into the same fifteen languages as the other books (`i18n/odbc/
 `nodejs.js` draws [Firebird and Node.js in 2026](https://mariuz.github.io/firebird-nodejs-2026/): the state of the Firebird drivers for Node.js on 24 December 2026.
 It follows [node-firebird](https://github.com/hgourvest/node-firebird), the pure JavaScript driver, release by release through its 53 versions of the year; [node-firebird-drivers](https://github.com/asfernandes/node-firebird-drivers), with its client library driver and the wire driver it gained in May;
 and [firebird-wasm](https://github.com/mariuz/electric-firebird), the engine compiled to WebAssembly. It compares the client library road with the pure protocol road and the two projects with each other, shows the same query three ways and what each column type becomes in JavaScript,
-repeats one published benchmark with its cautions (the book ran none), lists the ORMs and query builders, has a spread of numbers from GitHub and npm, a page on Firebird 6 and a page of what could not be confirmed. It is written to `../../firebird-nodejs-2026/`.
+repeats one published benchmark with its cautions and adds one of its own, measured for the book with the script in [`nodejs-bench/`](nodejs-bench/README.md), lists the ORMs and query builders, has a spread of numbers from GitHub and npm, a page on Firebird 6 and a page of what could not be confirmed. It is written to `../../firebird-nodejs-2026/`.
 
 ```
 npm run build:nodejs
