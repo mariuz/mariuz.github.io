@@ -40,7 +40,7 @@ page('cover', 'Firebird and Node.js in 2026',
   () => `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 420, 400, 250, '#ffc46b', .6) + el(350, 420, 170, 170, '#ffe9b0', '') + shadow(350, 690, 170, 10) +
     plaque(40, D.nf) + plaque(202, D.nat) + plaque(364, D.wire) + plaque(526, D.wasm) + '</g>' +
     logo('fb', 215, 285, 270) +
-    `<g class="brush" text-anchor="middle"><text x="350" y="140" font-size="${(600 / K.width('Firebird and Node.js in 2026', 1, K.brush)).toFixed(1)}" fill="#7d1f1a">${K.esc(K.tr('Firebird and Node.js in 2026'))}</text></g>` +
+    `<g class="brush" text-anchor="middle"><text x="350" y="140" font-size="${Math.min(600 / K.width('Firebird and Node.js in 2026', 1, K.brush), 600 / K.width(K.tr('Firebird and Node.js in 2026'), 1, K.brush)).toFixed(1)}" fill="#7d1f1a">${K.esc(K.tr('Firebird and Node.js in 2026'))}</text></g>` +
     T(350, 200, 'node-firebird, node-firebird-drivers and firebird-wasm', 24, { ...A, c: '#4a3a34' }) + T(350, 236, 'what changed, release by release · December 2026', 21, { ...A, c: MUT }) +
     C.plaques.map(([n, v], i) => T(108 + i * 162, 758, v, v.length > 8 ? 19 : 24, { ...A, c: '#4a3a34', max: 124 }) + T(108 + i * 162, 784, n, 16, { ...A, c: MUT, max: 128 })).join('') +
     T(350, 868, 'The Firebird logo is the Firebird Foundation’s file, shown unchanged.', 19, { ...A, c: MUT }) + T(350, 894, 'An independent page; no project named here endorses it.', 19, { ...A, c: MUT }) +

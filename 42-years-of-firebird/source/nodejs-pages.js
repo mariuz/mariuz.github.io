@@ -161,7 +161,7 @@ sheet('nf-fixes', 'Seven bugs of the year, and an empty tracker',
       ['5 Nov', 'About 1,800 parameters ended the process with “Truncated”', '2.20.0', D.grey],
       ['9 Dec', 'Encryption always began with Arc4; ChaCha-only servers refused', '2.22.0', D.open]], { tw: 78, max: 400, c: D.nf, gap: 12, size: 17.5 })
       .t(24, 478, 'The right column is the version that fixed it. The rates are the project’s own figures.', 16.5, { c: MUT, max: 580 })],
-    [322, s => s.cap('The tracker in 2026').grid(15, 60, 600, [0, 170, 270, 470], ['', 'Opened', 'Closed', 'Open today'], [
+    [322, s => s.cap('The tracker in 2026').grid(15, 60, 600, [0, 170, 270, 450], ['', 'Opened', 'Closed', 'Open today'], [
       ['Issues', '22', '111', '0'],
       ['Pull requests', '115', '109 merged, 11 not', '0']], { size: 18, pad: 13, marks: [D.nf, D.nf] })
       .t(24, 200, 'Issues closed by month: 22 in June, 73 in July, 16 in the rest of the year.', 17, { c: MUT, max: 580 })
