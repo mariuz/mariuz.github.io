@@ -136,9 +136,9 @@ ${spreads.map((s, i) => `<section class="spread${i ? '' : ' on'}" aria-label="${
   fs.writeFileSync(path.join(out, 'index.html'), html);
   const tmp = path.join(__dirname, 'preview', LANG === 'en' ? '' : LANG); fs.mkdirSync(tmp, { recursive: true });
   // contact sheets for checking the art by eye, and the social card
-  const head = html.match(/<style>[\s\S]*?<\/style>/)[0].replace(/url\((\.\.\/)?fonts/g, `url(file:///${path.resolve(base).replace(/\\/g, '/')}/fonts`);
+  const doc = html.match(/<html[^>]*>/)[0] + '<meta charset=utf-8>', head = html.match(/<style>[\s\S]*?<\/style>/)[0].replace(/url\((\.\.\/)?fonts/g, `url(file:///${path.resolve(base).replace(/\\/g, '/')}/fonts`);
   const svg = (g, w) => `<svg class="sheet" style="width:${w}px;flex:none" viewBox="0 0 700 980">${g.art}</svg>`;
-  for (let i = 0; i < pages.length; i += 2) fs.writeFileSync(`${tmp}/sheet${i / 2}.html`, `<meta charset=utf-8>${head}${defs}<div style="display:flex">${svg(pages[i], 700)}${svg(pages[i + 1], 700)}</div>`);
-  fs.writeFileSync(`${tmp}/social.html`, `<meta charset=utf-8>${head}<style>body{background:#fff6e2;overflow:hidden}</style>${defs}<div style="display:flex;gap:18px;padding:0 40px;height:630px;align-items:center;justify-content:center">${svg(pages[M.social[0]], 432)}${svg(pages[M.social[1]], 330)}${svg(pages[M.social[2]], 330)}</div>`);
+  for (let i = 0; i < pages.length; i += 2) fs.writeFileSync(`${tmp}/sheet${i / 2}.html`, `${doc}${head}${defs}<div style="display:flex">${svg(pages[i], 700)}${svg(pages[i + 1], 700)}</div>`);
+  fs.writeFileSync(`${tmp}/social.html`, `${doc}${head}<style>body{background:#fff6e2;overflow:hidden}</style>${defs}<div style="display:flex;gap:18px;padding:0 40px;height:630px;align-items:center;justify-content:center">${svg(pages[M.social[0]], 432)}${svg(pages[M.social[1]], 330)}${svg(pages[M.social[2]], 330)}</div>`);
   console.log(key, LANG, pages.length, 'pages', (html.length / 1024 | 0) + 'KB', warnings.length ? '\n' + warnings.join('\n') : 'no text warnings', K.I18N.missing.size ? `, ${K.I18N.missing.size} strings not translated: ${[...K.I18N.missing].map(s => s.slice(0, 40)).join(' | ')}` : '');
 })();
