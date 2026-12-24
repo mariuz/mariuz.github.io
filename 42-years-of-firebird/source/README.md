@@ -230,7 +230,7 @@ npm run social:go
 
 The pages are in `go-pages.js` to `go-pages3.js` and the source links in `go-sources.js`; the scene helpers come from `rust-kit.js`.
 Every number was read from GitHub, pkg.go.dev or a clone on 24 December 2026 and is in the book's own pages, not in `stats-data.json`. To refresh the book, change the commits in `go-sources.js` and re-read each page against its sources.
-Nothing was run for the book: Go was not installed, neither driver was built or tested, and the code on its page 18 was not compiled. The book says so.
+One thing was run for the book: the benchmark of its pages 25 and 26, added on 25 December 2026. The program, its SQL and every timing are in `go-bench/`, and the two pages compute their table and chart from `go-bench/results.json` at build time. Nothing else was run: no test of either project, and the code on page 18 was not compiled. The book says so.
 The publisher of this site has commits and two open pull requests in firebirdsql and none in fbx; the book says so on the pages where it matters.
 It embeds two images, unmodified: the Firebird logo and the Go gopher by Renee French (CC BY 4.0). The Go logo is not used, because its published terms ask for permission; `logos/README.md` has the sources, checksums and terms.
 

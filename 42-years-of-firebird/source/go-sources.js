@@ -197,6 +197,7 @@ module.exports = {
   ccby: ['Creative Commons Attribution 4.0 International', 'https://creativecommons.org/licenses/by/4.0/'],
   // this site
   logosrc: ['This book: the logo files, their sources, checksums and terms', G + 'mariuz/mariuz.github.io/blob/master/42-years-of-firebird/source/logos/README.md'],
+  benchScript: ['This site’s repository: the benchmark program and every timing', G + 'mariuz/mariuz.github.io/tree/master/42-years-of-firebird/source/go-bench'],
   site: ['This site’s repository: the scripts and texts of the book', G + 'mariuz/mariuz.github.io/tree/master/42-years-of-firebird/source'],
   book1: ['Firebird Drivers 2026, an earlier book on this site', 'https://mariuz.github.io/firebird-drivers-2026/'],
   book3: ['Firebird 3 to 6, on this site', 'https://mariuz.github.io/firebird-3-to-6/'],
