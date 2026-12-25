@@ -40,7 +40,7 @@ page('cover', 'Firebird ODBC in 2026 and the future',
     T(350, 188, 'and the future', 38, { ...A, c: '#7d1f1a' }) +
     T(350, 236, 'the official ODBC driver for the Firebird database', 25, { ...A, c: '#4a3a34' }) + T(350, 270, 'what changed, and what is planned · December 2026', 21, { ...A, c: MUT }) +
     T(150, 760, '3.0.1', 30, { ...A, c: '#4a3a34' }) + T(150, 784, 'latest release, July 2025', 16, { ...A, c: MUT }) +
-    T(350, 760, '3.5.0-rc2', 30, { ...A, c: '#4a3a34' }) + T(350, 784, 'prerelease, 25 December 2026', 16, { ...A, c: MUT }) +
+    T(350, 760, '3.5.0-rc2', 30, { ...A, c: '#4a3a34' }) + T(350, 784, 'prerelease, 25 Dec 2026', 13, { ...A, c: MUT }) +
     T(550, 760, 'master', 30, { ...A, c: '#4a3a34' }) + T(550, 784, '856 commits, 305 in 2026', 16, { ...A, c: MUT }) +
     T(350, 868, 'The driver has no logo of its own: this is the Firebird logo.', 19, { ...A, c: MUT }) +
     T(350, 934, 'FirebirdSQL/firebird-odbc-driver, read on 25 December 2026', 21, { ...A, c: '#4a3a34' }));

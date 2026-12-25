@@ -5,7 +5,6 @@
  "what changed, and what is planned · December 2026": "что изменилось и что планируется · декабрь 2026",
  "latest release, July 2025": "последний релиз, июль 2025",
  "3.5.0-rc2": "3.5.0-rc2",
- "prerelease, 25 December 2026": "пререлиз, 25 декабря 2026",
  "master": "master",
  "856 commits, 305 in 2026": "856 коммитов, 305 в 2026",
  "The driver has no logo of its own: this is the Firebird logo.": "У драйвера нет своего логотипа: это логотип Firebird.",
@@ -913,5 +912,6 @@
  "27,133": "27 133",
  "2,520": "2 520",
  "13,285": "13 285",
- "11,327": "11 327"
+ "11,327": "11 327",
+ "prerelease, 25 Dec 2026": "пререлиз, 25 дек 2026"
 }

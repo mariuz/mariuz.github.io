@@ -5,7 +5,6 @@
  "what changed, and what is planned · December 2026": "有何变化，有何计划 · 2026年12月",
  "latest release, July 2025": "最新发行版，2025年7月",
  "3.5.0-rc2": "3.5.0-rc2",
- "prerelease, 25 December 2026": "预发布版，2026年12月25日",
  "master": "master",
  "856 commits, 305 in 2026": "856个提交，2026年305个",
  "The driver has no logo of its own: this is the Firebird logo.": "驱动程序没有自己的徽标：这是Firebird徽标。",
@@ -913,5 +912,6 @@
  "27,133": "27,133",
  "2,520": "2,520",
  "13,285": "13,285",
- "11,327": "11,327"
+ "11,327": "11,327",
+ "prerelease, 25 Dec 2026": "预发布版，2026年12月25日"
 }
