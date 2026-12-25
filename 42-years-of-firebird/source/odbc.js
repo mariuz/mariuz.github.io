@@ -7,7 +7,7 @@ const D = { drv: '#2f7f86', fb: '#e0661c', ok: '#4f8a5f', open: '#c9962c', plan:
 const meta = {
   dir: 'firebird-odbc-2026', title: 'Firebird ODBC in 2026 and the Future: The Driver, Release by Release', short: 'Firebird ODBC in 2026 and the future',
   h1: 'Firebird ODBC in 2026 and the future: the driver, release by release',
-  desc: 'An illustrated tour of a year in the official Firebird ODBC driver: the release candidate 3.5.0-rc1, the new tests, CMake build, CI and MSI installers, the bugs fixed, who did the work, what was merged in December and what is still proposed and planned, Firebird 6, the tools that use ODBC, the other ODBC drivers for Firebird, and what could not be confirmed.',
+  desc: 'An illustrated tour of a year in the official Firebird ODBC driver: the release candidates 3.5.0-rc1 and 3.5.0-rc2, the new tests, CMake build, CI and MSI installers, the bugs fixed, who did the work, the fifty-eight pull requests merged in four days of December, and what is still open and planned, Firebird 6, the tools that use ODBC, the other ODBC drivers for Firebird, and what could not be confirmed.',
   social: [0, 4, 16], last: 0,
 };
 const SRC = require('./odbc-sources.js');
@@ -31,8 +31,8 @@ const sheet = (slug, title, alt, text, src, panels) => page(slug, title, alt, te
 /* ---------- cover ---------- */
 const plaque = (x, c) => shadow(x + 90, 800, 80, 5) + R(x, 716, 180, 80, '#fbf4e3', 5) + R(x, 716, 180, 10, c, 3);
 page('cover', 'Firebird ODBC in 2026 and the future',
-  'Cover: the official Firebird logo, an orange phoenix in a ring, stands large in the middle on a warm ground. Above it the title Firebird ODBC in 2026 and the words and the future. Below it three plaques: 3.0.1, the latest release, of July 2025; 3.5.0-rc1, a prerelease of 11 April 2026; and master, at 742 commits.',
-  'A year in the official Firebird ODBC driver, the library that lets Excel, Power BI, LibreOffice, Python, PHP and any other ODBC program reach a Firebird database, read from its repository on 23 December 2026: one release candidate, a new test suite, build and installer, the bugs fixed, seven months without a merge and a December in which thirty pull requests were merged, then what is still proposed and planned, each marked as such. About twenty minutes to read.', [],
+  'Cover: the official Firebird logo, an orange phoenix in a ring, stands large in the middle on a warm ground. Above it the title Firebird ODBC in 2026 and the words and the future. Below it three plaques: 3.0.1, the latest release, of July 2025; 3.5.0-rc2, a prerelease of 25 December 2026; and master, at 856 commits.',
+  'A year in the official Firebird ODBC driver, the library that lets Excel, Power BI, LibreOffice, Python, PHP and any other ODBC program reach a Firebird database, read from its repository on 25 December 2026: two release candidates, a new test suite, build and installer, the bugs fixed, seven months without a merge, then four days of December in which fifty-eight pull requests were merged and the second candidate was published, and what is still open and planned, each marked as such. About twenty minutes to read.', [],
   () => `<rect x="0" y="0" width="700" height="980" fill="#f7ecd2"/><g filter="url(#ink)">` + wash(350, 480, 400, 270, '#ffc46b', .6) + el(350, 480, 205, 205, '#ffe9b0', '') + shadow(350, 672, 150, 12) +
     plaque(60, D.ok) + plaque(260, D.open) + plaque(460, D.drv) + '</g>' +
     logo('fb', 200, 330, 300) +
@@ -40,10 +40,10 @@ page('cover', 'Firebird ODBC in 2026 and the future',
     T(350, 188, 'and the future', 38, { ...A, c: '#7d1f1a' }) +
     T(350, 236, 'the official ODBC driver for the Firebird database', 25, { ...A, c: '#4a3a34' }) + T(350, 270, 'what changed, and what is planned · December 2026', 21, { ...A, c: MUT }) +
     T(150, 760, '3.0.1', 30, { ...A, c: '#4a3a34' }) + T(150, 784, 'latest release, July 2025', 16, { ...A, c: MUT }) +
-    T(350, 760, '3.5.0-rc1', 30, { ...A, c: '#4a3a34' }) + T(350, 784, 'prerelease, 11 April 2026', 16, { ...A, c: MUT }) +
-    T(550, 760, 'master', 30, { ...A, c: '#4a3a34' }) + T(550, 784, '742 commits, 191 in 2026', 16, { ...A, c: MUT }) +
+    T(350, 760, '3.5.0-rc2', 30, { ...A, c: '#4a3a34' }) + T(350, 784, 'prerelease, 25 December 2026', 16, { ...A, c: MUT }) +
+    T(550, 760, 'master', 30, { ...A, c: '#4a3a34' }) + T(550, 784, '856 commits, 305 in 2026', 16, { ...A, c: MUT }) +
     T(350, 868, 'The driver has no logo of its own: this is the Firebird logo.', 19, { ...A, c: MUT }) +
-    T(350, 934, 'FirebirdSQL/firebird-odbc-driver, read on 23 December 2026', 21, { ...A, c: '#4a3a34' }));
+    T(350, 934, 'FirebirdSQL/firebird-odbc-driver, read on 25 December 2026', 21, { ...A, c: '#4a3a34' }));
 
 const tools = { page, sheet, pages, SRC, meta, D, logo, IMG };
 for (const f of ['./odbc-pages.js', './odbc-pages2.js', './odbc-pages3.js', './odbc-pages4.js']) require(f)(tools);

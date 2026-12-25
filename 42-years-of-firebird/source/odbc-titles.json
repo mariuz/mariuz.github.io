@@ -3,6 +3,10 @@
   "i",
   "ROLLBACK TO does rollback whole transaction [ODBC148]"
  ],
+ "175": [
+  "i",
+  "Bulk inserts on Prepared statements only inserts the first row [ODBC187]"
+ ],
  "200": [
   "i",
   "Azure Data Factory crash issues when using Firebird ODBC driver [ODBC218]"
@@ -286,5 +290,185 @@
  "340": [
   "p",
   "Commit EXECUTE PROCEDURE in autocommit mode"
+ ],
+ "341": [
+  "p",
+  "Translate LOG, LENGTH, DAYOFYEAR and DATABASE escapes to valid Firebird SQL"
+ ],
+ "342": [
+  "p",
+  "Fix crashes in SQLDescribeCol and SQLColAttribute with zero or negative buffer lengths"
+ ],
+ "343": [
+  "p",
+  "Fix heap corruption when reading array columns"
+ ],
+ "344": [
+  "p",
+  "Report SQL_DIAG_ROW_COUNT"
+ ],
+ "345": [
+  "p",
+  "Count characters in SQLNativeSqlW"
+ ],
+ "346": [
+  "p",
+  "Apply the scale of NUMERIC and DECIMAL array elements"
+ ],
+ "347": [
+  "p",
+  "Build, test and release the driver for macOS"
+ ],
+ "348": [
+  "p",
+  "Make SQLCancel and SQL_ATTR_QUERY_TIMEOUT work"
+ ],
+ "349": [
+  "p",
+  "Make parameters work with Firebird 6"
+ ],
+ "350": [
+  "p",
+  "Fix numbers read from text and binary values stored as text"
+ ],
+ "351": [
+  "p",
+  "Send parameter arrays to the server as a batch"
+ ],
+ "352": [
+  "p",
+  "Add a benchmark that checks its results"
+ ],
+ "353": [
+  "i",
+  "Modernise the C++ code"
+ ],
+ "354": [
+  "i",
+  "Refactor: smaller files, one place for conversions, errors and locking"
+ ],
+ "355": [
+  "i",
+  "Adopt fb-cpp as the database layer"
+ ],
+ "356": [
+  "i",
+  "ODBC compliance: enable the skipped tests"
+ ],
+ "357": [
+  "i",
+  "Performance: what is left after batches"
+ ],
+ "358": [
+  "p",
+  "Convert wide text as UTF-16 on every platform"
+ ],
+ "359": [
+  "p",
+  "Use UTF8 when no CHARSET is given"
+ ],
+ "360": [
+  "p",
+  "Report octet lengths in bytes and don't cut UTF8 parameters"
+ ],
+ "361": [
+  "p",
+  "Don't use settings of the last connection for the next one"
+ ],
+ "362": [
+  "i",
+  "CI: test with Firebird 3 and 4"
+ ],
+ "363": [
+  "i",
+  "Tests: a real server over TCP"
+ ],
+ "364": [
+  "i",
+  "Tests: several threads, checked with ThreadSanitizer"
+ ],
+ "365": [
+  "i",
+  "Tests: run the full suite with other character sets"
+ ],
+ "366": [
+  "i",
+  "Tests: exported functions that no test calls"
+ ],
+ "367": [
+  "i",
+  "Tests: real programs (pyodbc, .NET, Excel, Access)"
+ ],
+ "368": [
+  "p",
+  "Fix reads outside of the character table, and enable ASAN and 47 tests"
+ ],
+ "369": [
+  "p",
+  "Reset connections for connection pools"
+ ],
+ "370": [
+  "p",
+  "Test with Firebird 3 and 4 in CI, and fix parameter arrays on Firebird 3"
+ ],
+ "371": [
+  "p",
+  "Run the full test suite with ISO8859_1, WIN1252 and NONE in CI"
+ ],
+ "372": [
+  "i",
+  "Test getNativeSql with random SQL text (fuzzing) under AddressSanitizer"
+ ],
+ "373": [
+  "p",
+  "Test getNativeSql with random SQL text, and fix the memory errors it found"
+ ],
+ "374": [
+  "p",
+  "Test getNativeSql with random SQL text, and fix the memory errors it found"
+ ],
+ "375": [
+  "p",
+  "Fix buffer overflows in the catalog functions"
+ ],
+ "376": [
+  "i",
+  "ODBC 3.8: streamed output parameters"
+ ],
+ "377": [
+  "i",
+  "ODBC 3.8: SQLCancelHandle"
+ ],
+ "378": [
+  "i",
+  "ODBC 3.8: C types for INT128, DECFLOAT and time zones"
+ ],
+ "379": [
+  "i",
+  "ODBC 3.8: connection pools, what is left after the reset"
+ ],
+ "380": [
+  "i",
+  "Asynchronous execution of statements and connections"
+ ],
+ "381": [
+  "p",
+  "Reset the session on the server for connection pools"
+ ],
+ "382": [
+  "p",
+  "Report that asynchronous execution is not supported"
+ ],
+ "383": [
+  "p",
+  "Let the installer replace a release candidate of the same version"
+ ],
+ "384": [
+  "p",
+  "Publish pre-releases without waiting for macOS"
+ ],
+ "385": [
+  "p",
+  "Don't lose a cancel between two calls of the server"
  ]
 }

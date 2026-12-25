@@ -181,7 +181,7 @@ It is translated into the same fifteen languages as the other books (`i18n/php/<
 ## An eleventh book: Firebird ODBC in 2026 and the future
 
 `odbc.js` draws [Firebird ODBC in 2026 and the future](https://mariuz.github.io/firebird-odbc-2026/): a year in the [Firebird ODBC driver](https://github.com/FirebirdSQL/firebird-odbc-driver):
-the release candidate 3.5.0-rc1, the new tests, CMake build, CI and MSI installers, the platforms, the ODBC level and Unicode, the Firebird versions and data types, authentication and the wire,
+the release candidates 3.5.0-rc1 and 3.5.0-rc2, the new tests, CMake build, CI and MSI installers, the platforms, the ODBC level and Unicode, the Firebird versions and data types, authentication and the wire,
 the bugs fixed, who did the work and the numbers on GitHub; then the future in four pages, each item marked as a stated plan, an open proposal or the book's own reading; the tools that use ODBC;
 the other ODBC drivers for Firebird; and a page of what could not be confirmed. It is written to `../../firebird-odbc-2026/`.
 
@@ -191,7 +191,7 @@ npm run social:odbc
 ```
 
 The pages are in `odbc-pages.js` to `odbc-pages4.js`, the source links in `odbc-sources.js`, and the titles of the issues and pull requests it cites in `odbc-titles.json`, as the GitHub API gave them; the scene helpers come from `rust-kit.js`.
-Every fact about the driver was read on 22 December 2026 and again on 23 December, after twenty-seven pull requests were merged in a day, from the GitHub API and a clone of the repository, with master at commit 27667d7f; the rest is from firebirdsql.org and the sites of the tools and vendors named. Nothing was built or run.
+Every fact about the driver was read on 22 and 23 December 2026 and a third time on 25 December, when 3.5.0-rc2 was published, from the GitHub API and a clone of the repository, with master at commit 74f5e701 (the tag v3.5.0-rc2); the rest is from firebirdsql.org and the sites of the tools and vendors named. Nothing was built or run.
 The numbers on GitHub are in the book's own pages, not in `stats-data.json`. To refresh the book, change the commit in `odbc-sources.js` and re-read each page against its sources.
 This book draws no mascot. Neither the driver nor ODBC has a logo to use, so the book embeds one official logo, unmodified: the Firebird logo. Its source, date, checksum and terms of use are in `logos/README.md`.
 The publisher of this site merged thirty of the driver's pull requests on 22 and 23 December 2026 and wrote nine of them; the book says so on its pages.
