@@ -7,6 +7,13 @@ const LANGS = { en: 'English', it: 'Italiano', ro: 'Română', 'pt-br': 'Portugu
 const i18n = path.join(__dirname, 'i18n', key), have = Object.keys(LANGS).filter(l => l === 'en' || fs.existsSync(path.join(i18n, l + '.json')));
 if (LANG !== 'en') K.setLang(JSON.parse(fs.readFileSync(path.join(i18n, LANG + '.json'), 'utf8')));
 const { pages, warnings, meta = {} } = require(isBook ? `./${arg}.js` : './pages.js');
+// Turkish: the small capitals of the titles follow the Turkish rule, which turns i into a dotted capital I. Product names and
+// English words that the translation keeps are marked as English, so they are drawn with a plain I.
+if (LANG === 'tr') {
+  const NAMES = /\b(?:(?:pdo_)?[Ff]irebird\w*|fire-crab|dibi|GitHub|Jaybird|FlameRobin|JavaScript|TypeScript|[Dd]rivers?|[Ww]ire|[Nn]ative|ibase|[Tt]ransaction|rsfbclient|fbclient|fbadmin|migration|profiler|politically|builder|issues?|commits?|Scaffolding|SQLite|PGlite|MariaDB|Lisp|Linux|Entity|Elixir|Doctrine|Delphi|Adminer|Unicode|Microsoft|Windows|LibreOffice|Hibernate|Spring|Django|InterBase|Borland|Wikipedia|Lazarus|Unix|Solaris|Android|Embarcadero|Inprise|Yaffil|Vulcan|Fyracle|WebAssembly|Deno|Prisma|Sequelize|Knex|Diesel|Actix|Axum|Laravel|Symfony|WordPress|Composer|Packagist|PyPI|pip|Qt|wxWidgets)\b/g;
+  const mark = (m, h, t) => h + t.replace(NAMES, w => /[iI]/.test(w) ? `<tspan lang="en">${w}</tspan>` : w);
+  pages.forEach(pg => { if (pg.art) pg.art = pg.art.replace(/(<text[^>]*class="brush"[^>]*>)([^<]*)/g, mark).replace(/<g class="brush"[^>]*>[\s\S]*?<\/g>/g, g => g.replace(/(<text[^>]*>)([^<]*)/g, mark)); });
+}
 const M = { dir: '42-years-of-firebird', title: '42 Years of Firebird: An Illustrated History, 1984–2026', short: '42 Years of Firebird', h1: '42 Years of Firebird: an illustrated history, 1984–2026', last: 1, social: [0, 9, pages.length - 1],
   desc: 'An illustrated history of the Firebird relational database: from a spare bedroom in Groton in 1984, through InterBase and Borland, to the open-source phoenix of 2026.', ...meta };
 const { esc, defs: paintDefs } = K;
