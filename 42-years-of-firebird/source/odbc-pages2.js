@@ -96,7 +96,7 @@ sheet('types', 'Firebird versions and data types',
         s.t(x + 56, 132, v, 54, A).t(x + 56, 170, a, 18, { ...A, max: 106 }).para(x + 56, 193, b, 102, 14, { ...A, c: MUT });
       });
       s.logo('fb', 498, 88, 108);
-      s.list(24, 286, ['Needs a Firebird client library, 3.0 or newer, loaded at run time', 'Built against the headers of Firebird 5.0.2'], 34, 18, 560, D.drv);
+      s.list(24, 286, ['Needs a Firebird client library, 3.0 or newer, loaded at run time', 'Built against the headers of Firebird 5.0.2'], 34, 18, 530, D.drv);
       s.dots(24, 354, ['Firebird 2.5: only the old driver, 2.0.5.156'], 34, 18, 560);
       s.t(24, 402, 'Read in the source on 26 December 2026; nothing was run.', 17, { c: MUT, max: 590 });
     }, 1],

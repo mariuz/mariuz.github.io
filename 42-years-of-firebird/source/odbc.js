@@ -58,4 +58,6 @@ pages.forEach((pg, i) => {
 });
 // Turkish small capitals turn i into a dotted capital I: mark product names in titles as English so they keep a plain I
 if (process.env.BOOK_LANG === 'tr') pages.forEach(pg => { pg.art = pg.art.replace(/(<text[^>]*(?:class="brush"|fill="#7d1f1a")[^>]*>)([^<]*)/g, (m, h, t) => h + t.replace(/Firebird|GitHub|Unicode/g, w => `<tspan lang="en">${w}</tspan>`)); });
+// French sets a space before a semicolon, also between two bare numbers such as 279; 25
+if (process.env.BOOK_LANG === 'fr') pages.forEach(pg => { pg.art = pg.art.replace(/>(\d[\d\u00a0 ]*); (\d+)</g, '>$1\u00a0; $2<'); });
 module.exports = { pages, warnings: K.warnings, meta };
