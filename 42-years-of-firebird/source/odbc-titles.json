@@ -470,5 +470,65 @@
  "385": [
   "p",
   "Don't lose a cancel between two calls of the server"
+ ],
+ "386": [
+  "i",
+  "An empty string or empty binary parameter for a BLOB column is stored as NULL"
+ ],
+ "387": [
+  "i",
+  "SQLNumParams counts output columns: INSERT ... RETURNING and EXECUTE PROCEDURE with parameters fail from pyodbc"
+ ],
+ "388": [
+  "i",
+  "VARBINARY and BINARY columns are described as VARCHAR"
+ ],
+ "389": [
+  "i",
+  "A TIME column shows as 0:00:00 in Excel; fetched as a timestamp its date part is 1899-11-30"
+ ],
+ "390": [
+  "i",
+  "{fn YEAR()}, {fn MONTH()} and {fn DAYOFWEEK()} fail on a {d '...'} literal"
+ ],
+ "391": [
+  "i",
+  "odbc-crusher 0.8.0 against 3.5.0-rc2: four small conformance differences"
+ ],
+ "392": [
+  "p",
+  "Store empty values as empty BLOBs, not as NULL"
+ ],
+ "393": [
+  "p",
+  "Don't count output columns in SQLNumParams"
+ ],
+ "394": [
+  "i",
+  "{? = call P(?, ?)} fails when the return value is bound as parameter 1"
+ ],
+ "395": [
+  "p",
+  "Bind the return value of {? = call ...} as parameter 1"
+ ],
+ "396": [
+  "p",
+  "Return the current date for a TIME read as a timestamp"
+ ],
+ "397": [
+  "p",
+  "Translate {d}, {t} and {ts} to real literals"
+ ],
+ "398": [
+  "p",
+  "Return the right SQLSTATE and dynamic function"
+ ],
+ "399": [
+  "p",
+  "Report BINARY and VARBINARY columns as binary"
+ ],
+ "400": [
+  "p",
+  "Make the test of the Windows connection pool reliable"
  ]
 }
