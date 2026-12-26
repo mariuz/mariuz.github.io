@@ -101,7 +101,7 @@ sheet('rc1', 'The release candidates: rc1, rc2 and rc3',
       ['…-win-arm64.zip', '433 KB', '1,211'],
       ['…-linux-x64.tar.gz', '499 KB', '1,542'],
       ['…-linux-arm64.tar.gz', '456 KB', '1,119']], { size: 17, pad: 8 })
-      .t(24, 404, 'Each name begins firebird-odbc-driver-3.5.0-. rc2 and rc3 also have two files for macOS.', 16, { c: MUT, max: 590 })],
+      .t(24, 404, 'Each name begins firebird-odbc-driver-3.5.0-. rc2 and rc3 also have two files for macOS.', 15, { c: MUT, max: 560 })],
     [392, s => {
       s.cap('What rc2 and rc3 add, and what is still missing');
       s.list(24, 84, ['macOS; batches for parameter arrays; cancelling and timeouts', 'Wide text as UTF-16 on Linux and macOS; ODBC 3.80', 'Many fixes for crashes and wrong data; rc3 adds eight more'], 36, 19, 560, D.ok);

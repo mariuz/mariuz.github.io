@@ -82,6 +82,6 @@ sheet('follow', 'How to follow and take part',
       });
     }],
     [382, s => s.cap('Where to follow it').list(24, 92, ['Releases on GitHub', 'The open pull requests', 'Issue #287, the long plan', 'The wiki, for older builds', 'firebirdsql.org/en/odbc-driver'], 44, 20, 400, D.drv)
-      .logo('fb', 470, 110, 140).t(24, 340, 'Read on 25 December 2026; master at commit 74f5e701.', 18, { c: MUT, max: 420 }), 1],
+      .logo('fb', 470, 110, 140).t(24, 340, 'Read on 26 December 2026; master at commit 2f38b4a0.', 18, { c: MUT, max: 420 }), 1],
   ]);
 };

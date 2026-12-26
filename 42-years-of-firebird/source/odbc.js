@@ -41,7 +41,7 @@ page('cover', 'Firebird ODBC in 2026 and the future',
     T(350, 236, 'the official ODBC driver for the Firebird database', 25, { ...A, c: '#4a3a34' }) + T(350, 270, 'what changed, and what is planned · December 2026', 21, { ...A, c: MUT }) +
     T(150, 760, '3.0.1', 30, { ...A, c: '#4a3a34' }) + T(150, 784, 'latest release, July 2025', 16, { ...A, c: MUT }) +
     T(350, 760, '3.5.0-rc3', 30, { ...A, c: '#4a3a34' }) + T(350, 784, 'prerelease, 26 Dec 2026', 13, { ...A, c: MUT }) +
-    T(550, 760, 'master', 30, { ...A, c: '#4a3a34' }) + T(550, 784, '877 commits, 326 in 2026', 16, { ...A, c: MUT }) +
+    T(550, 760, 'master', 30, { ...A, c: '#4a3a34' }) + T(550, 784, '877 commits, 326 in 2026', 14.5, { ...A, c: MUT }) +
     T(350, 868, 'The driver has no logo of its own: this is the Firebird logo.', 19, { ...A, c: MUT }) +
     T(350, 934, 'FirebirdSQL/firebird-odbc-driver, read on 26 December 2026', 21, { ...A, c: '#4a3a34' }));
 
@@ -56,4 +56,6 @@ pages.forEach((pg, i) => {
   pg.art = `<rect width="700" height="980" fill="#fffdf7"/><text class="brush" x="350" y="64" font-size="${s}" text-anchor="middle" fill="#a32418">${K.esc(pg.title)}</text>` + pg.art +
     T(n % 2 ? 665 : 35, 958, String(n).padStart(2, '0'), 24, { a: n % 2 ? 'end' : 'start', c: '#c2410c' });
 });
+// Turkish small capitals turn i into a dotted capital I: mark product names in titles as English so they keep a plain I
+if (process.env.BOOK_LANG === 'tr') pages.forEach(pg => { pg.art = pg.art.replace(/(<text[^>]*(?:class="brush"|fill="#7d1f1a")[^>]*>)([^<]*)/g, (m, h, t) => h + t.replace(/Firebird|GitHub|Unicode/g, w => `<tspan lang="en">${w}</tspan>`)); });
 module.exports = { pages, warnings: K.warnings, meta };
