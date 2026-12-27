@@ -17,13 +17,20 @@ const IMG = { fb: ['data:image/svg+xml;base64,' + fs.readFileSync(path.join(__di
 const logo = (k, x, y, h) => `<image href="${IMG[k][0]}" x="${x}" y="${y}" width="${(h * IMG[k][1]).toFixed(1)}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
 const pages = [];
 const page = (slug, title, alt, text, src, art) => pages.push({ slug, title, alt, text, src: src.map(k => { if (!SRC[k]) throw new Error('no source ' + k); return SRC[k]; }), art: art() });
+// a short panel heading may grow to 320 wide in a translation; the shared cap() keeps a translation as narrow as the English and shrinks it
+function shortCap(t, max) {
+  const size = 21, room = 320;
+  if (K.tr(t) === t || t.includes('\n') || K.width(t, size) >= room) return K.cap(12, 12, t, max);
+  const L = K.wrap(t, size, room / .97), lh = size * 1.12, w = Math.max(...L.map(l => K.width(l, size))) + 22, h = L.length * lh + 13;
+  return `<rect x="12" y="12" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="#fbf4e3" stroke="#8a7158" stroke-width="1"/>` + L.map((l, i) => K.T(23, (17 + size * .88 + i * lh).toFixed(1), l, size)).join('');
+}
 // a page of stacked panels: [[height, draw(scene, height), paper?], ...]; heights and gaps must fill 834
 const sheet = (slug, title, alt, text, src, panels) => page(slug, title, alt, text, src, () => {
   const sum = panels.reduce((n, q) => n + q[0], 0) + 12 * (panels.length - 1);
   if (sum !== 834) K.warnings.push(`${slug}: panels fill ${sum}, not 834`);
   const [bg, ws] = tints[pages.length % tints.length]; let y = 92;
   return panels.map(([h, f, paper], i) => {
-    const out = P(X, y, W, h, paper || i % 2 ? '#f4efe2' : bg, () => { const s = scene(h); s.logo = (k, lx, ly, lh) => s.w(logo(k, lx, ly, lh)); s.a(wash(315, h / 2, 290, h * .36, paper || i % 2 ? '#e6dcc0' : ws, .5)); f(s, h); return s.out(); });
+    const out = P(X, y, W, h, paper || i % 2 ? '#f4efe2' : bg, () => { const s = scene(h); s.cap = (t, max = 590) => { s.w(shortCap(t, max)); return s; }; s.logo = (k, lx, ly, lh) => s.w(logo(k, lx, ly, lh)); s.a(wash(315, h / 2, 290, h * .36, paper || i % 2 ? '#e6dcc0' : ws, .5)); f(s, h); return s.out(); });
     y += h + 12; return out;
   }).join('');
 });
@@ -56,7 +63,7 @@ page('back', 'Firebird ODBC in 2026 and the future',
   () => '<g filter="url(#ink)">' + wash(350, 440, 330, 230, '#ffc46b', .5) + el(350, 440, 170, 170, '#ffe9b0', '') + shadow(350, 600, 125, 10) + '</g>' +
     logo('fb', 225, 315, 250) +
     T(350, 690, 'The driver has no logo of its own: this is the Firebird logo.', 19, { ...A, c: MUT }) +
-    T(350, 770, 'Nothing was built, installed or run for this book.', 23, { ...A, c: '#4a3a34' }) +
+    T(350, 770, 'Nothing was built, installed or run for this book.', 23, { ...A, c: '#4a3a34', max: 600 }) +
     T(350, 804, 'It reads the source, the tests and what people wrote.', 19, { ...A, c: MUT }) +
     T(350, 880, 'FirebirdSQL/firebird-odbc-driver, read on 27 December 2026', 21, { ...A, c: '#4a3a34' }));
 if (pages.length % 2) { K.warnings.push('odd number of pages: a blank one was added'); pages.push({ slug: 'blank', title: 'Blank', alt: '', text: '', src: [], art: '' }); }

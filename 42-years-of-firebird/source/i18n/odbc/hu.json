@@ -514,7 +514,7 @@
  "PHP": "PHP",
  "a crash report with PHP 8.3 on IIS: #243": "összeomlás-jelentés PHP 8.3-mal IIS-en: #243",
  ".NET System.Data.Odbc": ".NET System.Data.Odbc",
- "a report with 1,000 connections: #236": "jelentés 1 000 kapcsolattal: #236",
+ "a report with 1,000 connections: #236": "jelentés 1000 kapcsolattal: #236",
  "Python pyodbc": "Python pyodbc",
  "tests in the CI since 26 December: #401; a test of rc2: #387": "tesztek a CI-ban dec. 26. óta: #401; az rc2 tesztje: #387",
  "Tool": "Eszköz",

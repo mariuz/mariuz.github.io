@@ -85,7 +85,7 @@ sheet('fb6', 'The future, 4: Firebird 6',
       [['Alpha', 'Q4 2026', 'in progress'], ['Beta', 'Q2 2027', 'planned'], ['Final', 'Q4 2027', 'planned']].forEach(([t, q, d], i) => {
         const x = 20 + i * 150;
         s.a(shadow(x + 70, 236, 62, 5) + R(x, 66, 140, 166, '#fbf4e3', 5) + R(x, 66, 140, 12, D.plan, 3));
-        s.t(x + 70, 116, t, 24, A).t(x + 70, 160, q, 30, A).t(x + 70, 196, d, 17, { ...A, c: MUT });
+        s.t(x + 70, 116, t, 24, { ...A, max: 124 }).t(x + 70, 160, q, 30, A).t(x + 70, 196, d, 17, { ...A, c: MUT, max: 124 });
         if (i < 2) s.arr(x + 142, 150, x + 148, 150);
       });
       s.logo('fb', 482, 82, 126);

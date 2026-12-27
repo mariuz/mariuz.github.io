@@ -500,7 +500,7 @@
  "In the driver today": "En el controlador hoy",
  "Grey marks: this book’s reading of two sources side by side, not a plan.": "Marcas grises: lectura de este libro de dos fuentes juntas, no un plan.",
  "The CI tests against Firebird 6 snapshots on five of its targets.": "El CI prueba con snapshots de Firebird 6 en cinco de sus destinos.",
- "Used with the driver: what the evidence is": "Usados con el controlador: qué pruebas hay",
+ "Used with the driver: what the evidence is": "Usadas con el controlador: qué pruebas hay",
  "DuckDB ODBC scanner": "DuckDB ODBC scanner",
  "its own CI tests Firebird with this driver, on Windows; issues #295, #300": "su propio CI prueba Firebird con este controlador, en Windows; issues #295, #300",
  "Excel, Power Query": "Excel, Power Query",
