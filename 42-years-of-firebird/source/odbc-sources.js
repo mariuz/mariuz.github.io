@@ -1,5 +1,5 @@
-// Source links of the eleventh book, Firebird ODBC in 2026 and the future. Everything in the driver’s repository was read a fourth time on 26 December 2026 (before that on 22, 23 and 25 December);
-// master of FirebirdSQL/firebird-odbc-driver was at commit 2f38b4a0, the tag v3.5.0-rc3; the source files are linked as read on the 25th, at commit 74f5e701, the tag v3.5.0-rc2. The titles of issues and pull requests are in
+// Source links of the eleventh book, Firebird ODBC in 2026 and the future. Everything in the driver’s repository was read a fifth time on 27 December 2026 (before that on 22, 23, 25 and 26 December);
+// master of FirebirdSQL/firebird-odbc-driver was at commit a1fd3510, the tag v3.5.0; the source files are linked as read on the 25th, at commit 74f5e701, the tag v3.5.0-rc2. The titles of issues and pull requests are in
 // odbc-titles.json, as the GitHub API gave them that day.
 const GH = 'https://github.com/FirebirdSQL/firebird-odbc-driver', AT = GH + '/blob/74f5e701/', TREE = GH + '/tree/74f5e701/', API = 'https://api.github.com/repos/FirebirdSQL/firebird-odbc-driver';
 const FB = 'https://github.com/FirebirdSQL/firebird', ORG = 'https://firebirdsql.org/en/';
@@ -13,17 +13,23 @@ const S = {
   rc1: ['Release v3.5.0-rc1, 11 April 2026 (prerelease)', GH + '/releases/tag/v3.5.0-rc1'],
   rc2: ['Release v3.5.0-rc2, 25 December 2026 (prerelease), with its notes', GH + '/releases/tag/v3.5.0-rc2'],
   rc3: ['Release v3.5.0-rc3, 26 December 2026 (prerelease), with its notes', GH + '/releases/tag/v3.5.0-rc3'],
+  rc4: ['Release v3.5.0-rc4, 26 December 2026 (prerelease), with its notes', GH + '/releases/tag/v3.5.0-rc4'],
+  rc5: ['Release v3.5.0-rc5, 26 December 2026 (prerelease), with its notes', GH + '/releases/tag/v3.5.0-rc5'],
+  r350: ['Release v3.5.0, 27 December 2026, with its notes', GH + '/releases/tag/v3.5.0'],
   r301: ['Release 3.0.1, 21 July 2025', GH + '/releases/tag/v3-0-1-release'],
   r300: ['Release 3.0.0, 10 September 2024', GH + '/releases/tag/v3-0-0-release'],
   tags: ['Tags of the repository', GH + '/tags'],
   wiki: ['The repository’s wiki: numbered builds up to 3.0.1.21', GH + '/wiki'],
-  commits26: ['Commits on master since 1 January 2026', GH + '/commits/master?since=2026-01-01&until=2026-12-26'],
+  commits26: ['Commits on master since 1 January 2026', GH + '/commits/master?since=2026-01-01&until=2026-12-27'],
   graph: ['Contributors graph', GH + '/graphs/contributors'],
   contributors: ['Contributors in the GitHub API', API + '/contributors'],
   langs: ['Languages in the GitHub API', API + '/languages'],
   actions: ['Workflow runs on GitHub Actions', GH + '/actions'],
   lastRun: ['The release workflow run on the tag v3.5.0-rc2, 25 December 2026', GH + '/actions/runs/51823467717'],
   lastRun3: ['The release workflow run on the tag v3.5.0-rc3, 26 December 2026', GH + '/actions/runs/51880053356'],
+  run4: ['The release workflow run on the tag v3.5.0-rc4, 26 December 2026', GH + '/actions/runs/51962890018'],
+  run350: ['The release workflow run on the tag v3.5.0, 27 December 2026', GH + '/actions/runs/52036068967'],
+  fb9459: ['Firebird issue #9459, named in the notes of 3.5.0 as the cause of a hang', FB + '/issues/9459'],
   p283bye: ['Pull request #283, comment by F.D.Castel of 24 December 2026', GH + '/pull/283#issuecomment-8032887561'],
   p283close: ['Pull request #283, closing comment by mariuz of 24 December 2026', GH + '/pull/283#issuecomment-8034665218'],
   p291close: ['Pull request #291, closing comment by mariuz of 24 December 2026', GH + '/pull/291#issuecomment-8046901982'],
@@ -34,10 +40,10 @@ const S = {
   milestones: ['Milestones of the repository: none', GH + '/milestones'],
   issuesAll: ['All issues', GH + '/issues?q=is%3Aissue'],
   issuesOpen: ['Open issues', GH + '/issues'],
-  issues26: ['Issues opened in 2026', GH + '/issues?q=is%3Aissue+created%3A2026-01-01..2026-12-25'],
+  issues26: ['Issues opened in 2026', GH + '/issues?q=is%3Aissue+created%3A2026-01-01..2026-12-27'],
   pullsAll: ['All pull requests', GH + '/pulls?q=is%3Apr'],
   pullsOpen: ['Open pull requests', GH + '/pulls'],
-  pulls26: ['Pull requests opened in 2026', GH + '/pulls?q=is%3Apr+created%3A2026-01-01..2026-12-25'],
+  pulls26: ['Pull requests opened in 2026', GH + '/pulls?q=is%3Apr+created%3A2026-01-01..2026-12-27'],
   searchFb6: ['Search of the repository for “Firebird 6”', GH + '/search?q=%22Firebird+6%22&type=issues'],
   // files at the commit
   cmake: f('CMakeLists.txt'),
@@ -161,6 +167,6 @@ const S = {
   book9: ['Firebird and Python in 2026', 'https://mariuz.github.io/firebird-python-2026/'],
   book10: ['Firebird and PHP in 2026', 'https://mariuz.github.io/firebird-php-2026/'],
 };
-// issues and pull requests: i<number> and p<number>, with the titles GitHub gave on 26 December 2026
+// issues and pull requests: i<number> and p<number>, with the titles GitHub gave on 27 December 2026
 for (const [n, [k, t]] of Object.entries(require('./odbc-titles.json'))) S[k + n] = k === 'p' ? [`Pull request #${n}: ${t}`, `${GH}/pull/${n}`] : [`Issue #${n}: ${t}`, `${GH}/issues/${n}`];
 module.exports = S;

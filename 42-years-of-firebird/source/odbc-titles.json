@@ -530,5 +530,61 @@
  "400": [
   "p",
   "Make the test of the Windows connection pool reliable"
+ ],
+ "401": [
+  "p",
+  "Tests with pyodbc, and a fix for long text that it writes"
+ ],
+ "402": [
+  "p",
+  "Tests against a server over TCP, and fixes for cancels and connection errors"
+ ],
+ "404": [
+  "p",
+  "Don't crash in {call} of an external procedure"
+ ],
+ "405": [
+  "p",
+  "Check the driver with odbc-crusher in CI"
+ ],
+ "407": [
+  "p",
+  "Tests with several threads, and fixes for missing locks"
+ ],
+ "408": [
+  "p",
+  "Remove the Intel Mac from CI and releases"
+ ],
+ "409": [
+  "p",
+  "Test Unicode functions and descriptors, and fix the bugs found"
+ ],
+ "410": [
+  "i",
+  "SQLSetConnectAttr accepts unknown connection attributes"
+ ],
+ "411": [
+  "i",
+  "CI: build the Linux packages and test Firebird 3 without Ubuntu 22.04 runners"
+ ],
+ "412": [
+  "i",
+  "SQLGetData returns SQL_SUCCESS when the buffer has no room for any data"
+ ],
+ "413": [
+  "p",
+  "Tests for three old bug reports"
+ ],
+ "416": [
+  "p",
+  "Don't depend on the snapshots of Firebird 6 for a release"
+ ],
+ "417": [
+  "p",
+  "Refuse unknown connection attributes"
+ ],
+ "418": [
+  "p",
+  "Enable tests that pass, and remove two files that are not compiled"
  ]
 }
