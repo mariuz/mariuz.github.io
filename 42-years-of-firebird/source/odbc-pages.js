@@ -13,7 +13,7 @@ page('about', 'How to read this book',
       logo('fb', 265, 150, 170) +
       T(350, 120, 'How to read this book', 40, A) + T(350, 352, 'Firebird', 26, A) + T(350, 378, 'The driver has no logo of its own, and ODBC has none to use', 18, { ...A, c: MUT }) +
       L.map(([t, d], i) => T(154, 458 + i * 68, t, 26, { max: 470 }) + T(154, 482 + i * 68, d, 18, { c: MUT, max: 505 })).join('') +
-      T(70, 872, 'Read on 27 December 2026, master at commit a1fd3510.', 20) + T(70, 898, 'Nothing was built or run for this book.', 18, { c: MUT }) + T(70, 922, 'An independent page; summaries made with AI help.', 18, { c: MUT });
+      T(70, 872, 'Read on 27 December 2026, master at commit a1fd3510.', 20) + T(70, 898, 'Nothing was built or run for this book.', 18, { c: MUT, max: 540 }) + T(70, 922, 'An independent page; summaries made with AI help.', 18, { c: MUT });
   });
 
 /* ---------- what it is ---------- */

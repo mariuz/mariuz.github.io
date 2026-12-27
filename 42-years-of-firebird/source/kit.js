@@ -54,7 +54,7 @@ const pieces = w => {
   if (!BRK.test(w)) return [w];
   const out = []; let cur = '';
   for (const c of w) {
-    const wide = BRK.test(c), shut = /[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\uFF09\u300D\u300F\u3011\u30FC\u3005]/.test(c), open = /[\uFF08\u300C\u300E\u3010]$/.test(cur);
+    const wide = BRK.test(c), shut = /[\u3001\u3002\uFF0C\uFF0E\uFF01\uFF1F\uFF1A\uFF1B\uFF09\u300D\u300F\u3011\u30FC\u3005\u3041\u3043\u3045\u3047\u3049\u3063\u3083\u3085\u3087\u308E\u30A1\u30A3\u30A5\u30A7\u30A9\u30C3\u30E3\u30E5\u30E7\u30EE]/.test(c), open = /[\uFF08\u300C\u300E\u3010]$/.test(cur);
     if (cur && !shut && !open && (wide || BRK.test(cur.slice(-1)))) { out.push(cur); cur = c; } else cur += c;
   }
   if (cur) out.push(cur);

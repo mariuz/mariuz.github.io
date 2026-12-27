@@ -64,7 +64,7 @@ page('back', 'Firebird ODBC in 2026 and the future',
     logo('fb', 225, 315, 250) +
     T(350, 690, 'The driver has no logo of its own: this is the Firebird logo.', 19, { ...A, c: MUT }) +
     T(350, 770, 'Nothing was built, installed or run for this book.', 23, { ...A, c: '#4a3a34', max: 600 }) +
-    T(350, 804, 'It reads the source, the tests and what people wrote.', 19, { ...A, c: MUT }) +
+    T(350, 804, 'It reads the source, the tests and what people wrote.', 19, { ...A, c: MUT, max: 600 }) +
     T(350, 880, 'FirebirdSQL/firebird-odbc-driver, read on 27 December 2026', 21, { ...A, c: '#4a3a34' }));
 if (pages.length % 2) { K.warnings.push('odd number of pages: a blank one was added'); pages.push({ slug: 'blank', title: 'Blank', alt: '', text: '', src: [], art: '' }); }
 // page frame: paper, title, number
