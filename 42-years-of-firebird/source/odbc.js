@@ -7,7 +7,7 @@ const D = { drv: '#2f7f86', fb: '#e0661c', ok: '#4f8a5f', open: '#c9962c', plan:
 const meta = {
   dir: 'firebird-odbc-2026', title: 'Firebird ODBC in 2026 and the Future: The Driver, Release by Release', short: 'Firebird ODBC in 2026 and the future',
   h1: 'Firebird ODBC in 2026 and the future: the driver, release by release',
-  desc: 'An illustrated tour of a year in the official Firebird ODBC driver: version 3.5.0 of 27 December and its five release candidates, the new tests, CMake build, CI and MSI installers, the bugs fixed, who did the work, the seventy-nine pull requests merged in six days of December, and what is still open and planned, Firebird 6, the tools that use ODBC, the other ODBC drivers for Firebird, and what could not be confirmed.',
+  desc: 'An illustrated tour of a year in the official Firebird ODBC driver: version 3.5.0 of 27 December and its five release candidates, the new tests, CMake build, CI and MSI installers, the bugs fixed, who did the work, the seventy-nine pull requests merged in six days of December, and what is still open and planned, Firebird 6, the tools that use ODBC, and what could not be confirmed.',
   social: [0, 4, 16], last: 0,
 };
 const SRC = require('./odbc-sources.js');
@@ -48,6 +48,17 @@ page('cover', 'Firebird ODBC in 2026 and the future',
 const tools = { page, sheet, pages, SRC, meta, D, logo, IMG };
 for (const f of ['./odbc-pages.js', './odbc-pages2.js', './odbc-pages3.js', './odbc-pages4.js']) require(f)(tools);
 
+// back cover: closes the book on an even page; every string on it is used elsewhere in the book
+page('back', 'Firebird ODBC in 2026 and the future',
+  'The driver has no logo of its own: this is the Firebird logo.',
+  'Nothing was built, installed or run for this book.',
+  ['repo', 'fblogos', 'logosrc'],
+  () => '<g filter="url(#ink)">' + wash(350, 440, 330, 230, '#ffc46b', .5) + el(350, 440, 170, 170, '#ffe9b0', '') + shadow(350, 600, 125, 10) + '</g>' +
+    logo('fb', 225, 315, 250) +
+    T(350, 690, 'The driver has no logo of its own: this is the Firebird logo.', 19, { ...A, c: MUT }) +
+    T(350, 770, 'Nothing was built, installed or run for this book.', 23, { ...A, c: '#4a3a34' }) +
+    T(350, 804, 'It reads the source, the tests and what people wrote.', 19, { ...A, c: MUT }) +
+    T(350, 880, 'FirebirdSQL/firebird-odbc-driver, read on 27 December 2026', 21, { ...A, c: '#4a3a34' }));
 if (pages.length % 2) { K.warnings.push('odd number of pages: a blank one was added'); pages.push({ slug: 'blank', title: 'Blank', alt: '', text: '', src: [], art: '' }); }
 // page frame: paper, title, number
 pages.forEach((pg, i) => {

@@ -183,7 +183,7 @@ It is translated into the same fifteen languages as the other books (`i18n/php/<
 `odbc.js` draws [Firebird ODBC in 2026 and the future](https://mariuz.github.io/firebird-odbc-2026/): a year in the [Firebird ODBC driver](https://github.com/FirebirdSQL/firebird-odbc-driver):
 version 3.5.0 of 27 December and its five release candidates, the new tests, CMake build, CI and MSI installers, the platforms, the ODBC level and Unicode, the Firebird versions and data types, authentication and the wire,
 the bugs fixed, who did the work and the numbers on GitHub; then the future in four pages, each item marked as a stated plan, an open proposal or the book's own reading; the tools that use ODBC;
-the other ODBC drivers for Firebird; and a page of what could not be confirmed. It is written to `../../firebird-odbc-2026/`.
+and a page of what could not be confirmed. It is written to `../../firebird-odbc-2026/`.
 
 ```
 npm run build:odbc
